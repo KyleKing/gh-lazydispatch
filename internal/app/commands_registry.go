@@ -99,7 +99,7 @@ func runsCommand() Command {
 			m.rightPanel.SetTab(panes.TabRuns)
 			m.rightPanel.Runs().SetScope(scope)
 
-			return m, m.fetchRunsCmd(scope, m.branch)
+			return m, requestRuns(scope, m.branch)
 		},
 	}
 }

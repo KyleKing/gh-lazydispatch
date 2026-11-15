@@ -1,6 +1,7 @@
 package app
 
 import (
+	"errors"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -25,6 +26,9 @@ type RunsFetchedMsg struct {
 	PRs    []github.PullRequest
 	Scope  panes.RunsScope
 }
+
+// errNoGitHubClient is what the run lists report when gh could not be set up.
+var errNoGitHubClient = errors.New("no GitHub client")
 
 // runsWindow is how recent a run has to be to describe a branch's current state
 // rather than its history.
@@ -65,7 +69,7 @@ func applyRunWindow(runs []github.WorkflowRun) []github.WorkflowRun {
 func (m Model) fetchRunsCmd(scope panes.RunsScope, branch string) tea.Cmd {
 	client := m.ghClient
 	if client == nil {
-		return statusCmd("no GitHub client")
+		return func() tea.Msg { return RunsFetchedMsg{Scope: scope, Branch: branch, Error: errNoGitHubClient} }
 	}
 
 	if scope != panes.ScopeBranch {
@@ -80,6 +84,11 @@ func (m Model) fetchRunsCmd(scope panes.RunsScope, branch string) tea.Cmd {
 
 		return RunsFetchedMsg{Scope: scope, Branch: branch, Runs: applyRunWindow(runs)}
 	}
+}
+
+// requestRuns routes a fetch through Update, which is what marks the pane loading.
+func requestRuns(scope panes.RunsScope, branch string) tea.Cmd {
+	return func() tea.Msg { return FetchRunsMsg{Scope: scope, Branch: branch} }
 }
 
 // fetchPRsCmd reads each pull request's own check rollup, which is exact where
@@ -137,7 +146,7 @@ func (m Model) loadRunsIfNeeded() tea.Cmd {
 		return nil
 	}
 
-	return m.fetchRunsCmd(runs.Scope(), m.runsRef())
+	return requestRuns(runs.Scope(), m.runsRef())
 }
 
 // runsRef is the branch the Runs tab is reading: the ref a pull request row was
@@ -154,7 +163,7 @@ func (m Model) runsRef() string {
 func (m Model) cycleRunsScope() (tea.Model, tea.Cmd) {
 	scope := m.rightPanel.Runs().NextScope()
 
-	return m, m.fetchRunsCmd(scope, m.branch)
+	return m, requestRuns(scope, m.branch)
 }
 
 // reloadRuns refetches the current scope.
@@ -162,7 +171,7 @@ func (m Model) reloadRuns() (tea.Model, tea.Cmd) {
 	runs := m.rightPanel.Runs()
 	runs.Invalidate()
 
-	return m, m.fetchRunsCmd(runs.Scope(), m.runsRef())
+	return m, requestRuns(runs.Scope(), m.runsRef())
 }
 
 // openSelectedRunsRow draws the selected run on a time axis, or expands a pull
@@ -179,7 +188,7 @@ func (m Model) openSelectedRunsRow() (tea.Model, tea.Cmd) {
 
 	runs.DrillToBranch(pr.HeadRef)
 
-	return m, m.fetchRunsCmd(panes.ScopeBranch, pr.HeadRef)
+	return m, requestRuns(panes.ScopeBranch, pr.HeadRef)
 }
 
 // diagnoseSelectedRun opens the selected run's log filtered to the failure.

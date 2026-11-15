@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/kyleking/aragonite/forge"
 
@@ -94,6 +95,41 @@ func TestLoadRunsIfNeeded_OnlyOnTheRunsTab(t *testing.T) {
 
 	if cmd := m.loadRunsIfNeeded(); cmd != nil {
 		t.Error("an already loaded Runs tab asked again")
+	}
+}
+
+// A tab's first fetch is in flight before its first frame, so that frame has to
+// say so rather than offering a load key for something already loading.
+func TestFirstLoad_ReadsLoadingWhileTheFetchIsInFlight(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		load func(Model) tea.Cmd
+		name string
+		tab  panes.RightTab
+	}{
+		{name: "runs", tab: panes.TabRuns, load: Model.loadRunsIfNeeded},
+		{name: "flaky", tab: panes.TabFlaky, load: Model.loadFlakyIfNeeded},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			m := resize(t, newRenderModel(), 109, 35)
+			m.rightPanel.SetTab(tt.tab)
+
+			updated, _ := m.Update(tt.load(m)())
+
+			model, ok := updated.(Model)
+			if !ok {
+				t.Fatalf("Update returned %T, want a Model", updated)
+			}
+
+			if view := ansi.Strip(model.rightPanel.View()); strings.Contains(view, "Not loaded") {
+				t.Errorf("a fetch in flight reads as not loaded:\n%s", view)
+			}
+		})
 	}
 }
 
