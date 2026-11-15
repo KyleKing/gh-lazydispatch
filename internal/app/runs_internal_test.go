@@ -151,7 +151,7 @@ func TestRunsVerdict_ReportsTheBranchStateInTheTabBar(t *testing.T) {
 		run(3, "Nightly", time.Minute, github.StatusInProgress, ""),
 	})
 
-	if view := ansi.Strip(m.rightPanel.View()); !strings.Contains(view, "Runs 1+1x1*") {
+	if view := ansi.Strip(m.rightPanel.View()); !strings.Contains(view, "Runs 1✓ 1✗ 1*") {
 		t.Errorf("the tab bar does not report one of each:\n%s", view)
 	}
 }
@@ -173,7 +173,7 @@ func TestRunsPRScope_RollupsReportAndDrillIntoTheirBranch(t *testing.T) {
 
 	m.rightPanel.SetSize(80, 20)
 
-	if view := ansi.Strip(m.rightPanel.View()); !strings.Contains(view, "Runs 1x1*") {
+	if view := ansi.Strip(m.rightPanel.View()); !strings.Contains(view, "Runs 1✗ 1*") {
 		t.Errorf("the tab bar does not report a failing and a pending pull request:\n%s", view)
 	}
 

@@ -303,9 +303,9 @@ func conclusionMark(conclusion string, running bool) string {
 
 	switch conclusion {
 	case github.ConclusionSuccess:
-		return "✓"
+		return ui.GlyphPass
 	case github.ConclusionFailure:
-		return "✗"
+		return ui.GlyphFail
 	case github.ConclusionCancelled, github.ConclusionSkipped:
 		return "-"
 	}

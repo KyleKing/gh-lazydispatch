@@ -53,8 +53,8 @@ Three tabs accessible with `h`/`l` when focused:
 |------|--------|
 | `o` | Queued |
 | `*` | In progress |
-| `+` | Success |
-| `x` | Failure |
+| `✓` | Success |
+| `✗` | Failure |
 | `-` | Cancelled |
 
 ## Configuration Panel

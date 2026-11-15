@@ -164,7 +164,7 @@ func (m LiveRunsModel) ViewContent() string {
 	for i := first; i < last; i++ {
 		run := &m.runs[i]
 
-		icon := runStatusIcon(run.Status, run.Conclusion)
+		icon := ui.RunStatusIcon(run.Status, run.Conclusion)
 
 		var status string
 
@@ -207,28 +207,6 @@ func (m LiveRunsModel) ViewContent() string {
 	}
 
 	return content.String()
-}
-
-func runStatusIcon(status, conclusion string) string {
-	switch status {
-	case github.StatusQueued:
-		return "o"
-	case github.StatusInProgress:
-		return "*"
-	case github.StatusCompleted:
-		switch conclusion {
-		case github.ConclusionSuccess:
-			return "+"
-		case github.ConclusionFailure:
-			return "x"
-		case github.ConclusionCancelled:
-			return "-"
-		default:
-			return "?"
-		}
-	default:
-		return "?"
-	}
 }
 
 // ActiveCount returns the number of active runs.

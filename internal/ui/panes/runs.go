@@ -93,7 +93,7 @@ func checksLabel(c forge.ChecksStatus) string {
 	for _, part := range []struct {
 		glyph string
 		count int
-	}{{"+", c.Passing}, {"x", c.Failing}, {"*", c.Pending}} {
+	}{{ui.GlyphPass, c.Passing}, {ui.GlyphFail, c.Failing}, {ui.GlyphPending, c.Pending}} {
 		if part.count > 0 {
 			if label.Len() > 0 {
 				label.WriteString(" ")
@@ -115,11 +115,11 @@ func checksLabel(c forge.ChecksStatus) string {
 func checksIcon(c forge.ChecksStatus) string {
 	switch {
 	case c.Failing > 0:
-		return "x"
+		return ui.GlyphFail
 	case c.Pending > 0:
-		return "*"
+		return ui.GlyphPending
 	case c.Passing > 0:
-		return "+"
+		return ui.GlyphPass
 	default:
 		return "?"
 	}
@@ -305,11 +305,11 @@ func (m RunsModel) Summary() (int, int, int) {
 
 	for i := range m.prs {
 		switch checksIcon(m.prs[i].Checks) {
-		case "x":
+		case ui.GlyphFail:
 			failed++
-		case "*":
+		case ui.GlyphPending:
 			active++
-		case "+":
+		case ui.GlyphPass:
 			passed++
 		}
 	}
@@ -360,7 +360,7 @@ func (m RunsModel) ViewContent() string {
 func (m RunsModel) runCells(layout table.Layout, i int) (string, string) {
 	run := &m.runs[i]
 
-	return runStatusIcon(run.Status, run.Conclusion), ui.TableRow(layout, map[string]string{
+	return ui.RunStatusIcon(run.Status, run.Conclusion), ui.TableRow(layout, map[string]string{
 		ui.ColKeyWorkflow: run.Name,
 		ui.ColKeyTime:     display.RelativeTimeCompact(run.CreatedAt),
 	})

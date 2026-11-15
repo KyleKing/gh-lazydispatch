@@ -61,7 +61,7 @@ It loads nothing until opened, and then reads the newest run of each workflow on
 
 `s` cycles the scope between the current branch, your open pull requests, and the pull requests awaiting your review. `R` reloads. `enter` opens the run on a time axis, and the action menu (`a`) adds the run's log and a diagnosis of its failure.
 
-The two pull request scopes list one row per pull request carrying its own check rollup (`2+ 1x`), because that is the exact answer to whether it is green. `enter` on one of those rows expands it into the runs on its head branch, which is where the failing workflow is named. The pane names the ref it drilled into above its rows, and `s` cycles back out.
+The two pull request scopes list one row per pull request carrying its own check rollup (`2✓ 1✗`), because that is the exact answer to whether it is green. `enter` on one of those rows expands it into the runs on its head branch, which is where the failing workflow is named. The pane names the ref it drilled into above its rows, and `s` cycles back out.
 
 | Key | Does |
 | --- | --- |

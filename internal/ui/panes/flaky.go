@@ -273,7 +273,7 @@ func (m *FlakyModel) rebuild() {
 
 		if run.CreatedAt.After(r.last) {
 			r.last = run.CreatedAt
-			r.lastIcon = runStatusIcon(run.Status, run.Conclusion)
+			r.lastIcon = ui.RunStatusIcon(run.Status, run.Conclusion)
 		}
 	}
 
@@ -345,7 +345,7 @@ func (m FlakyModel) viewRuns() string {
 	return m.viewRows(layout, len(runs), func(l table.Layout, i int) (string, string) {
 		run := &runs[i]
 
-		return runStatusIcon(run.Status, run.Conclusion), ui.TableRow(l, map[string]string{
+		return ui.RunStatusIcon(run.Status, run.Conclusion), ui.TableRow(l, map[string]string{
 			ui.ColKeyBranch: run.HeadBranch,
 			"event":         run.Event,
 			ui.ColKeyTime:   display.RelativeTimeCompact(run.CreatedAt),

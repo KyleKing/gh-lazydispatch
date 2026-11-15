@@ -7,7 +7,6 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/kyleking/gh-lazydispatch/v2/internal/github"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/ui"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/watcher"
 )
@@ -124,7 +123,7 @@ func (m *LiveViewModal) renderRunRow(s *strings.Builder, i int) {
 		prefix = "> "
 	}
 
-	statusIcon := runStatusIcon(run.Status, run.Conclusion)
+	statusIcon := ui.RunStatusIcon(run.Status, run.Conclusion)
 	line := fmt.Sprintf("%s%s %s (%s)", prefix, statusIcon, run.Workflow, run.Status)
 
 	if isSelected {
@@ -144,11 +143,11 @@ func (m *LiveViewModal) renderRunRow(s *strings.Builder, i int) {
 	}
 
 	for _, job := range run.Jobs {
-		jobIcon := runStatusIcon(job.Status, job.Conclusion)
+		jobIcon := ui.RunStatusIcon(job.Status, job.Conclusion)
 		fmt.Fprintf(s, "    %s %s\n", jobIcon, job.Name)
 
 		for _, step := range job.Steps {
-			stepIcon := runStatusIcon(step.Status, step.Conclusion)
+			stepIcon := ui.RunStatusIcon(step.Status, step.Conclusion)
 			fmt.Fprintf(s, "      %s %s\n", stepIcon, step.Name)
 		}
 	}
@@ -171,28 +170,6 @@ type LiveViewClearMsg struct {
 
 // LiveViewClearAllMsg is sent when user wants to clear all completed runs.
 type LiveViewClearAllMsg struct{}
-
-func runStatusIcon(status, conclusion string) string {
-	switch status {
-	case github.StatusQueued:
-		return "o"
-	case github.StatusInProgress:
-		return "*"
-	case github.StatusCompleted:
-		switch conclusion {
-		case github.ConclusionSuccess:
-			return "+"
-		case github.ConclusionFailure:
-			return "x"
-		case github.ConclusionCancelled:
-			return "-"
-		default:
-			return "?"
-		}
-	default:
-		return "?"
-	}
-}
 
 // FormatStatusBar returns a formatted status bar string for watched runs.
 func FormatStatusBar(runs []watcher.WatchedRun) string {

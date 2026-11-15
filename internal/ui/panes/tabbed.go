@@ -347,13 +347,13 @@ func (m TabbedRightModel) runsVerdict() string {
 	for _, part := range []struct {
 		glyph string
 		count int
-	}{{"+", passed}, {"x", failed}, {"*", active}} {
+	}{{ui.GlyphPass, passed}, {ui.GlyphFail, failed}, {ui.GlyphPending, active}} {
 		if part.count > 0 {
 			parts = append(parts, strconv.Itoa(part.count)+part.glyph)
 		}
 	}
 
-	return strings.Join(parts, "")
+	return strings.Join(parts, " ")
 }
 
 // flakyVerdict reports the worst pass rate measured, which is the number that

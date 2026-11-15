@@ -8,7 +8,6 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/chain"
-	"github.com/kyleking/gh-lazydispatch/v2/internal/github"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/rule"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/runner"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/validation"
@@ -396,33 +395,6 @@ func TestChainStatusModal_ExportsEveryStepAndItsLimits(t *testing.T) {
 		if !strings.Contains(script, want) {
 			t.Errorf("the exported script is missing %q:\n%s", want, script)
 		}
-	}
-}
-
-// The status bar and the overview both read a watched run's state, so the icon
-// has to distinguish every one rather than falling through to a question mark.
-func TestRunStatusIcon_DistinguishesEveryOutcome(t *testing.T) {
-	t.Parallel()
-
-	seen := make(map[string]string)
-
-	for _, tt := range []struct{ status, conclusion string }{
-		{status: github.StatusQueued},
-		{status: github.StatusInProgress},
-		{status: github.StatusCompleted, conclusion: github.ConclusionSuccess},
-		{status: github.StatusCompleted, conclusion: github.ConclusionFailure},
-		{status: github.StatusCompleted, conclusion: github.ConclusionCancelled},
-	} {
-		icon := runStatusIcon(tt.status, tt.conclusion)
-		if prior, ok := seen[icon]; ok {
-			t.Errorf("%s/%s draws the same icon as %s", tt.status, tt.conclusion, prior)
-		}
-
-		seen[icon] = tt.status + "/" + tt.conclusion
-	}
-
-	if got := runStatusIcon(github.StatusCompleted, "timed_out"); got != "?" {
-		t.Errorf("an unrecognized conclusion draws %q, want a question mark", got)
 	}
 }
 

@@ -93,7 +93,7 @@ go work init . ../aragonite
 - Four-pane layout: status bar, workflows (left), tabbed panel (right), config (bottom)
 - Modals: centered overlays with Esc to cancel, Enter to confirm
 - Keyboard-first: 1-9/0 shortcuts, Tab for pane switching, h/l for tab navigation
-- Visual feedback: status icons (o/\*/+/x/-), dimmed defaults, validation errors
+- Visual feedback: status icons (o/*/✓/✗/-), dimmed defaults, validation errors
 - See `UX.md` for complete layout, shortcuts, and interaction patterns
 
 ### Constants

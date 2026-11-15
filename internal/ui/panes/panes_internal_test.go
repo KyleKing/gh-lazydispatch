@@ -316,35 +316,6 @@ func TestLiveRunsModel_ViewWithRuns(t *testing.T) {
 	}
 }
 
-func TestRunStatusIcon(t *testing.T) {
-	t.Parallel()
-
-	tests := []struct {
-		status     string
-		conclusion string
-		expected   string
-	}{
-		{"queued", "", "o"},
-		{"in_progress", "", "*"},
-		{"completed", "success", "+"},
-		{"completed", "failure", "x"},
-		{"completed", "cancelled", "-"}, //nolint:misspell // matches GitHub Actions API's actual conclusion value
-		{"completed", "unknown", "?"},
-		{"unknown", "", "?"},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.status+"_"+tt.conclusion, func(t *testing.T) {
-			t.Parallel()
-
-			got := runStatusIcon(tt.status, tt.conclusion)
-			if got != tt.expected {
-				t.Errorf("runStatusIcon(%q, %q) = %q, want %q", tt.status, tt.conclusion, got, tt.expected)
-			}
-		})
-	}
-}
-
 // --- ChainListModel Tests ---
 
 func TestChainListModel_Creation(t *testing.T) {
@@ -581,7 +552,7 @@ func TestRunsModel_PullRequestRowsCarryTheirRollup(t *testing.T) {
 	})
 
 	content := ansi.Strip(m.ViewContent())
-	for _, want := range []string{"PR", "Checks", "#7", "Add the runs tab", "2+ 1x", "#8", "none"} {
+	for _, want := range []string{"PR", "Checks", "#7", "Add the runs tab", "2✓ 1✗", "#8", "none"} {
 		if !strings.Contains(content, want) {
 			t.Errorf("the rollup rows do not carry %q:\n%s", want, content)
 		}
@@ -601,7 +572,7 @@ func TestTabbedRight_TabBarCarriesTheCounts(t *testing.T) {
 	m.Runs().SetRuns(ScopeBranch, "topic", testRuns(2))
 
 	bar := ansi.Strip(m.renderTabHeader())
-	if !strings.Contains(bar, "Runs 2+") {
+	if !strings.Contains(bar, "Runs 2✓") {
 		t.Errorf("the tab bar does not report the runs verdict: %q", bar)
 	}
 
@@ -609,7 +580,7 @@ func TestTabbedRight_TabBarCarriesTheCounts(t *testing.T) {
 	m.SetSize(30, 20)
 
 	narrow := ansi.Strip(m.renderTabHeader())
-	if strings.Contains(narrow, "Timeline") || !strings.Contains(narrow, "R 2+") {
+	if strings.Contains(narrow, "Timeline") || !strings.Contains(narrow, "R 2✓") {
 		t.Errorf("the narrow tab bar is %q, want abbreviated names with counts", narrow)
 	}
 }

@@ -132,10 +132,10 @@ func (m *ChainRerunModal) View() string {
 				status = step.Conclusion
 			}
 
-			icon := "+"
+			icon := ui.GlyphPass
 			switch status {
 			case "failed", "failure":
-				icon = "x"
+				icon = ui.GlyphFail
 			case "skipped":
 				icon = "-"
 			}

@@ -314,13 +314,13 @@ func stepStatusIcon(status chain.StepStatus) string {
 	case chain.StepPending:
 		return "o"
 	case chain.StepRunning:
-		return "*"
+		return ui.GlyphPending
 	case chain.StepWaiting:
 		return "~"
 	case chain.StepCompleted:
-		return "+"
+		return ui.GlyphPass
 	case chain.StepFailed:
-		return "x"
+		return ui.GlyphFail
 	case chain.StepSkipped:
 		return "-"
 	default:
