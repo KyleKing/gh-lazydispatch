@@ -5,11 +5,12 @@ import (
 	"errors"
 	"fmt"
 	"os/exec"
+	"strconv"
 	"strings"
 
-	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"github.com/atotto/clipboard"
+	"github.com/kyleking/aragonite/tui/keys"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/chain"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/config"
@@ -39,70 +40,82 @@ var ErrLogManagerNotInitialized = errors.New("log manager not initialized")
 // ErrNoChainStateOrRunID indicates a log fetch request lacked both chain state and a run ID.
 var ErrNoChainStateOrRunID = errors.New("no chain state or run ID provided")
 
+// handleKeyMsg feeds a press through the keymap and runs the action it completes. A prefix
+// waits for its next key, and a key whose job moved answers with where it went.
 func (m Model) handleKeyMsg(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
-	if model, cmd, handled := m.handleGlobalKey(msg); handled {
+	match := m.matcher.Feed(keys.List, msg.String())
+
+	if match.Pending || match.Canceled || match.Action == "" {
+		return m, nil
+	}
+
+	if moved, ok := m.keys.Move(match.Action); ok {
+		return m, statusCmd(moved.Notice)
+	}
+
+	if model, cmd, handled := m.handleGlobalAction(match.Action); handled {
 		return model, cmd
 	}
 
-	if model, handled := m.handleFocusKey(msg); handled {
+	if model, handled := m.handleFocusAction(match.Action); handled {
 		return model, nil
 	}
 
-	if model, cmd, handled := m.handlePaneKey(msg); handled {
+	if model, cmd, handled := m.handlePaneAction(match); handled {
 		return model, cmd
 	}
 
-	return m.handleKeyMsgFallback(msg)
+	return m, nil
 }
 
-// handleGlobalKey handles keys with behavior independent of the focused pane.
-func (m Model) handleGlobalKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) {
-	switch {
-	case key.Matches(msg, m.keys.Quit):
+// handleGlobalAction handles actions with behavior independent of the focused pane.
+func (m Model) handleGlobalAction(action string) (tea.Model, tea.Cmd, bool) {
+	switch action {
+	case keys.ActionQuit, keys.ActionCancel:
 		return m, tea.Quit, true
 
-	case key.Matches(msg, m.keys.Help):
+	case keys.ActionHelp:
 		m.modalStack.Push(modal.NewHelpModal(m.helpSections()))
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.Command):
+	case keys.ActionPalette:
 		cmd := m.openCommandBar()
 
 		return m, cmd, true
 
-	case key.Matches(msg, m.keys.Actions):
+	case actionActions:
 		m.openActionMenu()
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.Escape):
+	case keys.ActionBack:
 		m.handleEscapeKey()
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.Up):
+	case keys.ActionLineUp:
 		m.handleUp()
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.Down):
+	case keys.ActionLineDown:
 		m.handleDown()
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.Enter):
+	case actionOpen:
 		model, cmd := m.handleEnter()
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.Watch):
+	case actionWatch:
 		m.watchRun = !m.watchRun
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.Branch):
+	case keys.ActionBranches:
 		model, cmd := m.openBranchModal()
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.LiveView):
+	case actionLiveView:
 		model, cmd := m.openLiveViewModal()
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.Chain):
+	case actionChain:
 		model, cmd := m.openChainSelectModal()
 		return model, cmd, true
 	}
@@ -110,18 +123,18 @@ func (m Model) handleGlobalKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) {
 	return m, nil, false
 }
 
-// handleFocusKey moves focus between panes. `tab` walks the whole cycle, and
+// handleFocusAction moves focus between panes. `tab` walks the whole cycle, and
 // `h`/`l` cross between the left column and the right panel, which is the move
 // a two-column layout is actually asked for.
-func (m Model) handleFocusKey(msg tea.KeyPressMsg) (tea.Model, bool) {
-	switch {
-	case key.Matches(msg, m.keys.Tab):
+func (m Model) handleFocusAction(action string) (tea.Model, bool) {
+	switch action {
+	case keys.ActionSwitchPane:
 		m.focusPane(m.stepPane(1))
-	case key.Matches(msg, m.keys.ShiftTab):
+	case actionPanePrev:
 		m.focusPane(m.stepPane(-1))
-	case key.Matches(msg, m.keys.PaneRight):
+	case actionPaneRight:
 		m.focusPane(PaneRight)
-	case key.Matches(msg, m.keys.PaneLeft):
+	case actionPaneLeft:
 		if m.focused == PaneRight {
 			m.focusPane(m.lastLeftPane)
 		}
@@ -132,58 +145,55 @@ func (m Model) handleFocusKey(msg tea.KeyPressMsg) (tea.Model, bool) {
 	return m, true
 }
 
-// handlePaneKey handles keys whose behavior depends on the focused pane or active tab.
-func (m Model) handlePaneKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) {
-	switch {
-	case key.Matches(msg, m.keys.Mark):
+// handlePaneAction handles actions whose behavior depends on the focused pane or active tab.
+func (m Model) handlePaneAction(match keys.Match) (tea.Model, tea.Cmd, bool) {
+	switch match.Action {
+	case string(keys.TickCheck):
 		m.toggleMark()
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.Edit):
+	case actionEdit:
 		model, cmd := m.handleEditKey()
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.Filter):
+	case keys.ActionSearch:
 		model, cmd := m.handleConfigPaneAction(m.openFilterModal)
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.Copy):
+	case keys.ActionYank:
 		model, cmd := m.handleConfigPaneAction(m.copyCommandToClipboard)
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.Reset):
+	case actionReset:
 		model, cmd := m.handleConfigPaneAction(m.openResetModal)
 		return model, cmd, true
-	}
 
-	return m.handleHistoryPaneKey(msg)
-}
-
-// handleHistoryPaneKey handles keys specific to the history pane's tabs (History/Chains/Live).
-func (m Model) handleHistoryPaneKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) {
-	switch {
-	case key.Matches(msg, m.keys.TabNext):
+	case actionTabNext:
 		cmd := m.cycleRightTab(m.rightPanel.NextTab)
 
 		return m, cmd, true
 
-	case key.Matches(msg, m.keys.TabPrev):
+	case actionTabPrev:
 		cmd := m.cycleRightTab(m.rightPanel.PrevTab)
 
 		return m, cmd, true
+
+	case actionNumber, actionNumberZero:
+		model, cmd := m.handleNumber(match.Keys[0])
+		return model, cmd, true
 	}
 
-	return m.handleRunListKey(msg)
+	return m.handleRunListAction(match.Action)
 }
 
-// handleRunListKey handles the keys that act on whatever the right panel is
+// handleRunListAction handles the actions that act on whatever the right panel is
 // listing. Each is inert outside the tab it means something in, rather than
 // bound globally and silently doing nothing.
-func (m Model) handleRunListKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) {
+func (m Model) handleRunListAction(action string) (tea.Model, tea.Cmd, bool) {
 	tab := m.rightPanel.ActiveTab()
 
-	switch {
-	case key.Matches(msg, m.keys.Scope):
+	switch action {
+	case actionRunScope:
 		if m.focused != PaneRight || tab != panes.TabRuns {
 			return m, nil, true
 		}
@@ -192,10 +202,10 @@ func (m Model) handleRunListKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) 
 
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.Reload):
+	case keys.ActionReload:
 		return m.reloadFocusedTab(tab)
 
-	case key.Matches(msg, m.keys.Clear):
+	case actionClear:
 		if m.focused != PaneRight || tab != panes.TabLive {
 			return m, nil, true
 		}
@@ -204,12 +214,12 @@ func (m Model) handleRunListKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) 
 
 		return model, cmd, true
 
-	case key.Matches(msg, m.keys.ClearAll):
+	case actionClearAll:
 		m.clearCompletedLiveRuns()
 
 		return m, nil, true
 
-	case key.Matches(msg, m.keys.ViewLogs):
+	case actionViewLogs:
 		if m.focused != PaneRight || tab != panes.TabHistory {
 			return m, nil, true
 		}
@@ -328,29 +338,23 @@ func (m *Model) clearCompletedLiveRuns() {
 	m.rightPanel.SetRuns(m.watcher.GetRuns())
 }
 
-// handleKeyMsgFallback handles keys not covered by a named binding: dynamic
-// input-select and workflow-select shortcuts.
-func (m Model) handleKeyMsgFallback(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
-	// InputKeys and WorkflowKeys bind the same digits, so the focused pane is
-	// the only thing that tells them apart.
-	if m.focused == PaneConfig {
-		for i, k := range m.keys.InputKeys() {
-			if key.Matches(msg, k) {
-				return m.handleInputKey(i)
-			}
-		}
-
+// handleNumber reads a digit as the focused pane's own: an input to edit in the config pane, a
+// workflow to select anywhere else. `0` is the tenth input there and the cleared selection here.
+func (m Model) handleNumber(digit string) (tea.Model, tea.Cmd) {
+	n, err := strconv.Atoi(digit)
+	if err != nil {
 		return m, nil
 	}
 
-	for i, k := range m.keys.WorkflowKeys() {
-		if key.Matches(msg, k) {
-			return m.handleWorkflowKey(i)
-		}
+	if m.focused == PaneConfig {
+		return m.handleInputKey((n + inputCount - 1) % inputCount)
 	}
 
-	return m, nil
+	return m.handleWorkflowKey(n)
 }
+
+// inputCount is how many inputs the number keys reach.
+const inputCount = 10
 
 func (m Model) handleInputKey(index int) (tea.Model, tea.Cmd) {
 	if m.focused == PaneConfig {

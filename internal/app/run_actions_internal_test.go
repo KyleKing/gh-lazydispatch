@@ -157,10 +157,10 @@ func TestActionMenu_ListsOnlyVerbsTheSelectedRunCanTake(t *testing.T) {
 		conclusion string
 		want       string
 	}{
-		{"success", github.StatusCompleted, github.ConclusionSuccess, "r s t v"},
-		{"failure", github.StatusCompleted, github.ConclusionFailure, "d r s t v z"},
-		{"canceled", github.StatusCompleted, github.ConclusionCancelled, "r s t v"},
-		{"running", github.StatusInProgress, "", "r s t v x"},
+		{"success", github.StatusCompleted, github.ConclusionSuccess, "ctrl+l s t g l"},
+		{"failure", github.StatusCompleted, github.ConclusionFailure, "d ctrl+l s t g l r"},
+		{"canceled", github.StatusCompleted, github.ConclusionCancelled, "ctrl+l s t g l"},
+		{"running", github.StatusInProgress, "", "ctrl+l s t g l x"},
 	}
 
 	for _, tt := range tests {

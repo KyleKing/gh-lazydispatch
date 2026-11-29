@@ -163,11 +163,12 @@ func TestLogsViewerModal_QuickFilters(t *testing.T) {
 		t.Error("expected warning filter after w key")
 	}
 
-	// Press a for all
+	// a moved to the filter cycle, which still reaches all.
 	_, _ = modal.Update(tea.KeyPressMsg{Code: 'a', Text: "a"})
 
-	if modal.filterCfg.Level != logs.FilterAll {
-		t.Error("expected all filter after a key")
+	if modal.filterCfg.Level != logs.FilterWarnings || !strings.Contains(modal.exportStatus, "a moved to f") {
+		t.Errorf("a left level %v and notice %q, want the filter untouched and a moved notice",
+			modal.filterCfg.Level, modal.exportStatus)
 	}
 }
 
@@ -201,11 +202,11 @@ func TestLogsViewerModal_ToggleCaseSensitivity(t *testing.T) {
 
 	initialCaseSensitive := modal.filterCfg.CaseSensitive
 
-	// Press i to toggle case sensitivity
-	_, _ = modal.Update(tea.KeyPressMsg{Code: 'i', Text: "i"})
+	// Press c to toggle case sensitivity
+	_, _ = modal.Update(tea.KeyPressMsg{Code: 'c', Text: "c"})
 
 	if modal.filterCfg.CaseSensitive == initialCaseSensitive {
-		t.Error("case sensitivity should have toggled after i key")
+		t.Error("case sensitivity should have toggled after c key")
 	}
 }
 
@@ -246,21 +247,21 @@ func TestLogsViewerModal_CollapseExpand(t *testing.T) {
 	runLogs := createTestRunLogs()
 	modal := NewLogsViewerModal(runLogs, 80, 24)
 
-	// Press C to collapse all
-	_, _ = modal.Update(tea.KeyPressMsg{Code: 'C', Text: "C"})
+	// zM collapses all
+	chord(modal, "zM")
 
 	for stepIdx := range runLogs.Steps {
 		if !modal.collapsedSteps[stepIdx] {
-			t.Errorf("step %d should be collapsed after C key", stepIdx)
+			t.Errorf("step %d should be collapsed after zM", stepIdx)
 		}
 	}
 
-	// Press E to expand all
-	_, _ = modal.Update(tea.KeyPressMsg{Code: 'E', Text: "E"})
+	// zR expands all
+	chord(modal, "zR")
 
 	for stepIdx := range runLogs.Steps {
 		if modal.collapsedSteps[stepIdx] {
-			t.Errorf("step %d should be expanded after E key", stepIdx)
+			t.Errorf("step %d should be expanded after zR", stepIdx)
 		}
 	}
 }
@@ -344,5 +345,12 @@ func TestLogsViewerModal_FocusStepFoldsEverythingElse(t *testing.T) {
 
 	if strings.Contains(view, "Starting setup") {
 		t.Errorf("a folded step's entries are still on screen:\n%s", view)
+	}
+}
+
+// chord presses each character of keys in turn.
+func chord(c Context, keys string) {
+	for _, r := range keys {
+		_, _ = c.Update(tea.KeyPressMsg{Code: r, Text: string(r)})
 	}
 }

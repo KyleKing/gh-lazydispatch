@@ -48,7 +48,7 @@ func defaultInputKeyMap() inputKeyMap {
 	return inputKeyMap{
 		Enter:          key.NewBinding(key.WithKeys("enter")),
 		Escape:         key.NewBinding(key.WithKeys("esc")),
-		RestoreDefault: key.NewBinding(key.WithKeys("ctrl+r", "alt+d")),
+		RestoreDefault: key.NewBinding(key.WithKeys("alt+d")),
 	}
 }
 
@@ -201,10 +201,10 @@ func (m *InputModal) View() string {
 		s.WriteString("\n")
 		s.WriteString(ui.SelectedStyle.Render("! " + m.validationErr))
 		s.WriteString("\n\n")
-		s.WriteString(ui.HelpStyle.Render("[enter] apply anyway  [esc] keep editing  [ctrl+r] restore default"))
+		s.WriteString(ui.HelpStyle.Render("[enter] apply anyway  [esc] keep editing  [alt+d] restore default"))
 	} else {
 		s.WriteString("\n")
-		s.WriteString(ui.HelpStyle.Render("[enter] confirm  [esc] cancel  [ctrl+r] restore default"))
+		s.WriteString(ui.HelpStyle.Render("[enter] confirm  [esc] cancel  [alt+d] restore default"))
 	}
 
 	return s.String()

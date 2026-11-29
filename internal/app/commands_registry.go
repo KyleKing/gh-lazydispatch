@@ -19,6 +19,15 @@ import (
 // guess at when its key is not the one you remember.
 func DefaultRegistry() Registry {
 	return NewRegistry(
+		Command{
+			Name:        "actions",
+			Description: "Open the actions for what has focus",
+			Run: func(m Model, _ []string) (Model, tea.Cmd) {
+				m.openActionMenu()
+
+				return m, nil
+			},
+		},
 		branchCommand(),
 		chainCommand(),
 		runLogCommand("diagnose", "Open a run's log filtered to the failure: :diagnose <run-id>", true),

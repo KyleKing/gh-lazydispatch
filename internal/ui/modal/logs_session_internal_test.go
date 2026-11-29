@@ -133,7 +133,7 @@ func TestLogsViewer_FoldingSectionsIsReversible(t *testing.T) {
 	m := newSizedViewer(t)
 	full := m.View()
 
-	m = press(t, m, tea.KeyPressMsg{Code: 'C', Text: "C"})
+	chord(m, "zM")
 
 	collapsed := m.View()
 	if collapsed == full {
@@ -141,7 +141,7 @@ func TestLogsViewer_FoldingSectionsIsReversible(t *testing.T) {
 	}
 
 	m = press(t, m, tea.KeyPressMsg{Code: tea.KeyEnter})
-	m = press(t, m, tea.KeyPressMsg{Code: 'E', Text: "E"})
+	chord(m, "zR")
 
 	if m.View() != full {
 		t.Error("expand all did not restore the original view")

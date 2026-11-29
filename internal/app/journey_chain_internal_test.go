@@ -148,9 +148,7 @@ func TestJourney_ClearingLiveRuns(t *testing.T) {
 	}
 
 	m.focused = PaneRight
-	for m.rightPanel.ActiveTab() != panes.TabLive {
-		m = pressRune(t, m, ']')
-	}
+	m.rightPanel.SetTab(panes.TabLive)
 
 	m = pressRune(t, m, 'd')
 

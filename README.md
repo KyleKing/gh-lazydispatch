@@ -45,7 +45,7 @@ gh lazydispatch
 
 It finds every workflow with a `workflow_dispatch` trigger and lists them. `tab` moves between panes, `enter` runs the highlighted workflow, and `?` opens the keymap.
 
-When you do not remember a key, `a` lists the actions that apply to whatever has focus and `:` opens a command bar that completes over this repository's own branches, chains, and workflows.
+When you do not remember a key, `,` lists the actions that apply to whatever has focus and `:` opens a command bar that completes over this repository's own branches, chains, and workflows.
 
 The TUI logs the keys you press and every run logs the subcommand and flag names it used, never their values or arguments, to `$LAZYDISPATCH_USAGE_DIR` or `~/Sync/.lazydispatch/usage/` when that exists, and `gh lazydispatch export keys` lists the ones you never use.
 

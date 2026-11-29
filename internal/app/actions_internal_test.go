@@ -168,7 +168,7 @@ func TestActionMenu_LeaderOpensOnTheFocusedPaneAndRunsItsKey(t *testing.T) {
 	m := loadedModel(t)
 	m.focused = PaneWorkflows
 
-	m = pressRune(t, m, 'a')
+	m = pressRune(t, m, ',')
 	if !m.modalStack.HasActive() {
 		t.Fatal("the leader opened no menu")
 	}

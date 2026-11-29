@@ -18,12 +18,21 @@ const (
 	nameBranch         = "branch"
 	nameRunsTab        = "Runs"
 	nameCancelRun      = "cancel this run"
+	keyEsc             = "esc"
 	nameDiagnose       = "diagnose the failure"
 	nameRerunFailed    = "re-run the failed jobs"
 	nameViewLogs       = "view logs"
 	nameTimelineAction = "timeline for this run"
 	nameWorkflow       = "workflow"
 	paneWorkflows      = "Workflows"
+)
+
+// The keys an action-menu row presses: the pane's own key where it has one, so the menu teaches it.
+const (
+	keyBranch = "b b"
+	keyLogs   = "g l"
+	keyReload = "ctrl+l"
+	keyRerun  = "r"
 )
 
 // paneAction is one verb the action leader offers, scoped to a pane. Keys are
@@ -86,7 +95,7 @@ func (m Model) workflowActions() []paneAction {
 	}
 
 	return []paneAction{
-		{key: "b", name: nameBranch, run: Model.openBranchModal},
+		{key: keyBranch, name: nameBranch, run: Model.openBranchModal},
 		{key: "c", name: "run a chain", run: Model.openChainSelectModal},
 		run,
 		{key: "w", name: "toggle watch after dispatch", run: Model.toggleWatch},
@@ -95,18 +104,18 @@ func (m Model) workflowActions() []paneAction {
 
 func configActions() []paneAction {
 	return []paneAction{
-		{key: "b", name: nameBranch, run: Model.openBranchModal},
+		{key: keyBranch, name: nameBranch, run: Model.openBranchModal},
 		{key: "f", name: "filter inputs", run: Model.openFilterModal},
-		{key: "ctrl+r", name: "reset inputs to their defaults", run: Model.openResetModal},
+		{key: "R", name: "reset inputs to their defaults", run: Model.openResetModal},
 		{key: "w", name: "toggle watch after dispatch", run: Model.toggleWatch},
-		{key: "y", name: "copy the dispatch command", run: Model.copyCommandToClipboard},
+		{key: "Y", name: "copy the dispatch command", run: Model.copyCommandToClipboard},
 	}
 }
 
 func (m Model) historyActions() []paneAction {
 	actions := []paneAction{
 		{key: "t", name: nameTimelineAction, run: Model.timelineForSelection},
-		{key: "v", name: nameViewLogs, run: Model.viewSelectedLogs},
+		{key: keyLogs, name: nameViewLogs, run: Model.viewSelectedLogs},
 	}
 
 	// Remapping only means something for an entry whose inputs no longer fit
@@ -134,7 +143,7 @@ func (m Model) liveActions() []paneAction {
 		{key: "d", name: "stop watching " + markLabel(marked), run: Model.unwatchMarkedRuns},
 		{key: "D", name: "stop watching every completed run", run: Model.clearCompletedRunsAction},
 		{key: "x", name: nameCancelRun, run: Model.cancelSelectedRun, needs: runState.active},
-		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
+		{key: keyRerun, name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
 	}
 }
 
@@ -150,7 +159,7 @@ func (m *Model) openActionMenu() {
 		items = append(items, modal.ActionItem{Key: action.key, Name: action.name})
 	}
 
-	m.modalStack.Push(modal.NewActionMenuModal(menu.title, menu.target, items))
+	m.modalStack.Push(modal.NewActionMenuModal(menu.title, menu.target, items, keyActions))
 }
 
 // handleActionResult runs the verb the menu returned.
@@ -263,20 +272,20 @@ func timelineActions() []paneAction {
 	return []paneAction{
 		{key: "d", name: nameDiagnose, run: Model.diagnoseSelectedRun, needs: runState.failed},
 		{key: keyEnter, name: "drill into the selected job's steps", run: Model.drillTimeline},
-		{key: "esc", name: "back out of the run", run: Model.undrillTimeline},
+		{key: keyEsc, name: "back out of the run", run: Model.undrillTimeline},
 		{key: "s", name: "the selected step's log", run: Model.logsForSelectedStep},
-		{key: "v", name: nameViewLogs, run: Model.logsForSelectedRun},
+		{key: keyLogs, name: nameViewLogs, run: Model.logsForSelectedRun},
 		{key: "x", name: nameCancelRun, run: Model.cancelSelectedRun, needs: runState.active},
-		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
+		{key: keyRerun, name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
 	}
 }
 
 func flakyActions() []paneAction {
 	return []paneAction{
-		{key: "r", name: "reload the run history", run: Model.reloadFlaky},
+		{key: keyReload, name: "reload the run history", run: Model.reloadFlaky},
 		{key: "t", name: nameTimelineAction, run: Model.timelineForSelection},
-		{key: "v", name: nameViewLogs, run: Model.logsForSelectedRun},
-		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
+		{key: keyLogs, name: nameViewLogs, run: Model.logsForSelectedRun},
+		{key: keyRerun, name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
 	}
 }
 

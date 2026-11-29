@@ -1,11 +1,12 @@
 package app
 
 import (
+	"strings"
 	"time"
 
-	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"github.com/kyleking/aragonite/keyusage"
+	"github.com/kyleking/aragonite/tui/keys"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/ui/modal"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/ui/panes"
@@ -77,55 +78,51 @@ func (m Model) recordKey(msg tea.KeyPressMsg) {
 	m.usage.Key(m.paneContext(), msg.String())
 }
 
-// Keymap is every context recordKey names, built from the key tables the panes
-// and modals dispatch on.
+// Keymap is every context recordKey names, built from the keymap the panes dispatch
+// on and the key tables the modals dispatch on.
 func Keymap() keyusage.Keymap {
 	km := modal.Keymap()
-	keys := DefaultKeyMap()
+	bound := usageBindings(newKeymap().Bound(keys.List))
 
-	left := []key.Binding{keys.PaneRight}
-	right := []key.Binding{keys.PaneLeft, keys.PaneRight, keys.Reload}
-	global := []key.Binding{
-		keys.Actions, keys.Branch, keys.Chain, keys.Command, keys.Down, keys.Enter, keys.Escape, keys.Help,
-		keys.LiveView, keys.Quit, keys.ShiftTab, keys.Tab, keys.TabNext, keys.TabPrev, keys.Up, keys.Watch,
+	for _, ctx := range []string{ctxChains, ctxConfig, ctxFlaky, ctxHistory, ctxLive, ctxRuns, ctxWorkflows} {
+		km[ctx] = bound
 	}
-
-	km[ctxWorkflows] = join(global, left, []key.Binding{keys.Mark}, digits(keys.WorkflowKeys()[1:], "select workflow"))
-	km[ctxWorkflows] = append(km[ctxWorkflows], toBinding(keys.Workflow0))
-	km[ctxChains] = join(global, left)
-	km[ctxConfig] = join(global, left, []key.Binding{keys.Copy, keys.Edit, keys.Filter, keys.Reset},
-		digits(append(keys.InputKeys()[:9:9], keys.Input0), "edit input"))
-	km[ctxRuns] = join(global, right, []key.Binding{keys.Scope})
-	km[ctxLive] = join(global, right, []key.Binding{keys.Clear, keys.ClearAll, keys.Mark})
-	km[ctxHistory] = join(global, right, []key.Binding{keys.ViewLogs})
-	km[ctxFlaky] = join(global, right)
 
 	return km
 }
 
-func join(groups ...[]key.Binding) []keyusage.Binding {
+// usageBindings reads a chord as its first key with the keys that follow it as kids, which is how
+// the usage log counts a sequence.
+func usageBindings(bound []keys.Binding) []keyusage.Binding {
 	var out []keyusage.Binding
 
-	for _, g := range groups {
-		for _, b := range g {
-			out = append(out, toBinding(b))
+	prefixes := map[string]int{}
+
+	for _, b := range bound {
+		var single []string
+
+		for _, seq := range b.Keys {
+			parts := strings.Fields(seq)
+			if len(parts) == 1 {
+				single = append(single, seq)
+
+				continue
+			}
+
+			i, ok := prefixes[parts[0]]
+			if !ok {
+				i = len(out)
+				prefixes[parts[0]] = i
+				out = append(out, keyusage.Binding{Keys: []string{parts[0]}, What: "go to"})
+			}
+
+			out[i].Kids = append(out[i].Kids, keyusage.Binding{Keys: []string{parts[1]}, What: b.What})
+		}
+
+		if len(single) > 0 {
+			out = append(out, keyusage.Binding{Keys: single, What: b.What})
 		}
 	}
 
 	return out
-}
-
-func toBinding(b key.Binding) keyusage.Binding {
-	return keyusage.Binding{Keys: b.Keys(), What: b.Help().Desc}
-}
-
-// digits is the numbered bindings as one, since each reaches the row its digit names.
-func digits(bs []key.Binding, what string) []key.Binding {
-	var keys []string
-
-	for _, b := range bs {
-		keys = append(keys, b.Keys()...)
-	}
-
-	return []key.Binding{key.NewBinding(key.WithKeys(keys...), key.WithHelp("1-9", what))}
 }

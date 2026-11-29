@@ -268,23 +268,16 @@ func TestUpdate_UpDown_Config(t *testing.T) {
 	}
 }
 
-// `m` marks the row under the cursor, which is what makes a verb act on a set
-// rather than on the selection, and `space` stays free.
-func TestUpdate_Mark(t *testing.T) {
+// `space` checks the row under the cursor, which is what makes a verb act on a set
+// rather than on the selection.
+func TestUpdate_SpaceChecks(t *testing.T) {
 	t.Parallel()
 
 	m := New(testWorkflows(), testHistory(), "owner/repo")
 	m.focused = PaneWorkflows
 
-	result, _ := m.Update(tea.KeyPressMsg{Code: ' ', Text: " "})
-	m = asModel(t, result)
-
-	if m.markedWorkflows.Len() != 0 {
-		t.Fatal("space marked a row")
-	}
-
-	msg := tea.KeyPressMsg{Code: 'm', Text: "m"}
-	result, _ = m.Update(msg)
+	msg := tea.KeyPressMsg{Code: ' ', Text: " "}
+	result, _ := m.Update(msg)
 	m = asModel(t, result)
 
 	wf := m.SelectedWorkflow()
@@ -293,14 +286,14 @@ func TestUpdate_Mark(t *testing.T) {
 	}
 
 	if !m.markedWorkflows.Has(wf.Filename) {
-		t.Errorf("m did not mark %s", wf.Filename)
+		t.Errorf("space did not check %s", wf.Filename)
 	}
 
 	result, _ = m.Update(msg)
 	m = asModel(t, result)
 
 	if m.markedWorkflows.Len() != 0 {
-		t.Error("a second m did not unmark the row")
+		t.Error("a second space did not uncheck the row")
 	}
 }
 

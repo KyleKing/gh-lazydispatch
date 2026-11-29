@@ -70,7 +70,7 @@ func (m *Model) closeCommandBar() {
 // actions its letters are bound to.
 func (m Model) handleCommandKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
-	case "esc":
+	case keyEsc:
 		m.closeCommandBar()
 
 		return m, nil

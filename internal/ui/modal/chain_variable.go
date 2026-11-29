@@ -83,8 +83,8 @@ func NewChainVariableModal(chainName string, chainDef *config.Chain) *ChainVaria
 			Up:             key.NewBinding(key.WithKeys("up", "k")),
 			Down:           key.NewBinding(key.WithKeys("down", "j")),
 			Edit:           key.NewBinding(key.WithKeys("e", "enter")),
-			RestoreDefault: key.NewBinding(key.WithKeys("ctrl+r")),
-			Toggle:         key.NewBinding(key.WithKeys("space")),
+			RestoreDefault: key.NewBinding(key.WithKeys("alt+d")),
+			Toggle:         key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "check")),
 			NextOption:     key.NewBinding(key.WithKeys("right", "l", "tab")),
 			PrevOption:     key.NewBinding(key.WithKeys("left", "h", "shift+tab")),
 		},
@@ -350,7 +350,7 @@ func (m *ChainVariableModal) View() string {
 
 		s.WriteString(renderHints(m.width,
 			"[↑↓] navigate", "[←→/space] change", "[e] edit",
-			"[enter] accept", "[ctrl+r] default", "[esc] cancel"))
+			"[enter] accept", "[alt+d] default", "[esc] cancel"))
 	}
 
 	return s.String()

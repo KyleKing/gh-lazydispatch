@@ -9,6 +9,7 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 	"github.com/kyleking/aragonite/keyusage"
+	"github.com/kyleking/aragonite/tui/keys"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/chain"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/config"
@@ -86,7 +87,8 @@ type Model struct {
 	pendingChainName        string
 	pendingInputName        string
 	filterText              string
-	keys                    KeyMap
+	keys                    *keys.Keymap
+	matcher                 *keys.Matcher
 	environments            []string
 	inputOrder              []string
 	filteredInputs          []string
@@ -141,7 +143,11 @@ func New(workflows []workflow.File, history *frecency.Store, repo string, opts .
 	ctx := context.Background()
 	currentBranch := git.GetCurrentBranch(ctx)
 
+	km := newKeymap()
+
 	m := Model{
+		keys:             km,
+		matcher:          keys.NewMatcher(km),
 		focused:          PaneWorkflows,
 		workflows:        workflows,
 		history:          history,
@@ -149,7 +155,6 @@ func New(workflows []workflow.File, history *frecency.Store, repo string, opts .
 		branch:           currentBranch,
 		inputs:           make(map[string]string),
 		modalStack:       modal.NewStack(),
-		keys:             DefaultKeyMap(),
 		selectedInput:    -1,
 		selectedWorkflow: -1,
 		rightPanel:       panes.NewTabbedRight(),

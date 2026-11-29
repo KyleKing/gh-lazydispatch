@@ -100,6 +100,17 @@ func pressRune(t *testing.T, m Model, code rune) Model {
 	return applyMsg(t, m, tea.KeyPressMsg{Code: code, Text: string(code)})
 }
 
+// pressKeys presses each rune of keys in turn, which is how a two-key sequence arrives.
+func pressKeys(t *testing.T, m Model, keys string) Model {
+	t.Helper()
+
+	for _, r := range keys {
+		m = pressRune(t, m, r)
+	}
+
+	return m
+}
+
 func pressSpecial(t *testing.T, m Model, code rune) Model {
 	t.Helper()
 

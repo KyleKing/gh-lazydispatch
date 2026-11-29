@@ -41,13 +41,13 @@ func TestKeyRouting_BracketMovesTabsAndLOpensLiveView(t *testing.T) {
 	m := resize(t, newRenderModel(), 120, 40)
 	m.focused = PaneRight
 
-	m = pressRune(t, m, ']')
+	m = pressKeys(t, m, "]t")
 	if got := m.rightPanel.ActiveTab(); got != panes.TabLive {
-		t.Fatalf("] moved to tab %v, want %v", got, panes.TabLive)
+		t.Fatalf("]t moved to tab %v, want %v", got, panes.TabLive)
 	}
 
 	if m.modalStack.HasActive() {
-		t.Fatal("] opened a modal instead of switching tabs")
+		t.Fatal("]t opened a modal instead of switching tabs")
 	}
 
 	m.watcher = nil

@@ -143,7 +143,7 @@ func bound(table any, k string) bool {
 // samples are one of each modal that has a key table, built from empty inputs.
 func samples() []Context {
 	return []Context{
-		NewActionMenuModal("", "", nil),
+		NewActionMenuModal("", "", nil, ","),
 		NewChainConfirmModal("", &config.Chain{}, nil, "", false),
 		NewChainRerunModal(&frecency.HistoryEntry{}),
 		NewChainSelectModal(&config.WfdConfig{}),

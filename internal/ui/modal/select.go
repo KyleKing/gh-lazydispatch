@@ -34,7 +34,7 @@ func defaultSelectKeyMap() selectKeyMap {
 		Down:           key.NewBinding(key.WithKeys("down", "j")),
 		Enter:          key.NewBinding(key.WithKeys("enter")),
 		Escape:         key.NewBinding(key.WithKeys("esc")),
-		RestoreDefault: key.NewBinding(key.WithKeys("ctrl+r", "alt+d")),
+		RestoreDefault: key.NewBinding(key.WithKeys("alt+d")),
 		Up:             key.NewBinding(key.WithKeys("up", "k")),
 	}
 }
@@ -130,7 +130,7 @@ func (m *SelectModal) View() string {
 		}
 	}
 
-	s.WriteString("\n\n" + ui.HelpStyle.Render("[↑↓] navigate  [enter] select  [ctrl+r] default  [esc] cancel"))
+	s.WriteString("\n\n" + ui.HelpStyle.Render("[↑↓] navigate  [enter] select  [alt+d] default  [esc] cancel"))
 
 	return s.String()
 }

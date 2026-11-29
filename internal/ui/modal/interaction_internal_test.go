@@ -36,8 +36,8 @@ func pressKey(name string) tea.KeyPressMsg {
 		return tea.KeyPressMsg{Code: tea.KeyLeft}
 	case "right":
 		return tea.KeyPressMsg{Code: tea.KeyRight}
-	case "ctrl+r":
-		return tea.KeyPressMsg{Code: 'r', Mod: tea.ModCtrl}
+	case "alt+d":
+		return tea.KeyPressMsg{Code: 'd', Mod: tea.ModAlt}
 	}
 
 	return tea.KeyPressMsg{Code: rune(name[0]), Text: name}
@@ -127,9 +127,9 @@ func TestInputModal_WarnsOnceThenAppliesAnyway(t *testing.T) {
 
 	// Restoring the default is what makes the warning recoverable without
 	// retyping, so it has to clear the warning too.
-	restored, _ := kept.Update(pressKey("ctrl+r"))
+	restored, _ := kept.Update(pressKey("alt+d"))
 	if !strings.Contains(ansi.Strip(restored.View()), "v1.0.0") {
-		t.Errorf("ctrl+r did not restore the default:\n%s", ansi.Strip(restored.View()))
+		t.Errorf("alt+d did not restore the default:\n%s", ansi.Strip(restored.View()))
 	}
 }
 
@@ -362,7 +362,9 @@ func TestChainStatusModal_StopsAChainAndReadsAFinishedOne(t *testing.T) {
 	}
 
 	// A chain still running has no log to open yet, and one that failed does.
-	if _, cmd := running.Update(pressKey("v")); cmd != nil {
+	chord(running, "g")
+
+	if _, cmd := running.Update(pressKey("l")); cmd != nil {
 		t.Error("a running chain offered a log to read")
 	}
 
@@ -372,7 +374,9 @@ func TestChainStatusModal_StopsAChainAndReadsAFinishedOne(t *testing.T) {
 	failed := NewChainStatusModal(state)
 	failed.SetCommands([]string{"gh workflow run ci.yml"}, "main")
 
-	_, cmd = failed.Update(pressKey("v"))
+	chord(failed, "g")
+
+	_, cmd = failed.Update(pressKey("l"))
 	if cmd == nil {
 		t.Fatal("a failed chain offered no log to read")
 	}
@@ -380,6 +384,11 @@ func TestChainStatusModal_StopsAChainAndReadsAFinishedOne(t *testing.T) {
 	msg, ok := cmd().(ChainStatusViewLogsMsg)
 	if !ok || !msg.ErrorsOnly || msg.Branch != "main" {
 		t.Errorf("reading a failed chain's log asked for %#v", cmd())
+	}
+
+	// v moved to g l, and says so rather than doing nothing.
+	if _, cmd := failed.Update(pressKey("v")); cmd != nil || !strings.Contains(failed.View(), "v moved to gl") {
+		t.Errorf("v did not answer with where it went:\n%s", failed.View())
 	}
 }
 
@@ -447,9 +456,9 @@ func TestRunActionModal_NamesWhatItWillRunAndAnswersBothWays(t *testing.T) {
 func TestActionMenuModal_AnswersWithTheKeyBesideThePickedVerb(t *testing.T) {
 	t.Parallel()
 
-	items := []ActionItem{{Key: "b", Name: "branch"}, {Key: "w", Name: "toggle watch"}}
+	items := []ActionItem{{Key: "b b", Name: "branch"}, {Key: "w", Name: "toggle watch"}}
 
-	picked, cmd := typeKeys(t, NewActionMenuModal("Workflows", "CI on main", items), "down").
+	picked, cmd := typeKeys(t, NewActionMenuModal("Workflows", "CI on main", items, ","), "down").
 		Update(pressKey("enter"))
 
 	if !picked.IsDone() || cmd == nil {
@@ -462,12 +471,17 @@ func TestActionMenuModal_AnswersWithTheKeyBesideThePickedVerb(t *testing.T) {
 
 	// The key itself works too, which is what makes the menu a reference
 	// rather than a step.
-	direct, cmd := NewActionMenuModal("Workflows", "CI on main", items).Update(pressKey("b"))
+	menu := NewActionMenuModal("Workflows", "CI on main", items, ",")
+	if waiting, _ := menu.Update(pressKey("b")); waiting.IsDone() {
+		t.Fatal("the first key of a chord answered before the second")
+	}
+
+	direct, cmd := menu.Update(pressKey("b"))
 	if !direct.IsDone() || cmd == nil {
 		t.Fatal("pressing a verb's own key answered nothing")
 	}
 
-	if got, ok := cmd().(ActionResultMsg); !ok || got.Key != "b" {
+	if got, ok := cmd().(ActionResultMsg); !ok || got.Key != "b b" {
 		t.Errorf("the key answered %#v", cmd())
 	}
 }

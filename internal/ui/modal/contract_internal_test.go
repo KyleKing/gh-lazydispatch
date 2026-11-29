@@ -89,8 +89,8 @@ func contractModals() []struct {
 	}{
 		{"action_menu", func() Context {
 			return NewActionMenuModal("Workflows", "CI (ci.yml) on main", []ActionItem{
-				{Key: "b", Name: "branch"}, {Key: "enter", Name: "run the selected workflow"},
-			})
+				{Key: "b b", Name: "branch"}, {Key: "enter", Name: "run the selected workflow"},
+			}, ",")
 		}},
 		{"branch", func() Context {
 			return NewSimpleBranchModal("Select Branch", []string{"main", "develop", "feature/a"}, "main", "main")

@@ -8,6 +8,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/kyleking/aragonite/tui/keyhint"
+	"github.com/kyleking/aragonite/tui/keys"
 	"github.com/kyleking/aragonite/tui/table"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/chain"
@@ -193,7 +194,7 @@ func (m Model) viewTopStatusBar() string {
 }
 
 func (m Model) viewFooterBar() string {
-	pinned := keyhint.Pinned(footerStyles(), footerPinned())
+	pinned := keyhint.Pinned(footerStyles(), m.footerPinned())
 	room := m.width - 1 - ansi.StringWidth(pinned) - len(footerGap)
 
 	switch {
@@ -206,13 +207,21 @@ func (m Model) viewFooterBar() string {
 		}
 
 		return m.alongsidePinned(style.Render(" "+ansi.Truncate(m.status, max(room, 0), "…")), pinned)
+	case len(m.matcher.Pending()) > 0:
+		prefix := strings.Join(m.matcher.Pending(), "")
+
+		return ui.HelpStyle.Render(" " + prefix + "  " + keyhint.Fit(
+			footerStyles(), m.keys.Next(keys.List, m.matcher.Pending()), m.width-len(prefix)-footerMargin))
 	}
 
-	hints := append(footerLeaders(), m.footerHints()...)
-	hints = append(hints, footerPinned()...)
+	hints := append(m.footerLeaders(), m.footerHints()...)
+	hints = append(hints, m.footerPinned()...)
 
 	return ui.HelpStyle.Render(" ") + keyhint.Fit(footerStyles(), hints, m.width-1)
 }
+
+// footerMargin is the cells a footer line spends on its own padding.
+const footerMargin = 4
 
 // alongsidePinned right-aligns the pinned hints against what the footer is
 // saying, so a status or a typed command never hides help and quit.
@@ -232,46 +241,56 @@ func footerStyles() keyhint.Styles {
 // footerGap separates the pinned hints from a typed line or a status.
 const footerGap = "   "
 
+// hint is action's footer hint as the keymap words it, so a key that moves changes the footer
+// with it.
+func (m Model) hint(action string) keyhint.Hint {
+	h, _ := m.keys.Hint(action)
+
+	return h
+}
+
 // footerPinned are the hints a tight footer sheds last: everything else is
 // reachable through help or the leaders, and the way out must stay.
-func footerPinned() []keyhint.Hint {
-	return []keyhint.Hint{{Key: "?", What: "help", Pin: true}, {Key: "q", What: "quit", Pin: true}}
+func (m Model) footerPinned() []keyhint.Hint {
+	help, quit := m.hint(keys.ActionHelp), m.hint(keys.ActionQuit)
+	help.Pin, quit.Pin = true, true
+
+	return []keyhint.Hint{help, quit}
 }
 
 // footerLeaders open the two ways to every other verb, so they outlast the
 // hints naming one pane's keys.
-func footerLeaders() []keyhint.Hint {
-	return []keyhint.Hint{
-		{Key: "Tab", What: "pane", Priority: leaderPriority},
-		{Key: "a", What: "actions", Priority: leaderPriority},
-		{Key: ":", What: "command", Priority: leaderPriority},
+func (m Model) footerLeaders() []keyhint.Hint {
+	leaders := []keyhint.Hint{m.hint(keys.ActionSwitchPane), m.hint(actionActions), m.hint(keys.ActionPalette)}
+	for i := range leaders {
+		leaders[i].Priority = leaderPriority
 	}
+
+	return leaders
 }
 
 // leaderPriority outranks the zero Priority of a pane's own hints.
 const leaderPriority = 1
 
-// labelEnter is the Enter key as the footer names it.
-const labelEnter = "Enter"
-
 // Hints repeated across panes, so the same key reads the same wherever it is
 // offered.
-var (
-	hintSelect   = keyhint.Hint{Key: "j/k", What: "select"}
-	hintTimeline = keyhint.Hint{Key: labelEnter, What: "timeline"}
-)
+var hintSelect = keyhint.Hint{Key: "j/k", What: "select"}
 
 // footerHints are the keys worth naming for whatever has focus. They are the
 // droppable half of the footer, so each is short and the most useful comes
 // first.
 func (m Model) footerHints() []keyhint.Hint {
+	run := m.hint(actionOpen)
+
 	switch m.focused {
 	case PaneWorkflows:
-		return []keyhint.Hint{{Key: labelEnter, What: nameRun}, {Key: "m", What: "mark"}, hintSelect}
+		return []keyhint.Hint{run, m.hint(string(keys.TickCheck)), hintSelect}
 	case PaneChains:
-		return []keyhint.Hint{{Key: labelEnter, What: "run chain"}, hintSelect}
+		run.What = "run chain"
+
+		return []keyhint.Hint{run, hintSelect}
 	case PaneConfig:
-		return []keyhint.Hint{{Key: labelEnter, What: nameRun}, {Key: "1-0", What: "edit"}, {Key: "/", What: "filter"}}
+		return []keyhint.Hint{run, {Key: "1-0", What: "edit"}, m.hint(keys.ActionSearch)}
 	case PaneRight:
 		return m.rightPanelHints()
 	}
@@ -280,27 +299,35 @@ func (m Model) footerHints() []keyhint.Hint {
 }
 
 func (m Model) rightPanelHints() []keyhint.Hint {
-	if m.rightPanel.Detail() != nil {
-		return []keyhint.Hint{{Key: labelEnter, What: "steps"}, {Key: "Esc", What: "back"}, {Key: "v", What: "logs"}}
+	enter := func(what string) keyhint.Hint {
+		h := m.hint(actionOpen)
+		h.What = what
+
+		return h
 	}
 
-	tabs := keyhint.Hint{Key: "[/]", What: "tab"}
-	reload := keyhint.Hint{Key: "r", What: "reload"}
+	if m.rightPanel.Detail() != nil {
+		return []keyhint.Hint{enter("steps"), {Key: keyEsc, What: "back"}, m.hint(actionViewLogs)}
+	}
+
+	tabs := keyhint.Hint{Key: m.hint(actionTabPrev).Key + "/" + m.hint(actionTabNext).Key, What: "tab"}
+	reload := m.hint(keys.ActionReload)
+	timeline := enter("timeline")
 
 	switch m.rightPanel.ActiveTab() {
 	case panes.TabHistory:
-		return []keyhint.Hint{tabs, hintSelect, {Key: labelEnter, What: "apply"}}
+		return []keyhint.Hint{tabs, hintSelect, enter("apply")}
 	case panes.TabLive:
-		return []keyhint.Hint{tabs, hintSelect, {Key: "m", What: "mark"}, hintTimeline}
+		return []keyhint.Hint{tabs, hintSelect, m.hint(string(keys.TickCheck)), timeline}
 	case panes.TabFlaky:
-		return []keyhint.Hint{tabs, hintSelect, reload, hintTimeline}
+		return []keyhint.Hint{tabs, hintSelect, reload, timeline}
 	case panes.TabRuns:
-		open := hintTimeline
+		open := timeline
 		if m.rightPanel.Runs().Scope() != panes.ScopeBranch {
-			open = keyhint.Hint{Key: labelEnter, What: "runs"}
+			open = enter("runs")
 		}
 
-		return []keyhint.Hint{tabs, hintSelect, {Key: "s", What: "scope"}, reload, open}
+		return []keyhint.Hint{tabs, hintSelect, m.hint(actionRunScope), reload, open}
 	}
 
 	return nil
@@ -572,7 +599,7 @@ func (m Model) viewConfigPane(width, height int) string {
 	content.WriteString(m.renderTableRows(layout, height))
 
 	content.WriteString("\n\n")
-	content.WriteString(ui.SubtitleStyle.Render("Command ([y] copy):"))
+	content.WriteString(ui.SubtitleStyle.Render("Command ([Y] copy):"))
 	content.WriteString("\n")
 
 	cliCmd := m.buildCLIString()
@@ -603,10 +630,10 @@ func (m Model) configHeaderLine(width int) string {
 		watch = "on"
 	}
 
-	head := ui.TitleStyle.Render("Branch") + ": [b] "
-	headWidth := ansi.StringWidth("Branch: [b] ")
+	head := ui.TitleStyle.Render("Branch") + ": [b b] "
+	headWidth := ansi.StringWidth("Branch: [b b] ")
 
-	tails := []string{"  Watch: [w] " + watch, "  [ctrl+r] reset"}
+	tails := []string{"  Watch: [w] " + watch, "  [R] reset"}
 	room := width - headWidth - ansi.StringWidth(branch)
 
 	kept := ""

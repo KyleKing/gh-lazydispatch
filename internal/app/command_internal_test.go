@@ -147,7 +147,7 @@ func TestJourney_EscapeAbandonsTheCommandBar(t *testing.T) {
 		t.Error("escape left the bar open")
 	}
 
-	m = pressRune(t, m, 'a')
+	m = pressRune(t, m, ',')
 	if !m.modalStack.HasActive() {
 		t.Error("keys did not reach the app after the bar closed")
 	}

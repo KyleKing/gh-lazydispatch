@@ -312,7 +312,7 @@ func (m FlakyModel) ViewContent() string {
 	case m.err != nil:
 		return ui.SubtitleStyle.Render("Could not read runs") + "\n\n" + ui.NormalStyle.Render(m.err.Error())
 	case !m.loaded:
-		return ui.SubtitleStyle.Render("Not loaded") + "\n\n" + ui.HelpStyle.Render("[r] load")
+		return ui.SubtitleStyle.Render("Not loaded") + "\n\n" + ui.HelpStyle.Render("[ctrl+l] load")
 	case m.rowCount() == 0:
 		return ui.SubtitleStyle.Render("No runs to measure") + "\n\n" +
 			ui.NormalStyle.Render("GitHub has no recent runs of this workflow.")

@@ -159,9 +159,9 @@ func TestJourney_ResetRestoresEveryEditedInput(t *testing.T) {
 	m.focused = PaneConfig
 	m.inputs[testInputEnvironment] = "production"
 
-	m = applyMsg(t, m, tea.KeyPressMsg{Code: 'r', Mod: tea.ModCtrl})
+	m = pressRune(t, m, 'R')
 	if !m.modalStack.HasActive() {
-		t.Fatal("ctrl+r did not open the reset modal")
+		t.Fatal("R did not open the reset modal")
 	}
 
 	if view := m.View().Content; !strings.Contains(view, testInputEnvironment) {
@@ -193,9 +193,9 @@ func TestJourney_RemappingAStaleHistoryEntry(t *testing.T) {
 		t.Fatal("enter on a history entry did not enter preview mode")
 	}
 
-	m = pressRune(t, m, 'a')
+	m = pressRune(t, m, ',')
 	if !m.modalStack.HasActive() {
-		t.Fatal("a did not open the action menu")
+		t.Fatal(", did not open the action menu")
 	}
 
 	if view := m.View().Content; !strings.Contains(view, "remap") {
@@ -222,7 +222,7 @@ func TestJourney_ActionMenuOnlyOffersWhatApplies(t *testing.T) {
 	m.focused = PaneRight
 	m.rightPanel.SetTab(panes.TabHistory)
 
-	m = pressRune(t, m, 'a')
+	m = pressRune(t, m, ',')
 
 	if view := m.View().Content; strings.Contains(view, "remap") {
 		t.Errorf("remap is offered with no entry in preview:\n%s", view)
@@ -231,7 +231,7 @@ func TestJourney_ActionMenuOnlyOffersWhatApplies(t *testing.T) {
 	m = pressSpecial(t, m, tea.KeyEscape)
 
 	m.focused = PaneConfig
-	m = pressRune(t, m, 'a')
+	m = pressRune(t, m, ',')
 
 	view := m.View().Content
 	for _, want := range []string{"reset", "filter", "copy"} {

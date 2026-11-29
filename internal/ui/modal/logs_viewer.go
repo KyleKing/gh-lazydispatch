@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -12,6 +13,7 @@ import (
 	"charm.land/bubbles/v2/viewport"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"github.com/kyleking/aragonite/tui/keys"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/github"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/logs"
@@ -35,6 +37,44 @@ const (
 	panesHeightDivisor = 2
 )
 
+// actionFilterLevel and actionCase are the viewer's own actions that the moved keys point to.
+const (
+	actionFilterLevel = "filter-level"
+	actionCase        = "case"
+)
+
+// foldKeymap is the viewer's chords (the family's fold page) and the keys whose job moved onto them,
+// which answer with where it went for one release.
+//
+//nolint:gochecknoglobals // built once from fixed tables.
+var foldKeymap = newFoldKeymap()
+
+func newFoldKeymap() *keys.Keymap {
+	folds := slices.DeleteFunc(keys.Folds(), func(b keys.Binding) bool {
+		return !slices.Contains([]string{keys.ActionFoldToggle, keys.ActionFoldOpenAll, keys.ActionFoldAll}, b.Action)
+	})
+
+	own := []keys.Binding{
+		{Action: actionFilterLevel, Keys: []string{"f"}, What: "cycle the filter level", Short: "filter"},
+		{Action: actionCase, Keys: []string{"c"}, What: "toggle case sensitivity", Short: "case"},
+	}
+
+	moves := keys.Moves{
+		"C":     keys.ActionFoldAll,
+		"E":     keys.ActionFoldOpenAll,
+		"a":     actionFilterLevel,
+		"i":     actionCase,
+		"space": keys.ActionFoldToggle,
+	}
+
+	km, err := keys.Merge(folds, slices.Concat(own, moves.Bindings()), nil)
+	if err != nil {
+		panic(err)
+	}
+
+	return km
+}
+
 // MatchLocation tracks the position of a search match in the rendered viewport.
 type MatchLocation struct {
 	StepIndex  int // index in filtered.Steps
@@ -53,6 +93,7 @@ type LogsViewerModal struct {
 	runLogs        *logs.RunLogs
 	liveStatus     string
 	exportStatus   string
+	folds          *keys.Matcher
 	keys           logsViewerKeyMap
 	matches        []MatchLocation
 	searchInput    textinput.Model
@@ -75,9 +116,6 @@ type logsViewerKeyMap struct {
 	PrevMatch           key.Binding
 	ExitSearch          key.Binding
 	ToggleStep          key.Binding
-	ExpandAll           key.Binding
-	CollapseAll         key.Binding
-	QuickFilterAll      key.Binding
 	QuickFilterWarnings key.Binding
 	QuickFilterErrors   key.Binding
 	ToggleCaseSensitive key.Binding
@@ -93,13 +131,10 @@ func defaultLogsViewerKeyMap() logsViewerKeyMap {
 		NextMatch:           key.NewBinding(key.WithKeys("n")),
 		PrevMatch:           key.NewBinding(key.WithKeys("N")),
 		ExitSearch:          key.NewBinding(key.WithKeys("esc")),
-		ToggleStep:          key.NewBinding(key.WithKeys("enter", "space")),
-		ExpandAll:           key.NewBinding(key.WithKeys("E")),
-		CollapseAll:         key.NewBinding(key.WithKeys("C")),
-		QuickFilterAll:      key.NewBinding(key.WithKeys("a")),
+		ToggleStep:          key.NewBinding(key.WithKeys("enter")),
 		QuickFilterWarnings: key.NewBinding(key.WithKeys("w")),
 		QuickFilterErrors:   key.NewBinding(key.WithKeys("e")),
-		ToggleCaseSensitive: key.NewBinding(key.WithKeys("i")),
+		ToggleCaseSensitive: key.NewBinding(key.WithKeys("c")),
 		ToggleAutoScroll:    key.NewBinding(key.WithKeys("s")),
 		Export:              key.NewBinding(key.WithKeys("x")),
 	}
@@ -133,6 +168,7 @@ func NewLogsViewerModal(runLogs *logs.RunLogs, width, height int) *LogsViewerMod
 	}
 
 	m := &LogsViewerModal{
+		folds:          keys.NewMatcher(foldKeymap),
 		runLogs:        runLogs,
 		filtered:       filtered,
 		filter:         filter,
@@ -198,6 +234,10 @@ func (m *LogsViewerModal) Update(msg tea.Msg) (Context, tea.Cmd) {
 
 // handleViewerKey handles the logs viewer's non-search key bindings.
 func (m *LogsViewerModal) handleViewerKey(msg tea.KeyPressMsg) (Context, tea.Cmd, bool) {
+	if handled := m.handleChord(msg); handled {
+		return m, nil, true
+	}
+
 	switch {
 	case key.Matches(msg, m.keys.Close):
 		m.done = true
@@ -211,12 +251,6 @@ func (m *LogsViewerModal) handleViewerKey(msg tea.KeyPressMsg) (Context, tea.Cmd
 
 	case key.Matches(msg, m.keys.ToggleFilter):
 		m.cycleFilterLevel()
-		return m, nil, true
-
-	case key.Matches(msg, m.keys.QuickFilterAll):
-		m.filterCfg.Level = logs.FilterAll
-		m.applyFilter()
-
 		return m, nil, true
 
 	case key.Matches(msg, m.keys.QuickFilterWarnings):
@@ -251,20 +285,41 @@ func (m *LogsViewerModal) handleViewerKey(msg tea.KeyPressMsg) (Context, tea.Cmd
 	return m.handleSectionKey(msg)
 }
 
+// handleChord runs a fold chord, answers a key whose job moved with where it went, and waits on a
+// prefix. It reports whether the press was one of those.
+func (m *LogsViewerModal) handleChord(msg tea.KeyPressMsg) bool {
+	match := m.folds.Feed(keys.View, msg.String())
+
+	if match.Pending || match.Canceled {
+		return true
+	}
+
+	if moved, ok := foldKeymap.Move(match.Action); ok {
+		m.exportStatus = moved.Notice
+
+		return true
+	}
+
+	switch match.Action {
+	case keys.ActionFoldToggle:
+		m.toggleStepAtCursor()
+	case keys.ActionFoldOpenAll:
+		m.expandAll()
+	case keys.ActionFoldAll:
+		m.collapseAll()
+	default:
+		return false
+	}
+
+	return true
+}
+
 // handleSectionKey handles the keys that reshape the view rather than the
 // filter: section folding, auto-scroll, and export.
 func (m *LogsViewerModal) handleSectionKey(msg tea.KeyPressMsg) (Context, tea.Cmd, bool) {
 	switch {
 	case key.Matches(msg, m.keys.ToggleStep):
 		m.toggleStepAtCursor()
-		return m, nil, true
-
-	case key.Matches(msg, m.keys.ExpandAll):
-		m.expandAll()
-		return m, nil, true
-
-	case key.Matches(msg, m.keys.CollapseAll):
-		m.collapseAll()
 		return m, nil, true
 
 	case key.Matches(msg, m.keys.ToggleAutoScroll):
@@ -786,11 +841,11 @@ func (m *LogsViewerModal) renderHelp() string {
 	}
 
 	helpParts := []string{
-		"[a] all",
+		"[f] filter level",
 		"[w] warnings",
 		"[e] errors",
 		"[/] search",
-		"[i] case",
+		"[c] case",
 	}
 
 	if len(m.matches) > 0 {
@@ -798,9 +853,9 @@ func (m *LogsViewerModal) renderHelp() string {
 	}
 
 	helpParts = append(helpParts,
-		"[enter/space] toggle section",
-		"[E] expand all",
-		"[C] collapse all",
+		"[enter/za] toggle section",
+		"[zR] expand all",
+		"[zM] collapse all",
 		"[↑↓] scroll",
 	)
 
