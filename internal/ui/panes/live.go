@@ -189,7 +189,7 @@ func (m LiveRunsModel) ViewContent() string {
 
 		rowStyle := ui.TableRowStyle
 		if i == m.selectedIndex {
-			rowStyle = ui.TableSelectedStyle
+			rowStyle = ui.CursorStyle(m.focused)
 		}
 
 		mark := ui.MarkGlyph(m.marks.Has(strconv.FormatInt(run.RunID, 10)))

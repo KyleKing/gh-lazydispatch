@@ -182,7 +182,7 @@ func (m *ChainStatusModal) View() string {
 
 	switch {
 	case m.state.Status == chain.ChainRunning:
-		s.WriteString(ui.HelpStyle.Render("[esc/q] close (continues)  [C-c] stop  [c] copy script"))
+		s.WriteString(ui.HelpStyle.Render("[esc/q] close (continues)  [ctrl+c] stop  [c] copy script"))
 	case m.state.Status == chain.ChainFailed && hasFailedURL:
 		s.WriteString(ui.HelpStyle.Render("[esc/q] close  [o] open in browser  [v] view logs  [c] copy script"))
 	case m.state.Status == chain.ChainCompleted || m.state.Status == chain.ChainFailed:

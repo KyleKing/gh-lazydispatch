@@ -60,7 +60,7 @@ func (m *ErrorModal) View() string {
 	}
 
 	s.WriteString("\n")
-	s.WriteString(ui.HelpStyle.Render("[Enter/Esc] Dismiss"))
+	s.WriteString(ui.HelpStyle.Render("[enter/esc] dismiss"))
 
 	return s.String()
 }

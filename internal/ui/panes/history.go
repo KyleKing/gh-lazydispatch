@@ -137,7 +137,7 @@ func (m HistoryModel) ViewContent() string {
 
 		rowStyle := ui.TableRowStyle
 		if i == m.selectedIndex {
-			rowStyle = ui.TableSelectedStyle
+			rowStyle = ui.CursorStyle(m.focused)
 		}
 
 		content.WriteString(rowStyle.Render(indicator + typeIcon + " " + cells))

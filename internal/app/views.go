@@ -157,11 +157,15 @@ func (m Model) viewTopLeftPane(width, height int, promoted bool) string {
 	return m.viewWorkflowPane(width, height)
 }
 
-// viewTopStatusBar names the global context: the ref every dispatch targets,
+// viewTopStatusBar names the global context: the repository and the ref every dispatch targets,
 // and a chain's progress while one runs. What each pane holds is reported by
 // that pane, so nothing here repeats a count the tab bar already carries.
 func (m Model) viewTopStatusBar() string {
 	var parts []string
+
+	if m.repo != "" {
+		parts = append(parts, m.repo)
+	}
 
 	if m.branch != "" {
 		parts = append(parts, m.branch)
@@ -177,8 +181,8 @@ func (m Model) viewTopStatusBar() string {
 		}
 	}
 
-	left := strings.Join(parts, "  ")
 	right := "lazydispatch"
+	left := ansi.Truncate(strings.Join(parts, "  "), max(m.width-len(right)-footerBarMargin-1, 0), "…")
 
 	padding := m.width - ansi.StringWidth(left) - len(right) - footerBarMargin
 	if padding < 1 {
@@ -424,7 +428,7 @@ func (m Model) viewWorkflowPane(width, height int) string {
 	// the pass-rate view to every workflow; `0` returns to it.
 	allLine := " all workflows"
 	if m.selectedWorkflow == -1 {
-		content.WriteString(ui.SelectedStyle.Render("> " + allLine))
+		content.WriteString(ui.CursorStyle(m.focused == PaneWorkflows).Render("> " + allLine))
 	} else {
 		content.WriteString(ui.TableDefaultStyle.Render("  " + allLine))
 	}
@@ -442,7 +446,7 @@ func (m Model) viewWorkflowPane(width, height int) string {
 		content.WriteString("\n")
 
 		if i == m.selectedWorkflow {
-			content.WriteString(ui.SelectedStyle.Render("> " + line))
+			content.WriteString(ui.CursorStyle(m.focused == PaneWorkflows).Render("> " + line))
 		} else {
 			content.WriteString(ui.NormalStyle.Render("  " + line))
 		}
@@ -683,7 +687,7 @@ func (m Model) renderTableRows(layout table.Layout, height int) string {
 
 		switch {
 		case isSelected:
-			rowStyle = ui.TableSelectedStyle
+			rowStyle = ui.CursorStyle(m.focused == PaneConfig)
 		case isDimmed:
 			rowStyle = ui.TableDimmedStyle
 		case isSpecialValue:

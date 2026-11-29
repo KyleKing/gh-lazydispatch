@@ -389,7 +389,7 @@ func (m FlakyModel) viewRows(
 
 		if i == m.selectedIndex {
 			indicator = "> "
-			rowStyle = ui.TableSelectedStyle
+			rowStyle = ui.CursorStyle(m.focused)
 		}
 
 		glyph, row := cells(layout, i)

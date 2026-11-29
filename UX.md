@@ -27,8 +27,7 @@ Four-region layout with status bar:
 ## Status Bar
 
 The top status bar shows contextual information:
-- `Chains(N)` - Number of configured chains (from `.github/lazydispatch.yml`)
-- `Live(N)` or `Live(N*)` - Watched runs count (`*` indicates active runs)
+- The repository and the branch every dispatch targets
 - `Chain: name (step/total)` - Current chain execution progress
 
 ## Tabbed Right Panel

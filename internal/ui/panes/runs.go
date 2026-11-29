@@ -406,7 +406,7 @@ func (m RunsModel) viewRows(
 
 		rowStyle := ui.TableRowStyle
 		if i == m.selectedIndex {
-			rowStyle = ui.TableSelectedStyle
+			rowStyle = ui.CursorStyle(m.focused)
 		}
 
 		glyph, row := cells(layout, i)

@@ -22,6 +22,8 @@ Press `?` for the help modal. It reads the live keymap, so it always matches the
 | `?`                 | Help                                    |
 | `q` or `ctrl+c`     | Quit                                    |
 
+`?` and `q` stay in the footer when a status message or a typed command fills it, and a failure is drawn in the error color. Modals draw over the screen they act on, which stays visible and dimmed. `esc` backs out one level and never quits.
+
 `gh-lazydispatch --help` also prints a shortcut summary without starting the TUI.
 
 ### Finding a verb you do not know the key for
@@ -30,7 +32,7 @@ Two ways in, which are two different grammars.
 
 `a` opens the verbs that apply to whatever has focus, and only those: remapping a history entry's stale inputs is offered while you are previewing one and absent otherwise, rather than bound to a key that silently does nothing. Each verb keeps its own key, so the menu teaches the keys instead of replacing them.
 
-`:` opens a command bar. Commands have names rather than letters, `tab` completes as far as the candidates agree, and an ambiguous prefix lists what it could not choose between. `:branch`, `:chain`, and `:workflow` complete over the branches, chains, and workflows this repository actually has.
+`:` opens a command bar. Commands have names rather than letters, the list of candidates with what each does is on screen from the first keystroke and narrows as you type, and `tab` completes as far as the candidates agree. `:branch`, `:chain`, and `:workflow` complete over the branches, chains, and workflows this repository actually has.
 
 The frequent keys stay direct: `b` for branch, `w` for watch, `ctrl+r` for reset, `y` to copy the command, digits to jump.
 
@@ -52,7 +54,7 @@ The config pane takes the height its content needs rather than a fixed share, so
 
 Selecting a workflow opens its input configuration, built from the input types the workflow declares. Number keys edit an input by position, `ctrl+r` resets every input to its default, and `y` copies the assembled command. `w` toggles watch mode, which keeps updating the run after dispatch.
 
-The status bar names the global context and nothing a pane already reports: the ref every dispatch targets, and `Chain: name (step/total)` while a chain runs.
+The status bar names the global context and nothing a pane already reports: the repository, the ref every dispatch targets, and `Chain: name (step/total)` while a chain runs.
 
 After a dispatch the right panel moves to the list that now has something to say: Live when watch is on, History otherwise.
 

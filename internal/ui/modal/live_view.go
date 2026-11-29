@@ -97,7 +97,7 @@ func (m *LiveViewModal) View() string {
 	if len(m.runs) == 0 {
 		s.WriteString(ui.SubtitleStyle.Render("No runs being watched"))
 		s.WriteString("\n\n")
-		s.WriteString(ui.HelpStyle.Render("Press l or Esc to close"))
+		s.WriteString(ui.HelpStyle.Render("[l/esc] close"))
 
 		return s.String()
 	}
@@ -107,7 +107,7 @@ func (m *LiveViewModal) View() string {
 	}
 
 	s.WriteString("\n")
-	s.WriteString(ui.HelpStyle.Render("j/k navigate  d clear  D clear all  l/Esc close"))
+	s.WriteString(ui.HelpStyle.Render("[j/k] navigate  [d] clear  [D] clear all  [l/esc] close"))
 
 	return s.String()
 }

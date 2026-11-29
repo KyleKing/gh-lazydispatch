@@ -170,7 +170,7 @@ func (m ChainListModel) ViewContent() string {
 
 		rowStyle := ui.TableRowStyle
 		if i == m.selectedIndex {
-			rowStyle = ui.TableSelectedStyle
+			rowStyle = ui.CursorStyle(m.focused)
 		}
 
 		content.WriteString("\n")

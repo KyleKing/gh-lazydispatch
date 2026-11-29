@@ -241,3 +241,14 @@ func RenderScrollIndicator(hasMore, hasLess bool) string {
 
 	return SubtitleStyle.Render(indicator)
 }
+
+// CursorStyle draws the row under the cursor at full strength in the pane that
+// has focus and as plain muted text in the others, so the border is not the
+// only signal of where keys go.
+func CursorStyle(focused bool) lipgloss.Style {
+	if focused {
+		return TableSelectedStyle
+	}
+
+	return TableRowStyle.Foreground(SoftMutedColor)
+}

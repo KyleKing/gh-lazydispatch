@@ -123,7 +123,7 @@ func (m *ValidationErrorModal) View() string {
 	}
 
 	s.WriteString("\n")
-	s.WriteString(ui.HelpStyle.Render("[f/Enter] Fix Inputs  [c] Continue Anyway  [Esc] Cancel"))
+	s.WriteString(ui.HelpStyle.Render("[f/enter] fix inputs  [c] continue anyway  [esc] cancel"))
 
 	return s.String()
 }

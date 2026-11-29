@@ -90,7 +90,7 @@ func (m *ChainSelectModal) View() string {
 	if len(m.names) == 0 {
 		s.WriteString(ui.SubtitleStyle.Render("No chains defined"))
 		s.WriteString("\n\n")
-		s.WriteString(ui.HelpStyle.Render("Press Esc to close"))
+		s.WriteString(ui.HelpStyle.Render("[esc] close"))
 
 		return s.String()
 	}
@@ -132,7 +132,7 @@ func (m *ChainSelectModal) View() string {
 	}
 
 	s.WriteString("\n")
-	s.WriteString(ui.HelpStyle.Render("j/k navigate  enter select  esc cancel"))
+	s.WriteString(ui.HelpStyle.Render("[j/k] navigate  [enter] select  [esc] cancel"))
 
 	return s.String()
 }
