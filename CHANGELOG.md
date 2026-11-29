@@ -1,3 +1,21 @@
+## v2.2.0 (2026-11-29)
+
+### Feat
+
+- **ui**: name the repo in the header, dim the cursor in unfocused panes, and share one modal hint format
+- **ui**: dim the screen behind modals, pin help and quit, and list command candidates at once
+- **keys**: mark with m, copy with y, reload with r, and build the help from the keymap
+
+### Fix
+
+- **actions**: list only the verbs the selected run's state allows
+- **layout**: give the workflow list its rows before the config and chains panes
+- **runs**: read loading while the first fetch is in flight
+
+### Refactor
+
+- **ui**: draw pass and fail as ✓ and ✗ from one status icon
+
 ## v2.1.0 (2026-11-14)
 
 ### Feat
