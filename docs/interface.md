@@ -48,7 +48,7 @@ The right panel runs the full height of the terminal and holds four tabs: Runs, 
 
 `h` and `l` cross between the columns, and `h` returns to the left pane that had focus rather than to the top of the column.
 
-The config pane takes the height its content needs rather than a fixed share, so a workflow with no inputs leaves the workflow list the rest of the column. Its input table narrows by dropping columns as the column narrows, and the command preview keeps its tail, which is the half carrying the inputs. `y` copies the whole command whatever is on screen.
+The config pane takes the height its content needs rather than a fixed share, so a workflow with no inputs leaves the workflow list the rest of the column. On a short terminal the workflow list keeps the rows it needs to show every workflow, the config pane shrinks first, and the chains pane goes after it. Its input table narrows by dropping columns as the column narrows, and the command preview keeps its tail, which is the half carrying the inputs. `y` copies the whole command whatever is on screen.
 
 Selecting a workflow opens its input configuration, built from the input types the workflow declares. Number keys edit an input by position, `ctrl+r` resets every input to its default, and `y` copies the assembled command. `w` toggles watch mode, which keeps updating the run after dispatch.
 
