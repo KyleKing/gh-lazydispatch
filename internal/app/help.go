@@ -19,7 +19,12 @@ func HelpText() string {
 func (m Model) helpSections() []modal.HelpSection {
 	k := m.keys
 
-	sections := []modal.HelpSection{
+	commands := make([]modal.HelpRow, 0, len(m.registry.Commands()))
+	for _, command := range m.registry.Commands() {
+		commands = append(commands, modal.HelpRow{Keys: commandLeader + command.Name, Desc: command.Description})
+	}
+
+	return []modal.HelpSection{
 		{Title: "Two ways in", Rows: bindingRows(k.Actions, k.Command)},
 		{Title: "Navigation", Rows: bindingRows(
 			k.Tab, k.ShiftTab, k.Up, k.Down, k.PaneLeft, k.PaneRight, k.TabPrev, k.TabNext, k.Enter, k.Escape,
@@ -38,17 +43,9 @@ func (m Model) helpSections() []modal.HelpSection {
 		{Title: "Runs and chains", Rows: bindingRows(
 			k.Scope, k.Reload, k.ViewLogs, k.Chain, k.LiveView, k.Clear, k.ClearAll,
 		)},
+		{Title: "Commands", Rows: commands},
+		{Title: "Application", Rows: bindingRows(k.Help, k.Quit)},
 	}
-
-	commands := make([]modal.HelpRow, 0, len(m.registry.Commands()))
-	for _, command := range m.registry.Commands() {
-		commands = append(commands, modal.HelpRow{Keys: commandLeader + command.Name, Desc: command.Description})
-	}
-
-	return append(sections,
-		modal.HelpSection{Title: "Commands", Rows: commands},
-		modal.HelpSection{Title: "Application", Rows: bindingRows(k.Help, k.Quit)},
-	)
 }
 
 func bindingRows(bindings ...key.Binding) []modal.HelpRow {

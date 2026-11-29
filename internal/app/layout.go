@@ -142,5 +142,7 @@ func (m Model) chainsPaneHeight() int {
 
 // layout resolves the current terminal size against what the stacked panes need.
 func (m Model) layout() paneLayout {
-	return layoutFor(m.width, m.height, m.workflowPaneHeight(), m.configPaneHeight(), m.chainsPaneHeight(), m.chains.Count() == 0)
+	return layoutFor(
+		m.width, m.height, m.workflowPaneHeight(), m.configPaneHeight(), m.chainsPaneHeight(), m.chains.Count() == 0,
+	)
 }

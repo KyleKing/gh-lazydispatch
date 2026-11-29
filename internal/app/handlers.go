@@ -1122,7 +1122,7 @@ func (m Model) buildCLIString() string {
 
 	wf := m.workflows[m.selectedWorkflow]
 
-	args := []string{"workflow", "run", wf.Filename}
+	args := []string{"workflow", nameRun, wf.Filename}
 	if m.branch != "" {
 		args = append(args, "--ref", m.branch)
 	}

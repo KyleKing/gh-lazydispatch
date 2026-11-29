@@ -14,6 +14,7 @@ import (
 // so the same thing reads the same everywhere it is named.
 const (
 	keyEnter           = "enter"
+	nameRun            = "run"
 	nameBranch         = "branch"
 	nameRunsTab        = "Runs"
 	nameCancelRun      = "cancel this run"

@@ -251,11 +251,14 @@ func footerLeaders() []keyhint.Hint {
 // leaderPriority outranks the zero Priority of a pane's own hints.
 const leaderPriority = 1
 
+// labelEnter is the Enter key as the footer names it.
+const labelEnter = "Enter"
+
 // Hints repeated across panes, so the same key reads the same wherever it is
 // offered.
 var (
 	hintSelect   = keyhint.Hint{Key: "j/k", What: "select"}
-	hintTimeline = keyhint.Hint{Key: "Enter", What: "timeline"}
+	hintTimeline = keyhint.Hint{Key: labelEnter, What: "timeline"}
 )
 
 // footerHints are the keys worth naming for whatever has focus. They are the
@@ -264,11 +267,11 @@ var (
 func (m Model) footerHints() []keyhint.Hint {
 	switch m.focused {
 	case PaneWorkflows:
-		return []keyhint.Hint{{Key: "Enter", What: "run"}, {Key: "m", What: "mark"}, hintSelect}
+		return []keyhint.Hint{{Key: labelEnter, What: nameRun}, {Key: "m", What: "mark"}, hintSelect}
 	case PaneChains:
-		return []keyhint.Hint{{Key: "Enter", What: "run chain"}, hintSelect}
+		return []keyhint.Hint{{Key: labelEnter, What: "run chain"}, hintSelect}
 	case PaneConfig:
-		return []keyhint.Hint{{Key: "Enter", What: "run"}, {Key: "1-0", What: "edit"}, {Key: "/", What: "filter"}}
+		return []keyhint.Hint{{Key: labelEnter, What: nameRun}, {Key: "1-0", What: "edit"}, {Key: "/", What: "filter"}}
 	case PaneRight:
 		return m.rightPanelHints()
 	}
@@ -278,7 +281,7 @@ func (m Model) footerHints() []keyhint.Hint {
 
 func (m Model) rightPanelHints() []keyhint.Hint {
 	if m.rightPanel.Detail() != nil {
-		return []keyhint.Hint{{Key: "Enter", What: "steps"}, {Key: "Esc", What: "back"}, {Key: "v", What: "logs"}}
+		return []keyhint.Hint{{Key: labelEnter, What: "steps"}, {Key: "Esc", What: "back"}, {Key: "v", What: "logs"}}
 	}
 
 	tabs := keyhint.Hint{Key: "[/]", What: "tab"}
@@ -286,7 +289,7 @@ func (m Model) rightPanelHints() []keyhint.Hint {
 
 	switch m.rightPanel.ActiveTab() {
 	case panes.TabHistory:
-		return []keyhint.Hint{tabs, hintSelect, {Key: "Enter", What: "apply"}}
+		return []keyhint.Hint{tabs, hintSelect, {Key: labelEnter, What: "apply"}}
 	case panes.TabLive:
 		return []keyhint.Hint{tabs, hintSelect, {Key: "m", What: "mark"}, hintTimeline}
 	case panes.TabFlaky:
@@ -294,7 +297,7 @@ func (m Model) rightPanelHints() []keyhint.Hint {
 	case panes.TabRuns:
 		open := hintTimeline
 		if m.rightPanel.Runs().Scope() != panes.ScopeBranch {
-			open = keyhint.Hint{Key: "Enter", What: "runs"}
+			open = keyhint.Hint{Key: labelEnter, What: "runs"}
 		}
 
 		return []keyhint.Hint{tabs, hintSelect, {Key: "s", What: "scope"}, reload, open}

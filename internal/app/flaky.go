@@ -71,17 +71,17 @@ func (m Model) loadFlakyIfNeeded() tea.Cmd {
 		return nil
 	}
 
-	return requestFlaky
+	return requestFlaky()
 }
 
 // requestFlaky routes a fetch through Update, which is what marks the pane loading.
-func requestFlaky() tea.Msg { return FetchFlakyMsg{} }
+func requestFlaky() tea.Cmd { return func() tea.Msg { return FetchFlakyMsg{} } }
 
 // reloadFlaky refetches the run history.
 func (m Model) reloadFlaky() (tea.Model, tea.Cmd) {
 	m.rightPanel.Flaky().Invalidate()
 
-	return m, requestFlaky
+	return m, requestFlaky()
 }
 
 // syncSelectedWorkflow points the pass-rate pane at whatever the workflow list

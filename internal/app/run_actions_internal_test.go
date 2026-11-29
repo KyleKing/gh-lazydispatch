@@ -159,7 +159,7 @@ func TestActionMenu_ListsOnlyVerbsTheSelectedRunCanTake(t *testing.T) {
 	}{
 		{"success", github.StatusCompleted, github.ConclusionSuccess, "r s t v"},
 		{"failure", github.StatusCompleted, github.ConclusionFailure, "d r s t v z"},
-		{"cancelled", github.StatusCompleted, github.ConclusionCancelled, "r s t v"},
+		{"canceled", github.StatusCompleted, github.ConclusionCancelled, "r s t v"},
 		{"running", github.StatusInProgress, "", "r s t v x"},
 	}
 
@@ -172,7 +172,7 @@ func TestActionMenu_ListsOnlyVerbsTheSelectedRunCanTake(t *testing.T) {
 				run(11, "CI", time.Minute, tt.status, tt.conclusion),
 			})
 
-			var keys []string
+			keys := make([]string, 0, 8)
 			for _, action := range m.applicable(m.actionsFor().actions) {
 				keys = append(keys, action.key)
 			}
