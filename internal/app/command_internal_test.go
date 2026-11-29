@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/exp/golden"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/ui/panes"
 )
@@ -51,27 +52,42 @@ func TestJourney_CommandBarCompletesAndRuns(t *testing.T) {
 	}
 }
 
-// TestJourney_CommandBarListsAnAmbiguousPrefix keeps tab from choosing between
-// two commands: it fills in what they share and shows what it could not decide.
-func TestJourney_CommandBarListsAnAmbiguousPrefix(t *testing.T) {
+// TestJourney_CommandBarListsCandidatesWithoutATab shows what the line could
+// become from the first keystroke, and narrows as the prefix does.
+func TestJourney_CommandBarListsCandidatesWithoutATab(t *testing.T) {
 	t.Parallel()
 
-	m := typeCommand(t, resize(t, newRenderModel(), 120, 40), "w")
-	m = pressSpecial(t, m, tea.KeyTab)
-
-	if len(m.completions) == 0 && m.commandInput.Value() == "w" {
-		t.Fatal("tab on an ambiguous prefix neither completed nor listed")
-	}
+	m := typeCommand(t, resize(t, newRenderModel(), 120, 40), "")
 
 	view := m.View().Content
-	for _, want := range []string{"watch", "workflow"} {
+	for _, want := range []string{"branch", "Dispatch against a different branch", "chain"} {
 		if !strings.Contains(view, want) {
-			t.Errorf("the completion list is missing %q:\n%s", want, view)
+			t.Errorf("an empty bar does not list %q:\n%s", want, view)
 		}
 	}
 
-	// The footer has one row, so listing candidates must not claim a second.
+	m = pressRune(t, m, 'w')
+
+	view = m.View().Content
+	for _, want := range []string{"watch", "workflow"} {
+		if !strings.Contains(view, want) {
+			t.Errorf("the candidates for w are missing %q:\n%s", want, view)
+		}
+	}
+
+	if strings.Contains(view, "timeline") {
+		t.Errorf("the candidates for w still list timeline:\n%s", view)
+	}
+
 	assertFits(t, view, 120, 40)
+}
+
+func TestCommandBar_GoldenAtSmallSize(t *testing.T) {
+	t.Parallel()
+
+	m := typeCommand(t, resize(t, newRenderModel(), 80, 24), "")
+
+	golden.RequireEqual(t, []byte(m.View().Content))
 }
 
 // TestJourney_CommandBarOwnsItsKeys guards the reason the bar is routed before

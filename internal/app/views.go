@@ -7,6 +7,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
+	"github.com/kyleking/aragonite/tui/keyhint"
 	"github.com/kyleking/aragonite/tui/table"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/chain"
@@ -59,6 +60,10 @@ func (m Model) View() tea.View {
 	)
 
 	content := main
+
+	if m.commandMode {
+		content = m.withCompletions(main)
+	}
 
 	switch {
 	case m.modalStack.HasActive():
@@ -184,42 +189,82 @@ func (m Model) viewTopStatusBar() string {
 }
 
 func (m Model) viewFooterBar() string {
-	if m.commandMode {
-		return m.viewCommandBar(m.width)
+	pinned := keyhint.Pinned(footerStyles(), footerPinned())
+	room := m.width - 1 - ansi.StringWidth(pinned) - len(footerGap)
+
+	switch {
+	case m.commandMode:
+		return m.alongsidePinned(m.viewCommandBar(max(room, 0)), pinned)
+	case m.status != "":
+		style := ui.HelpStyle
+		if m.statusErr {
+			style = ui.ErrorStyle
+		}
+
+		return m.alongsidePinned(style.Render(" "+ansi.Truncate(m.status, max(room, 0), "…")), pinned)
 	}
 
-	if m.status != "" {
-		return ui.HelpStyle.Render(" " + m.status)
-	}
+	hints := append(footerLeaders(), m.footerHints()...)
+	hints = append(hints, footerPinned()...)
 
-	hints := m.footerHints()
-
-	// The leaders and the way out are never dropped: everything else is
-	// reachable through them, and they are what a first-timer needs.
-	leaders := []string{"[Tab] pane", "[a] actions", "[:] command"}
-	always := []string{"[?] help", "[q] quit"}
-
-	return ui.HelpStyle.Render(" " + fitHints(m.width-1, leaders, hints, always))
+	return ui.HelpStyle.Render(" ") + keyhint.Fit(footerStyles(), hints, m.width-1)
 }
+
+// alongsidePinned right-aligns the pinned hints against what the footer is
+// saying, so a status or a typed command never hides help and quit.
+func (m Model) alongsidePinned(left, pinned string) string {
+	gap := m.width - ansi.StringWidth(left) - ansi.StringWidth(pinned) - 1
+	if gap < 1 {
+		return ansi.Truncate(left, m.width, "")
+	}
+
+	return left + strings.Repeat(" ", gap) + pinned + " "
+}
+
+func footerStyles() keyhint.Styles {
+	return keyhint.Styles{Key: ui.HelpStyle, Text: ui.HelpStyle, Gap: "  "}
+}
+
+// footerGap separates the pinned hints from a typed line or a status.
+const footerGap = "   "
+
+// footerPinned are the hints a tight footer sheds last: everything else is
+// reachable through help or the leaders, and the way out must stay.
+func footerPinned() []keyhint.Hint {
+	return []keyhint.Hint{{Key: "?", What: "help", Pin: true}, {Key: "q", What: "quit", Pin: true}}
+}
+
+// footerLeaders open the two ways to every other verb, so they outlast the
+// hints naming one pane's keys.
+func footerLeaders() []keyhint.Hint {
+	return []keyhint.Hint{
+		{Key: "Tab", What: "pane", Priority: leaderPriority},
+		{Key: "a", What: "actions", Priority: leaderPriority},
+		{Key: ":", What: "command", Priority: leaderPriority},
+	}
+}
+
+// leaderPriority outranks the zero Priority of a pane's own hints.
+const leaderPriority = 1
 
 // Hints repeated across panes, so the same key reads the same wherever it is
 // offered.
-const (
-	hintSelect   = "[j/k] select"
-	hintTimeline = "[Enter] timeline"
+var (
+	hintSelect   = keyhint.Hint{Key: "j/k", What: "select"}
+	hintTimeline = keyhint.Hint{Key: "Enter", What: "timeline"}
 )
 
 // footerHints are the keys worth naming for whatever has focus. They are the
 // droppable half of the footer, so each is short and the most useful comes
 // first.
-func (m Model) footerHints() []string {
+func (m Model) footerHints() []keyhint.Hint {
 	switch m.focused {
 	case PaneWorkflows:
-		return []string{"[Enter] run", "[m] mark", hintSelect}
+		return []keyhint.Hint{{Key: "Enter", What: "run"}, {Key: "m", What: "mark"}, hintSelect}
 	case PaneChains:
-		return []string{"[Enter] run chain", hintSelect}
+		return []keyhint.Hint{{Key: "Enter", What: "run chain"}, hintSelect}
 	case PaneConfig:
-		return []string{"[Enter] run", "[1-0] edit", "[/] filter"}
+		return []keyhint.Hint{{Key: "Enter", What: "run"}, {Key: "1-0", What: "edit"}, {Key: "/", What: "filter"}}
 	case PaneRight:
 		return m.rightPanelHints()
 	}
@@ -227,55 +272,31 @@ func (m Model) footerHints() []string {
 	return nil
 }
 
-func (m Model) rightPanelHints() []string {
+func (m Model) rightPanelHints() []keyhint.Hint {
 	if m.rightPanel.Detail() != nil {
-		return []string{"[Enter] steps", "[Esc] back", "[v] logs"}
+		return []keyhint.Hint{{Key: "Enter", What: "steps"}, {Key: "Esc", What: "back"}, {Key: "v", What: "logs"}}
 	}
 
-	tabs := "[[/]] tab"
+	tabs := keyhint.Hint{Key: "[/]", What: "tab"}
+	reload := keyhint.Hint{Key: "r", What: "reload"}
 
 	switch m.rightPanel.ActiveTab() {
 	case panes.TabHistory:
-		return []string{tabs, hintSelect, "[Enter] apply"}
+		return []keyhint.Hint{tabs, hintSelect, {Key: "Enter", What: "apply"}}
 	case panes.TabLive:
-		return []string{tabs, hintSelect, "[m] mark", hintTimeline}
+		return []keyhint.Hint{tabs, hintSelect, {Key: "m", What: "mark"}, hintTimeline}
 	case panes.TabFlaky:
-		return []string{tabs, hintSelect, "[r] reload", hintTimeline}
+		return []keyhint.Hint{tabs, hintSelect, reload, hintTimeline}
 	case panes.TabRuns:
 		open := hintTimeline
 		if m.rightPanel.Runs().Scope() != panes.ScopeBranch {
-			open = "[Enter] runs"
+			open = keyhint.Hint{Key: "Enter", What: "runs"}
 		}
 
-		return []string{tabs, hintSelect, "[s] scope", "[r] reload", open}
+		return []keyhint.Hint{tabs, hintSelect, {Key: "s", What: "scope"}, reload, open}
 	}
 
 	return nil
-}
-
-// fitHints renders leaders, then as many contextual hints as fit, then always.
-// Lipgloss widens every line of the frame to the longest one, so a footer one
-// cell too long pushes the whole layout sideways rather than wrapping. Dropping
-// a contextual hint is what keeps that from happening, and contextual hints are
-// the droppable ones because the action menu lists them too.
-func fitHints(width int, leaders, contextual, always []string) string {
-	if width <= 0 {
-		return ""
-	}
-
-	for keep := len(contextual); keep >= 0; keep-- {
-		parts := make([]string, 0, len(leaders)+keep+len(always))
-		parts = append(parts, leaders...)
-		parts = append(parts, contextual[:keep]...)
-		parts = append(parts, always...)
-
-		line := strings.Join(parts, "  ")
-		if ansi.StringWidth(line) <= width {
-			return line
-		}
-	}
-
-	return ansi.Truncate(strings.Join(append(leaders, always...), "  "), width, "…")
 }
 
 func (m Model) viewInputDetailsPane(width, height int) string {

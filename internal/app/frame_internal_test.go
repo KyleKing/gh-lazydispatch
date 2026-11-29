@@ -198,7 +198,7 @@ func frameStates() []struct {
 		}},
 		{"command_bar", func(t *testing.T, m Model) Model {
 			t.Helper()
-			return pressRune(t, m, ':')
+			return pressRune(t, pressRune(t, m, ':'), 'z')
 		}},
 		{"detail_open", func(t *testing.T, m Model) Model {
 			t.Helper()

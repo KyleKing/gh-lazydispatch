@@ -133,12 +133,12 @@ func (s *Stack) Render(background string) string {
 	return Overlay(background, s.Current().View(), s.width, s.height)
 }
 
-// Overlay centers content over background in the same frame a modal gets. It
-// is exported for a view that is normally a pane and is promoted to an overlay
+// Overlay draws content in the frame a modal gets, centered over background,
+// which stays visible around it dimmed. It is exported for a view that is normally a pane and is promoted to an overlay
 // where its pane is too short to hold it, which needs the modal's look without
 // the stack's key routing.
-func Overlay(_, content string, width, height int) string {
-	return overlay.Center(ground(content, ui.ModalBgColor), width, height, overlayStyles())
+func Overlay(background, content string, width, height int) string {
+	return overlay.Over(background, ground(content, ui.ModalBgColor), width, height, overlayStyles())
 }
 
 // OverlayWidth is the room an overlay's content has inside its border and
@@ -168,6 +168,7 @@ func overlayStyles() overlay.Styles {
 			Padding(modalPaddingVertical, modalPaddingHorizontal).
 			Background(ui.ModalBgColor),
 		Elision: ui.HelpStyle,
+		Dim:     lipgloss.NewStyle().Foreground(ui.MutedColor),
 	}
 }
 

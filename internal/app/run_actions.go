@@ -80,7 +80,7 @@ func (m Model) handleRunMutationMsg(msg tea.Msg) (tea.Model, tea.Cmd, bool) {
 	id := strconv.FormatInt(done.RunID, 10)
 
 	if done.Error != nil {
-		return m, statusCmd(verb + " run " + id + " failed: " + done.Error.Error()), true
+		return m, errorCmd(verb + " run " + id + " failed: " + done.Error.Error()), true
 	}
 
 	m.rightPanel.Runs().Invalidate()

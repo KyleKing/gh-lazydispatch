@@ -96,7 +96,7 @@ func TestJourney_ChainPreviewInterpolatesTheChosenVariable(t *testing.T) {
 		t.Fatal("confirming variables closed the stack instead of showing the confirmation")
 	}
 
-	view := m.View().Content
+	view := m.modalStack.Current().View()
 	for _, want := range []string{"Confirm Chain Execution", testChainName, "ci.yml", "deploy.yml", "production"} {
 		if !strings.Contains(view, want) {
 			t.Errorf("chain confirmation does not mention %q", want)

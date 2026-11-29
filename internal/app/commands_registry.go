@@ -119,7 +119,7 @@ func runLogCommand(name, description string, errorsOnly bool) Command {
 
 			runID, err := strconv.ParseInt(args[0], 10, 64)
 			if err != nil {
-				return m, statusCmd(fmt.Sprintf("%q is not a run ID", args[0]))
+				return m, errorCmd(fmt.Sprintf("%q is not a run ID", args[0]))
 			}
 
 			return m, func() tea.Msg {
@@ -177,7 +177,7 @@ func chainCommand() Command {
 
 			chainDef, ok := m.wfdConfig.Chains[args[0]]
 			if !ok {
-				return m, statusCmd(fmt.Sprintf("no chain named %q", args[0]))
+				return m, errorCmd(fmt.Sprintf("no chain named %q", args[0]))
 			}
 
 			model, cmd := m.startChainFlow(args[0], chainDef)
@@ -217,7 +217,7 @@ func workflowCommand() Command {
 				return m, nil
 			}
 
-			return m, statusCmd(fmt.Sprintf("no workflow named %q", args[0]))
+			return m, errorCmd(fmt.Sprintf("no workflow named %q", args[0]))
 		},
 	}
 }
@@ -279,7 +279,7 @@ func timelineCommand() Command {
 
 			runID, err := strconv.ParseInt(args[0], 10, 64)
 			if err != nil {
-				return m, statusCmd(fmt.Sprintf("%q is not a run ID", args[0]))
+				return m, errorCmd(fmt.Sprintf("%q is not a run ID", args[0]))
 			}
 
 			model, cmd := m.showTimeline(runID, "run "+args[0])

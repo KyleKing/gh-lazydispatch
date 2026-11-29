@@ -1,13 +1,14 @@
 package app
 
 import (
-	"fmt"
 	"strings"
 
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/kyleking/aragonite/tui/commandbar"
+	"github.com/kyleking/aragonite/tui/keyhint"
+	"github.com/kyleking/aragonite/tui/overlay"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/ui"
 )
@@ -20,10 +21,16 @@ const commandLeader = ":"
 // with text rather than a new view says so here.
 type StatusMsg struct {
 	Text string
+	// Err draws the text in the error color.
+	Err bool
 }
 
 func statusCmd(text string) tea.Cmd {
 	return func() tea.Msg { return StatusMsg{Text: text} }
+}
+
+func errorCmd(text string) tea.Cmd {
+	return func() tea.Msg { return StatusMsg{Text: text, Err: true} }
 }
 
 // newCommandInput builds the bar's text input with the modal backgrounds
@@ -48,7 +55,6 @@ func newCommandInput() textinput.Model {
 func (m *Model) openCommandBar() tea.Cmd {
 	m.commandMode = true
 	m.status = ""
-	m.completions = nil
 	m.commandInput.SetValue("")
 
 	return m.commandInput.Focus()
@@ -56,7 +62,6 @@ func (m *Model) openCommandBar() tea.Cmd {
 
 func (m *Model) closeCommandBar() {
 	m.commandMode = false
-	m.completions = nil
 	m.commandInput.Blur()
 }
 
@@ -85,8 +90,6 @@ func (m Model) handleCommandKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, nil
 	}
 
-	m.completions = nil
-
 	var cmd tea.Cmd
 	m.commandInput, cmd = m.commandInput.Update(msg)
 
@@ -102,7 +105,7 @@ func (m Model) runCommandLine(line string) (tea.Model, tea.Cmd) {
 
 	command, found := m.registry.Lookup(fields[0])
 	if !found {
-		return m, statusCmd("no command matches " + commandLeader + fields[0])
+		return m, errorCmd("no command matches " + commandLeader + fields[0])
 	}
 
 	m.usage.Event(ctxCommand, "command", command.Name)
@@ -110,14 +113,12 @@ func (m Model) runCommandLine(line string) (tea.Model, tea.Cmd) {
 	return command.Run(m, fields[1:])
 }
 
-// completeCommandLine fills in as far as every candidate agrees, and lists
-// them when they disagree. Filling only the shared prefix is what keeps tab
-// from choosing between two commands on the user's behalf.
+// completeCommandLine fills in as far as every candidate agrees. Filling only
+// the shared prefix is what keeps tab from choosing between two commands on the
+// user's behalf. The candidates themselves are drawn from the line as typed.
 func (m *Model) completeCommandLine() {
-	candidates, completable := m.registry.Completions(*m, m.commandInput.Value())
-	if !completable || len(candidates) == 0 {
-		m.completions = nil
-
+	candidates := m.commandCandidates()
+	if len(candidates) == 0 {
 		return
 	}
 
@@ -128,67 +129,57 @@ func (m *Model) completeCommandLine() {
 		m.commandInput.SetValue(replaced)
 		m.commandInput.SetCursor(len(replaced))
 	}
-
-	if len(candidates) == 1 {
-		m.completions = nil
-
-		return
-	}
-
-	m.completions = candidates
 }
 
-// viewCommandBar renders the bar and, beside it, whatever tab could not choose
-// between. It is exactly one line: the layout gives the footer one row, and a
-// second would push the frame past the bottom of the terminal.
+// commandCandidates are what the line being typed could still become.
+func (m Model) commandCandidates() []Candidate {
+	candidates, completable := m.registry.Completions(m, m.commandInput.Value())
+	if !completable {
+		return nil
+	}
+
+	return candidates
+}
+
+// viewCommandBar renders the typed line, truncated to width.
 func (m Model) viewCommandBar(width int) string {
 	if !m.commandMode {
 		return ""
 	}
 
-	line := " " + m.commandInput.View()
-
-	if len(m.completions) > 0 {
-		room := width - ansi.StringWidth(line) - len(completionGap)
-		if hints := renderCompletions(m.completions, room); hints != "" {
-			line += completionGap + ui.TableDimmedStyle.Render(hints)
-		}
-	}
-
-	return ansi.Truncate(line, width, "…")
+	return ansi.Truncate(" "+m.commandInput.View(), width, "…")
 }
 
-// completionGap separates the typed line from the candidates beside it.
-const completionGap = "   "
+// maxCompletionRows caps the candidate list so a long one scrolls out of view
+// rather than covering the screen it is completing for.
+const maxCompletionRows = 10
 
-// renderCompletions lists the candidate names, or the one candidate with its
-// description, in the room left beside the input. Candidates past the room
-// available are replaced by a count, since a name cut in half is worse than
-// knowing how many were not shown.
-func renderCompletions(candidates []Candidate, width int) string {
-	if width < 1 {
-		return ""
+// withCompletions lists the candidates in a box above the bar, from the first
+// keystroke, with what each one does.
+func (m Model) withCompletions(frame string) string {
+	candidates := m.commandCandidates()
+	if len(candidates) == 0 {
+		return frame
 	}
 
-	if len(candidates) == 1 {
-		return ansi.Truncate(candidates[0].Name+"  "+candidates[0].Description, width, "…")
+	hints := make([]keyhint.Hint, 0, len(candidates))
+	for _, c := range candidates {
+		hints = append(hints, keyhint.Hint{Key: c.Name, What: c.Description})
 	}
 
-	line := ""
+	lines := strings.Split(frame, "\n")
+	rows := keyhint.Column(footerStyles(), hints, m.width-completionMargin)
+	box := overlay.Box(
+		overlay.Styles{Frame: ui.HelpStyle, Elision: ui.HelpStyle},
+		"complete", rows, min(len(rows), maxCompletionRows, max(len(lines)-completionChrome, 1)), 0,
+	)
 
-	for i, candidate := range candidates {
-		next := candidate.Name
-		if line != "" {
-			next = line + "  " + candidate.Name
-		}
-
-		more := fmt.Sprintf(" +%d", len(candidates)-i)
-		if ansi.StringWidth(next)+ansi.StringWidth(more) > width {
-			return line + more
-		}
-
-		line = next
-	}
-
-	return line
+	return strings.Join(overlay.Blit(lines, box, 0, max(len(lines)-1-len(box), 0)), "\n")
 }
+
+// completionMargin is the width the candidate box spends on its border.
+const completionMargin = 4
+
+// completionChrome is the rows the candidate box keeps clear: the footer, and
+// the box's own border.
+const completionChrome = 3

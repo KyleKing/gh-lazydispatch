@@ -129,7 +129,7 @@ func runTUI(model app.Model) int {
 }
 
 func printHelp() {
-	fmt.Println(`gh-lazydispatch - Interactive GitHub Workflow Dispatcher
+	fmt.Print(`gh-lazydispatch - Interactive GitHub Workflow Dispatcher
 
 Usage:
   gh-lazydispatch [flags]           Launch the TUI

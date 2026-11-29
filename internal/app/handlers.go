@@ -690,7 +690,7 @@ type executionDoneMsg struct {
 // before, so a dispatch that failed looked exactly like one that worked.
 func (m Model) handleExecutionDone(msg executionDoneMsg) (tea.Model, tea.Cmd) {
 	if msg.err != nil {
-		return m, statusCmd("dispatch failed: " + msg.err.Error())
+		return m, errorCmd("dispatch failed: " + msg.err.Error())
 	}
 
 	m.syncHistoryEntries()

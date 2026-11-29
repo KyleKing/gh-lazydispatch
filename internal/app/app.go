@@ -77,7 +77,6 @@ type Model struct {
 	markedWorkflows         ui.MarkSet
 	pendingRuns             []runner.RunConfig
 	commandInput            textinput.Model
-	completions             []Candidate
 	pendingActions          []paneAction
 	status                  string
 	repo                    string
@@ -102,6 +101,7 @@ type Model struct {
 	selectedWorkflow        int
 	width                   int
 	selectedInput           int
+	statusErr               bool
 	watchRun                bool
 	commandMode             bool
 	environmentsLoaded      bool
@@ -219,6 +219,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	if status, ok := msg.(StatusMsg); ok {
 		m.status = status.Text
+		m.statusErr = status.Err
 
 		return m, nil
 	}
@@ -392,6 +393,7 @@ func (m Model) handleLogMsg(msg tea.Msg) (tea.Model, tea.Cmd, bool) {
 	switch msg := msg.(type) {
 	case FetchLogsMsg:
 		m.status = fmt.Sprintf("Fetching the logs of run %d...", msg.RunID)
+		m.statusErr = false
 
 		return m, m.fetchLogs(msg), true
 
