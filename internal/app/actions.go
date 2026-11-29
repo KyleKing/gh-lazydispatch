@@ -17,6 +17,7 @@ const (
 	nameBranch         = "branch"
 	nameRunsTab        = "Runs"
 	nameCancelRun      = "cancel this run"
+	nameDiagnose       = "diagnose the failure"
 	nameRerunFailed    = "re-run the failed jobs"
 	nameViewLogs       = "view logs"
 	nameTimelineAction = "timeline for this run"
@@ -28,9 +29,12 @@ const (
 // scoped rather than global, so the same letter can mean different things
 // where it means different things, and each stays mnemonic.
 type paneAction struct {
-	run  func(Model) (tea.Model, tea.Cmd)
-	key  string
-	name string
+	run func(Model) (tea.Model, tea.Cmd)
+	// needs gates a verb on the selected run's state, so the menu lists only
+	// what the run can take. A nil needs always applies.
+	needs func(runState) bool
+	key   string
+	name  string
 }
 
 // actionMenu is what the leader is acting on and what it offers.
@@ -128,8 +132,8 @@ func (m Model) liveActions() []paneAction {
 		{key: "t", name: nameTimelineAction, run: Model.timelineForSelection},
 		{key: "d", name: "stop watching " + markLabel(marked), run: Model.unwatchMarkedRuns},
 		{key: "D", name: "stop watching every completed run", run: Model.clearCompletedRunsAction},
-		{key: "x", name: nameCancelRun, run: Model.cancelSelectedRun},
-		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun},
+		{key: "x", name: nameCancelRun, run: Model.cancelSelectedRun, needs: runState.active},
+		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
 	}
 }
 
@@ -137,6 +141,7 @@ func (m Model) liveActions() []paneAction {
 // verbs, so the chosen key resolves against the same set that was shown.
 func (m *Model) openActionMenu() {
 	menu := m.actionsFor()
+	menu.actions = m.applicable(menu.actions)
 	m.pendingActions = menu.actions
 
 	items := make([]modal.ActionItem, 0, len(menu.actions))
@@ -255,13 +260,13 @@ func (m Model) liveTarget() string {
 
 func timelineActions() []paneAction {
 	return []paneAction{
-		{key: "d", name: "diagnose the failure", run: Model.diagnoseSelectedRun},
+		{key: "d", name: nameDiagnose, run: Model.diagnoseSelectedRun, needs: runState.failed},
 		{key: keyEnter, name: "drill into the selected job's steps", run: Model.drillTimeline},
 		{key: "esc", name: "back out of the run", run: Model.undrillTimeline},
 		{key: "s", name: "the selected step's log", run: Model.logsForSelectedStep},
 		{key: "v", name: nameViewLogs, run: Model.logsForSelectedRun},
-		{key: "x", name: nameCancelRun, run: Model.cancelSelectedRun},
-		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun},
+		{key: "x", name: nameCancelRun, run: Model.cancelSelectedRun, needs: runState.active},
+		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
 	}
 }
 
@@ -270,7 +275,7 @@ func flakyActions() []paneAction {
 		{key: "r", name: "reload the run history", run: Model.reloadFlaky},
 		{key: "t", name: nameTimelineAction, run: Model.timelineForSelection},
 		{key: "v", name: nameViewLogs, run: Model.logsForSelectedRun},
-		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun},
+		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun, needs: runState.failed},
 	}
 }
 

@@ -71,6 +71,26 @@ func (m TimelineModel) Running() bool {
 	return false
 }
 
+// Outcome folds the jobs into the run's own status and conclusion, so a verb
+// can ask whether the run is still going or failed without a second API call.
+func (m TimelineModel) Outcome() (string, string) {
+	conclusion := github.ConclusionSuccess
+
+	for i := range m.jobs {
+		job := &m.jobs[i]
+
+		if job.Status != github.StatusCompleted {
+			return github.StatusInProgress, ""
+		}
+
+		if job.Conclusion == github.ConclusionFailure || job.Conclusion == github.ConclusionTimedOut {
+			conclusion = github.ConclusionFailure
+		}
+	}
+
+	return github.StatusCompleted, conclusion
+}
+
 // Drilled reports whether a job's steps are on screen.
 func (m TimelineModel) Drilled() bool { return m.drilled != noDrill }
 

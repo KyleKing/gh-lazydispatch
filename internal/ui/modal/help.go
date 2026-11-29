@@ -14,9 +14,9 @@ import (
 type HelpModal struct {
 	keys     helpKeyMap
 	sections []HelpSection
-	done   bool
-	offset int
-	height int
+	done     bool
+	offset   int
+	height   int
 }
 
 type helpKeyMap struct {

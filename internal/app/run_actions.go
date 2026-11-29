@@ -7,6 +7,7 @@ import (
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/github"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/ui/modal"
+	"github.com/kyleking/gh-lazydispatch/v2/internal/ui/panes"
 )
 
 // RunMutationDoneMsg reports what a re-run or a cancel did.
@@ -85,4 +86,59 @@ func (m Model) handleRunMutationMsg(msg tea.Msg) (tea.Model, tea.Cmd, bool) {
 	m.rightPanel.Runs().Invalidate()
 
 	return m, statusCmd(verb + " run " + id), true
+}
+
+// runState is the status and conclusion of the run a verb would act on.
+type runState struct {
+	status     string
+	conclusion string
+}
+
+func (s runState) active() bool { return s.status != github.StatusCompleted }
+
+func (s runState) failed() bool {
+	return s.status == github.StatusCompleted &&
+		(s.conclusion == github.ConclusionFailure || s.conclusion == github.ConclusionTimedOut)
+}
+
+// selectedRunState is the state of the run selectedRun names, and false where
+// the cursor is on no run or on one whose state the list does not carry.
+func (m Model) selectedRunState() (runState, bool) {
+	if detail := m.rightPanel.Detail(); detail != nil {
+		status, conclusion := detail.Outcome()
+
+		return runState{status, conclusion}, true
+	}
+
+	switch m.rightPanel.ActiveTab() {
+	case panes.TabRuns:
+		if run, ok := m.rightPanel.SelectedGitHubRun(); ok {
+			return runState{run.Status, run.Conclusion}, true
+		}
+	case panes.TabFlaky:
+		if run, ok := m.rightPanel.Flaky().SelectedRun(); ok {
+			return runState{run.Status, run.Conclusion}, true
+		}
+	case panes.TabLive:
+		if run, ok := m.rightPanel.SelectedRun(); ok {
+			return runState{run.Status, run.Conclusion}, true
+		}
+	case panes.TabHistory:
+	}
+
+	return runState{}, false
+}
+
+// applicable keeps the verbs the selected run can take.
+func (m Model) applicable(actions []paneAction) []paneAction {
+	state, found := m.selectedRunState()
+	kept := make([]paneAction, 0, len(actions))
+
+	for _, action := range actions {
+		if action.needs == nil || (found && action.needs(state)) {
+			kept = append(kept, action)
+		}
+	}
+
+	return kept
 }

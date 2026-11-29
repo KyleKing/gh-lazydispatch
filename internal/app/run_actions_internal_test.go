@@ -145,3 +145,41 @@ func TestRunActions_NeedARunAndAClient(t *testing.T) {
 		t.Error("confirming with no client still issued the mutation")
 	}
 }
+
+// The menu lists only the verbs a run can take: a green finished run has
+// nothing to diagnose, cancel, or re-run, and a running one cannot be re-run.
+func TestActionMenu_ListsOnlyVerbsTheSelectedRunCanTake(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name       string
+		status     string
+		conclusion string
+		want       string
+	}{
+		{"success", github.StatusCompleted, github.ConclusionSuccess, "r s t v"},
+		{"failure", github.StatusCompleted, github.ConclusionFailure, "d r s t v z"},
+		{"cancelled", github.StatusCompleted, github.ConclusionCancelled, "r s t v"},
+		{"running", github.StatusInProgress, "", "r s t v x"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			m := modelOnARun(t)
+			m.rightPanel.Runs().SetRuns(panes.ScopeBranch, "main", []github.WorkflowRun{
+				run(11, "CI", time.Minute, tt.status, tt.conclusion),
+			})
+
+			var keys []string
+			for _, action := range m.applicable(m.actionsFor().actions) {
+				keys = append(keys, action.key)
+			}
+
+			if got := strings.Join(keys, " "); got != tt.want {
+				t.Errorf("menu offers %q, want %q", got, tt.want)
+			}
+		})
+	}
+}

@@ -26,6 +26,7 @@ const (
 	ConclusionFailure   = "failure"
 	ConclusionCancelled = "cancelled" //nolint:misspell // matches GitHub Actions API's actual conclusion value
 	ConclusionSkipped   = "skipped"
+	ConclusionTimedOut  = "timed_out"
 )
 
 // JobsResponse represents the API response for listing jobs.
