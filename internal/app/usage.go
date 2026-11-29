@@ -90,13 +90,13 @@ func Keymap() keyusage.Keymap {
 		keys.LiveView, keys.Quit, keys.ShiftTab, keys.Tab, keys.TabNext, keys.TabPrev, keys.Up, keys.Watch,
 	}
 
-	km[ctxWorkflows] = join(global, left, []key.Binding{keys.Space}, digits(keys.WorkflowKeys()[1:], "select workflow"))
+	km[ctxWorkflows] = join(global, left, []key.Binding{keys.Mark}, digits(keys.WorkflowKeys()[1:], "select workflow"))
 	km[ctxWorkflows] = append(km[ctxWorkflows], toBinding(keys.Workflow0))
 	km[ctxChains] = join(global, left)
 	km[ctxConfig] = join(global, left, []key.Binding{keys.Copy, keys.Edit, keys.Filter, keys.Reset},
 		digits(append(keys.InputKeys()[:9:9], keys.Input0), "edit input"))
 	km[ctxRuns] = join(global, right, []key.Binding{keys.Scope})
-	km[ctxLive] = join(global, right, []key.Binding{keys.Clear, keys.ClearAll, keys.Space})
+	km[ctxLive] = join(global, right, []key.Binding{keys.Clear, keys.ClearAll, keys.Mark})
 	km[ctxHistory] = join(global, right, []key.Binding{keys.ViewLogs})
 	km[ctxFlaky] = join(global, right)
 

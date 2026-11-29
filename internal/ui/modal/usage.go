@@ -151,7 +151,7 @@ func samples() []Context {
 		NewChainVariableModal("", &config.Chain{}),
 		NewConfirmModal("", "", false, false),
 		NewErrorModal("", ""),
-		NewHelpModal(),
+		NewHelpModal(nil),
 		NewLiveViewModal(nil),
 		NewLogsViewerModal(&logs.RunLogs{}, 0, 0),
 		NewRemapModal(nil, nil),

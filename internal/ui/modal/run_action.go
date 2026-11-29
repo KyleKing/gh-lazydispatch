@@ -46,7 +46,7 @@ func NewRunActionModal(kind RunActionKind, runID int64, name string) *RunActionM
 		kind: kind, runID: runID, name: name,
 		keys: runConfirmKeyMap{
 			Confirm: key.NewBinding(key.WithKeys("enter", "y")),
-			Cancel:  key.NewBinding(key.WithKeys("esc", "n")),
+			Cancel:  key.NewBinding(key.WithKeys("esc", "n", "q")),
 		},
 	}
 }

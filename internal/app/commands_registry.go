@@ -36,7 +36,7 @@ func DefaultRegistry() Registry {
 			Name:        "help",
 			Description: "Show the keyboard reference",
 			Run: func(m Model, _ []string) (Model, tea.Cmd) {
-				m.modalStack.Push(modal.NewHelpModal())
+				m.modalStack.Push(modal.NewHelpModal(m.helpSections()))
 
 				return m, nil
 			},

@@ -18,7 +18,7 @@ Four-region layout with status bar:
 |                           |                                              |
 +---------------------------+----------------------------------------------+
 | Configuration: deploy.yml                                                |
-| Branch: [b] main    Watch: [w] on    [r] reset all                       |
+| Branch: [b] main    Watch: [w] on    [ctrl+r] reset all                     |
 | ...inputs table...                                                       |
 | [Tab] pane  [Enter] run  [h/l] tab  [?] help  [q] quit                   |
 +--------------------------------------------------------------------------+
@@ -61,7 +61,7 @@ Three tabs accessible with `h`/`l` when focused:
 
 ### Header
 ```
-Branch: [b] feature/xyz    Watch: [w] off    [r] reset all
+Branch: [b] feature/xyz    Watch: [w] off    [ctrl+r] reset all
 Filter: /env                                  (shown when active)
 ```
 
@@ -83,7 +83,7 @@ Filter: /env                                  (shown when active)
 ### CLI Preview
 ```
 Command:
-...gh workflow run deploy.yml --ref main -f environment=production [c]
+...gh workflow run deploy.yml --ref main -f environment=production [y]
 ```
 Right-justified, truncated with `...` prefix if too long.
 
@@ -113,7 +113,7 @@ Press `Esc` to return to workflow list.
 | `h` / `l` | Switch tabs (right panel) |
 | `j/k` or `Up/Down` | Navigate / Select input |
 | `Enter` | Execute workflow or edit selected input |
-| `Space` | Select workflow and jump to config |
+| `m` | Mark the selected row for a verb that acts on a set |
 | `Esc` | Deselect input / Close modal |
 
 ### Workflows Pane
@@ -121,7 +121,7 @@ Press `Esc` to return to workflow list.
 |-----|--------|
 | `1-9` | Select workflow by number |
 | `0` | Clear the workflow selection |
-| `Space` | Jump to the config pane |
+| `m` | Mark the workflow, so `Enter` runs every marked one |
 
 The `all workflows` row above the list is the cleared state: with it selected the
 History tab shows every run rather than the selected workflow's.
@@ -134,8 +134,8 @@ History tab shows every run rather than the selected workflow's.
 | `b` | Select branch |
 | `w` | Toggle watch mode |
 | `/` | Filter inputs (fuzzy match) |
-| `c` | Copy command to clipboard |
-| `r` | Reset all inputs to defaults |
+| `y` | Copy command to clipboard |
+| `Ctrl+R` | Reset all inputs to defaults |
 
 Digits are read by whichever pane has focus, so `3` picks the third workflow
 from the workflows pane and edits the third input from the config pane.

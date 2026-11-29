@@ -115,7 +115,7 @@ func contractModals() []struct {
 		{"confirm", func() Context { return NewConfirmModal("dry_run", "Skip the deploy", true, false) }},
 		{"error", func() Context { return NewErrorModal("Dispatch failed", "gh: not authenticated") }},
 		{"filter", func() Context { return NewFilterModal("Filter Inputs", []string{"environment", "tag"}, "") }},
-		{"help", func() Context { return NewHelpModal() }},
+		{"help", func() Context { return NewHelpModal(nil) }},
 		{"input", func() Context {
 			return NewInputModal("tag", "release tag", "v1.0.0", "string", "v1.0.0", nil,
 				[]rule.ValidationRule{{Type: rule.RuleRegex, Pattern: `^v\d`}})

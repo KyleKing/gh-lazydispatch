@@ -11,7 +11,10 @@ Press `?` for the help modal. It reads the live keymap, so it always matches the
 | `[` / `]`           | Move between the right panel's tabs     |
 | `j` / `k`           | Move within a pane                      |
 | `enter`             | Open the row, or run the highlighted workflow |
-| `space`             | Mark the row a verb should act on       |
+| `m`                 | Mark the row a verb should act on       |
+| `r`                 | Reload the focused run list             |
+| `y`                 | Copy the dispatch command               |
+| `ctrl+r`            | Reset every input (config pane)         |
 | `esc`               | Back out one level                      |
 | `a`                 | Actions for whatever has focus          |
 | `:`                 | Command bar                             |
@@ -29,11 +32,11 @@ Two ways in, which are two different grammars.
 
 `:` opens a command bar. Commands have names rather than letters, `tab` completes as far as the candidates agree, and an ambiguous prefix lists what it could not choose between. `:branch`, `:chain`, and `:workflow` complete over the branches, chains, and workflows this repository actually has.
 
-The frequent keys stay direct: `b` for branch, `w` for watch, `r` for reset, `c` to copy the command, digits to jump.
+The frequent keys stay direct: `b` for branch, `w` for watch, `ctrl+r` for reset, `y` to copy the command, digits to jump.
 
 ### Marks
 
-`space` marks the row under the cursor in the workflow list and in the Live tab. A verb then acts on the marked set instead of the selection: `enter` on a marked workflow list confirms every dispatch at once and runs them in order, and `d` on the Live tab stops watching every marked run. With nothing marked each verb acts on the cursor, so marking is an option rather than a step. The action menu names which it is about to do ("run the 3 marked workflows").
+`m` marks the row under the cursor in the workflow list and in the Live tab. A verb then acts on the marked set instead of the selection: `enter` on a marked workflow list confirms every dispatch at once and runs them in order, and `d` on the Live tab stops watching every marked run. With nothing marked each verb acts on the cursor, so marking is an option rather than a step. The action menu names which it is about to do ("run the 3 marked workflows").
 
 Only the selected workflow carries the values in the config pane. The rest of a marked set go out with the defaults they declare, because there is one config pane and a set has many workflows. The confirmation lists every command in full, which is where that shows.
 
@@ -45,9 +48,9 @@ The right panel runs the full height of the terminal and holds four tabs: Runs, 
 
 `h` and `l` cross between the columns, and `h` returns to the left pane that had focus rather than to the top of the column.
 
-The config pane takes the height its content needs rather than a fixed share, so a workflow with no inputs leaves the workflow list the rest of the column. Its input table narrows by dropping columns as the column narrows, and the command preview keeps its tail, which is the half carrying the inputs. `c` copies the whole command whatever is on screen.
+The config pane takes the height its content needs rather than a fixed share, so a workflow with no inputs leaves the workflow list the rest of the column. Its input table narrows by dropping columns as the column narrows, and the command preview keeps its tail, which is the half carrying the inputs. `y` copies the whole command whatever is on screen.
 
-Selecting a workflow opens its input configuration, built from the input types the workflow declares. Number keys edit an input by position, `r` resets every input to its default, and `c` copies the assembled command. `w` toggles watch mode, which keeps updating the run after dispatch.
+Selecting a workflow opens its input configuration, built from the input types the workflow declares. Number keys edit an input by position, `ctrl+r` resets every input to its default, and `y` copies the assembled command. `w` toggles watch mode, which keeps updating the run after dispatch.
 
 The status bar names the global context and nothing a pane already reports: the ref every dispatch targets, and `Chain: name (step/total)` while a chain runs.
 
@@ -59,14 +62,14 @@ The History tab is this checkout's own dispatch history, so in a repository you 
 
 It loads nothing until opened, and then reads the newest run of each workflow on the branch, keyed on the workflow file *and* its display title, so a workflow that reports a mode in its title (a Pulumi preview against a Pulumi deploy) keeps one current state per mode. Runs older than four hours drop out unless they are still going, falling back to the newest three when nothing at all is that recent, because a repository that dispatches twice a week still has an answer.
 
-`s` cycles the scope between the current branch, your open pull requests, and the pull requests awaiting your review. `R` reloads. `enter` opens the run on a time axis, and the action menu (`a`) adds the run's log and a diagnosis of its failure.
+`s` cycles the scope between the current branch, your open pull requests, and the pull requests awaiting your review. `r` reloads. `enter` opens the run on a time axis, and the action menu (`a`) adds the run's log and a diagnosis of its failure.
 
 The two pull request scopes list one row per pull request carrying its own check rollup (`2✓ 1✗`), because that is the exact answer to whether it is green. `enter` on one of those rows expands it into the runs on its head branch, which is where the failing workflow is named. The pane names the ref it drilled into above its rows, and `s` cycles back out.
 
 | Key | Does |
 | --- | --- |
 | `s` | Next scope: branch, my PRs, awaiting my review |
-| `R` | Reload the current scope |
+| `r` | Reload the current scope |
 | `enter` | Open the selected run on a time axis, or expand a pull request into its branch's runs |
 | `a` | Actions for the selected run: its log, a diagnosis of its failure, and re-running or canceling it |
 
@@ -105,14 +108,14 @@ It reads one page of the repository's recent runs and derives both of its views 
 ```
 every workflow · flakiest first
     Workflow                Runs  Pass  Last
-> x Configured Graph Update   30   63%  49m ago
-  + CI                        42   88%  8m ago
-  + Bump Version              12  100%  8m ago
+> ✗ Configured Graph Update   30   63%  49m ago
+  ✓ CI                        42   88%  8m ago
+  ✓ Bump Version              12  100%  8m ago
 ```
 
 A workflow whose runs have all yet to finish has no rate rather than a zero one, and sorts after every measured one: unknown is not the same answer as failing.
 
-Selecting a workflow on the left narrows the tab to that workflow's own runs, naming the branch and event behind each, which costs no second API call. `enter` there opens the run on a time axis. `R` re-reads the page.
+Selecting a workflow on the left narrows the tab to that workflow's own runs, naming the branch and event behind each, which costs no second API call. `enter` there opens the run on a time axis. `r` re-reads the page.
 
 ## Log viewer
 

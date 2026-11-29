@@ -431,7 +431,7 @@ func (m RunsModel) viewEmpty() string {
 	if !m.loaded {
 		content.WriteString(ui.SubtitleStyle.Render("Not loaded"))
 		content.WriteString("\n\n")
-		content.WriteString(ui.HelpStyle.Render("[R] load  [s] scope"))
+		content.WriteString(ui.HelpStyle.Render("[r] load  [s] scope"))
 
 		return content.String()
 	}
@@ -444,7 +444,7 @@ func (m RunsModel) viewEmpty() string {
 		content.WriteString("\n\n")
 	}
 
-	content.WriteString(ui.HelpStyle.Render("[s] scope  [R] reload"))
+	content.WriteString(ui.HelpStyle.Render("[s] scope  [r] reload"))
 
 	return content.String()
 }

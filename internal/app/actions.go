@@ -92,7 +92,7 @@ func configActions() []paneAction {
 	return []paneAction{
 		{key: "b", name: nameBranch, run: Model.openBranchModal},
 		{key: "f", name: "filter inputs", run: Model.openFilterModal},
-		{key: "r", name: "reset inputs to their defaults", run: Model.openResetModal},
+		{key: "ctrl+r", name: "reset inputs to their defaults", run: Model.openResetModal},
 		{key: "w", name: "toggle watch after dispatch", run: Model.toggleWatch},
 		{key: "y", name: "copy the dispatch command", run: Model.copyCommandToClipboard},
 	}
@@ -267,7 +267,7 @@ func timelineActions() []paneAction {
 
 func flakyActions() []paneAction {
 	return []paneAction{
-		{key: "R", name: "reload the run history", run: Model.reloadFlaky},
+		{key: "r", name: "reload the run history", run: Model.reloadFlaky},
 		{key: "t", name: nameTimelineAction, run: Model.timelineForSelection},
 		{key: "v", name: nameViewLogs, run: Model.logsForSelectedRun},
 		{key: "z", name: nameRerunFailed, run: Model.rerunSelectedRun},

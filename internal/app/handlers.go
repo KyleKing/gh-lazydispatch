@@ -62,7 +62,7 @@ func (m Model) handleGlobalKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) {
 		return m, tea.Quit, true
 
 	case key.Matches(msg, m.keys.Help):
-		m.modalStack.Push(modal.NewHelpModal())
+		m.modalStack.Push(modal.NewHelpModal(m.helpSections()))
 		return m, nil, true
 
 	case key.Matches(msg, m.keys.Command):
@@ -135,7 +135,7 @@ func (m Model) handleFocusKey(msg tea.KeyPressMsg) (tea.Model, bool) {
 // handlePaneKey handles keys whose behavior depends on the focused pane or active tab.
 func (m Model) handlePaneKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd, bool) {
 	switch {
-	case key.Matches(msg, m.keys.Space):
+	case key.Matches(msg, m.keys.Mark):
 		m.toggleMark()
 		return m, nil, true
 

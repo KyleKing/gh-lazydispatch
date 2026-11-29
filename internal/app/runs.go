@@ -215,7 +215,7 @@ func (m Model) selectedRunLogCmd(errorsOnly bool) tea.Cmd {
 func runsActions() []paneAction {
 	return []paneAction{
 		{key: "d", name: "diagnose the failure", run: Model.diagnoseSelectedRun},
-		{key: "R", name: "reload", run: Model.reloadRuns},
+		{key: "r", name: "reload", run: Model.reloadRuns},
 		{key: "s", name: "switch scope", run: Model.cycleRunsScope},
 		{key: "t", name: nameTimelineAction, run: Model.timelineForSelection},
 		{key: "v", name: nameViewLogs, run: Model.logsForSelectedRun},

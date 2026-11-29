@@ -215,7 +215,7 @@ const (
 func (m Model) footerHints() []string {
 	switch m.focused {
 	case PaneWorkflows:
-		return []string{"[Enter] run", "[space] mark", hintSelect}
+		return []string{"[Enter] run", "[m] mark", hintSelect}
 	case PaneChains:
 		return []string{"[Enter] run chain", hintSelect}
 	case PaneConfig:
@@ -238,16 +238,16 @@ func (m Model) rightPanelHints() []string {
 	case panes.TabHistory:
 		return []string{tabs, hintSelect, "[Enter] apply"}
 	case panes.TabLive:
-		return []string{tabs, hintSelect, "[space] mark", hintTimeline}
+		return []string{tabs, hintSelect, "[m] mark", hintTimeline}
 	case panes.TabFlaky:
-		return []string{tabs, hintSelect, "[R] reload", hintTimeline}
+		return []string{tabs, hintSelect, "[r] reload", hintTimeline}
 	case panes.TabRuns:
 		open := hintTimeline
 		if m.rightPanel.Runs().Scope() != panes.ScopeBranch {
 			open = "[Enter] runs"
 		}
 
-		return []string{tabs, hintSelect, "[s] scope", "[R] reload", open}
+		return []string{tabs, hintSelect, "[s] scope", "[r] reload", open}
 	}
 
 	return nil
@@ -544,7 +544,7 @@ func (m Model) viewConfigPane(width, height int) string {
 	content.WriteString(m.renderTableRows(layout, height))
 
 	content.WriteString("\n\n")
-	content.WriteString(ui.SubtitleStyle.Render("Command ([c] copy):"))
+	content.WriteString(ui.SubtitleStyle.Render("Command ([y] copy):"))
 	content.WriteString("\n")
 
 	cliCmd := m.buildCLIString()
@@ -578,7 +578,7 @@ func (m Model) configHeaderLine(width int) string {
 	head := ui.TitleStyle.Render("Branch") + ": [b] "
 	headWidth := ansi.StringWidth("Branch: [b] ")
 
-	tails := []string{"  Watch: [w] " + watch, "  [r] reset"}
+	tails := []string{"  Watch: [w] " + watch, "  [ctrl+r] reset"}
 	room := width - headWidth - ansi.StringWidth(branch)
 
 	kept := ""

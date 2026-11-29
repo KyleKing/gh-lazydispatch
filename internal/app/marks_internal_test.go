@@ -88,7 +88,7 @@ func TestMarkedWorkflows_FallBackToTheSelection(t *testing.T) {
 	}
 }
 
-// Space on a live row marks a run, and `d` then drops every marked run rather
+// `m` on a live row marks a run, and `d` then drops every marked run rather
 // than only the one under the cursor.
 //
 //nolint:paralleltest // newDispatchingModel mutates runner's package-global executor
@@ -102,9 +102,9 @@ func TestMarkedRuns_UnwatchTheWholeSet(t *testing.T) {
 	m.focused = PaneRight
 	m.rightPanel.SetTab(panes.TabLive)
 
-	m = pressRune(t, m, ' ')
+	m = pressRune(t, m, 'm')
 	m = pressSpecial(t, m, tea.KeyDown)
-	m = pressRune(t, m, ' ')
+	m = pressRune(t, m, 'm')
 
 	if got := m.rightPanel.Live().MarkCount(); got != 2 {
 		t.Fatalf("marked %d runs, want 2", got)

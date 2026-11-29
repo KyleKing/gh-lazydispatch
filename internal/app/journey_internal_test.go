@@ -159,9 +159,9 @@ func TestJourney_ResetRestoresEveryEditedInput(t *testing.T) {
 	m.focused = PaneConfig
 	m.inputs[testInputEnvironment] = "production"
 
-	m = pressRune(t, m, 'r')
+	m = applyMsg(t, m, tea.KeyPressMsg{Code: 'r', Mod: tea.ModCtrl})
 	if !m.modalStack.HasActive() {
-		t.Fatal("r did not open the reset modal")
+		t.Fatal("ctrl+r did not open the reset modal")
 	}
 
 	if view := m.View().Content; !strings.Contains(view, testInputEnvironment) {

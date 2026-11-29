@@ -416,7 +416,7 @@ func TestResetModal_Cancel(t *testing.T) {
 func TestHelpModal(t *testing.T) {
 	t.Parallel()
 
-	modal := NewHelpModal()
+	modal := NewHelpModal(nil)
 
 	if modal.IsDone() {
 		t.Error("expected modal not done initially")

@@ -67,7 +67,7 @@ func NewChainConfirmModal(
 		watchMode: watch,
 		keys: chainConfirmKeyMap{
 			Confirm: key.NewBinding(key.WithKeys("enter", "y")),
-			Cancel:  key.NewBinding(key.WithKeys("esc", "n")),
+			Cancel:  key.NewBinding(key.WithKeys("esc", "n", "q")),
 			Watch:   key.NewBinding(key.WithKeys("w")),
 		},
 	}

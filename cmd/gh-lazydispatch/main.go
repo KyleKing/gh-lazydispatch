@@ -156,19 +156,9 @@ Flags:
 Environment Variables:
   CATPPUCCIN_THEME   Override theme (latte/macchiato)
 
-Keyboard Shortcuts:
-  Tab / Shift+Tab    Switch between panes
-  ↑/k, ↓/j           Navigate within pane
-  h/←, l/→           Previous / next tab (right pane)
-  Enter              Select / Execute workflow
-  b                  Select branch
-  w                  Toggle watch mode
-  1-9                Select workflow, or edit input, by number
-  C                  Run a chain
-  L                  Live run overview
-  v                  View logs for the selected entry
-  ?                  Show help
-  q, Ctrl+C          Quit
-
+Keyboard Shortcuts (the same list as ? in the TUI):
+`)
+	fmt.Print(app.HelpText())
+	fmt.Println(`
 For more information: https://github.com/kyleking/gh-lazydispatch`)
 }

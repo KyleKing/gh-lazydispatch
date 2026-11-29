@@ -1,6 +1,7 @@
 package modal
 
 import (
+	"fmt"
 	"strings"
 
 	"charm.land/bubbles/v2/key"
@@ -11,7 +12,8 @@ import (
 
 // HelpModal displays keyboard shortcuts and help.
 type HelpModal struct {
-	keys   helpKeyMap
+	keys     helpKeyMap
+	sections []HelpSection
 	done   bool
 	offset int
 	height int
@@ -31,10 +33,11 @@ func defaultHelpKeyMap() helpKeyMap {
 	}
 }
 
-// NewHelpModal creates a new help modal.
-func NewHelpModal() *HelpModal {
+// NewHelpModal creates a help modal listing sections.
+func NewHelpModal(sections []HelpSection) *HelpModal {
 	return &HelpModal{
-		keys: defaultHelpKeyMap(),
+		keys:     defaultHelpKeyMap(),
+		sections: sections,
 	}
 }
 
@@ -70,7 +73,7 @@ func (m *HelpModal) Update(msg tea.Msg) (Context, tea.Cmd) {
 const helpFooterHeight = 2
 
 func (m *HelpModal) clampOffset() {
-	maxOffset := len(helpLines()) - m.bodyHeight()
+	maxOffset := len(m.helpLines()) - m.bodyHeight()
 	if m.offset > maxOffset {
 		m.offset = maxOffset
 	}
@@ -84,7 +87,7 @@ func (m *HelpModal) clampOffset() {
 // not been sized yet.
 func (m *HelpModal) bodyHeight() int {
 	if m.height <= helpFooterHeight {
-		return len(helpLines())
+		return len(m.helpLines())
 	}
 
 	return m.height - helpFooterHeight
@@ -92,10 +95,10 @@ func (m *HelpModal) bodyHeight() int {
 
 // View renders the help modal.
 func (m *HelpModal) View() string {
-	lines := helpLines()
+	lines := m.helpLines()
 	body := m.bodyHeight()
 
-	footer := "Press ? or Esc to close"
+	footer := "[?] close"
 
 	if body < len(lines) {
 		end := m.offset + body
@@ -104,81 +107,61 @@ func (m *HelpModal) View() string {
 		}
 
 		lines = lines[m.offset:end]
-		footer = "j/k scroll  ·  ? or Esc to close"
+		footer = "[j/k] scroll  [?] close"
 	}
 
 	return strings.Join(lines, "\n") + "\n\n" + ui.HelpStyle.Render(footer)
 }
 
-func helpLines() []string {
-	sections := []struct {
-		title string
-		rows  []string
-	}{
-		{"Two ways in", []string{
-			"a                  Actions for whatever has focus",
-			":                  Command bar, Tab completes",
-			"",
-			"Every verb below is also in one of those, so neither",
-			"this list nor a key you half-remember is the only way.",
-		}},
-		{"Navigation", []string{
-			"Tab / Shift+Tab    Switch between panes",
-			"↑/k, ↓/j           Navigate lists and select input",
-			"h/←, l/→           Previous / next tab (right pane)",
-			"Enter              Select / Execute / Edit selected",
-			"Esc                Deselect / Close modal",
-		}},
-		{"Workflows Pane", []string{
-			"1-9                Select workflow by number",
-			"0                  Clear the workflow selection",
-			"Space              Jump to the config pane",
-		}},
-		{"Config Pane", []string{
-			"1-9, 0             Edit input by number (1-10)",
-			"e                  Edit the selected input",
-			"b                  Select branch",
-			"w                  Toggle watch mode",
-			"/                  Start filtering inputs",
-			"c                  Copy the gh command to the clipboard",
-			"r                  Reset all inputs to defaults",
-		}},
-		{"Runs and Chains", []string{
-			"C                  Run a chain",
-			"L                  Live run overview",
-			"v                  View logs for the selected entry",
-			"d / D              Stop watching one / all finished runs",
-			"a then m           Remap inputs of a previewed entry",
-		}},
-		{"Input Editing", []string{
-			"Ctrl+R             Restore default value",
-			"Enter              Confirm (or apply anyway)",
-			"Esc                Cancel / Keep editing",
-		}},
-		{"Commands", []string{
-			":branch <name>     Dispatch against another branch",
-			":chain <name>      Run a chain",
-			":workflow <file>   Select a workflow",
-			":filter <text>     Filter the config pane's inputs",
-			":reset  :watch     Reset inputs / toggle watch",
-			":help   :quit",
-		}},
-		{"Application", []string{
-			"?                  Show this help",
-			"q, Ctrl+C          Quit",
-		}},
-	}
+// HelpSection is one titled group of shortcuts in the help modal.
+type HelpSection struct {
+	Title string
+	Rows  []HelpRow
+}
 
+// HelpRow is one shortcut and what it does.
+type HelpRow struct {
+	Keys string
+	Desc string
+}
+
+// keyColumn is the width the keys column is padded to.
+const keyColumn = 18
+
+func (r HelpRow) line() string {
+	return fmt.Sprintf("%-*s %s", keyColumn, r.Keys, r.Desc)
+}
+
+func (m *HelpModal) helpLines() []string {
 	lines := []string{ui.TitleStyle.Render("Keyboard Shortcuts")}
 
-	for _, section := range sections {
-		lines = append(lines, "", ui.SubtitleStyle.Render(section.title))
-		for _, row := range section.rows {
-			lines = append(lines, "  "+row)
+	for _, section := range m.sections {
+		lines = append(lines, "", ui.SubtitleStyle.Render(section.Title))
+		for _, row := range section.Rows {
+			lines = append(lines, "  "+row.line())
 		}
 	}
 
 	return lines
+}
+
+// PlainHelp renders sections as unstyled text for a caller with no terminal UI.
+func PlainHelp(sections []HelpSection) string {
+	var b strings.Builder
+
+	for i, section := range sections {
+		if i > 0 {
+			b.WriteString("\n")
+		}
+
+		b.WriteString(section.Title + ":\n")
+
+		for _, row := range section.Rows {
+			b.WriteString("  " + row.line() + "\n")
+		}
+	}
+
+	return b.String()
 }
 
 // IsDone returns true if the modal is finished.

@@ -32,7 +32,7 @@ func defaultChainSelectKeyMap() chainSelectKeyMap {
 		Up:     key.NewBinding(key.WithKeys("up", "k")),
 		Down:   key.NewBinding(key.WithKeys("down", "j")),
 		Enter:  key.NewBinding(key.WithKeys("enter")),
-		Escape: key.NewBinding(key.WithKeys("esc")),
+		Escape: key.NewBinding(key.WithKeys("esc", "q")),
 	}
 }
 
