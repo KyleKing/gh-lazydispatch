@@ -1,3 +1,9 @@
+## v3.0.0 (2026-11-29)
+
+### Feat
+
+- **keys**: join the family keymap, with space to check, Y to yank, ctrl+l to reload, and , for actions
+
 ## v2.2.0 (2026-11-29)
 
 ### Feat
