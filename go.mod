@@ -1,6 +1,6 @@
 module github.com/kyleking/gh-lazydispatch/v2
 
-go 1.26.7
+go 1.27.4
 
 require (
 	charm.land/bubbles/v2 v2.2.2
@@ -10,8 +10,8 @@ require (
 	github.com/charmbracelet/x/ansi v0.12.0
 	github.com/charmbracelet/x/exp/golden v0.1.0
 	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20260830003929-9f48cc723c1c
-	github.com/cli/go-gh/v2 v2.17.0
-	github.com/kyleking/aragonite v1.36.0
+	github.com/cli/go-gh/v2 v2.17.1
+	github.com/kyleking/aragonite v1.37.1
 	github.com/sahilm/fuzzy v0.1.3
 	golang.org/x/sync v0.25.0
 	gopkg.in/yaml.v3 v3.0.1
@@ -20,7 +20,7 @@ require (
 require (
 	github.com/aymanbagabas/go-udiff v0.4.1 // indirect
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
-	github.com/charmbracelet/ultraviolet v0.0.0-20261125122737-8ed499892fb4 // indirect
+	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect
 	github.com/charmbracelet/x/termios v0.1.1 // indirect
 	github.com/charmbracelet/x/windows v0.2.2 // indirect
