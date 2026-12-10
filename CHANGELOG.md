@@ -1,3 +1,9 @@
+## v3.1.1 (2026-12-10)
+
+### Fix
+
+- apply modernize and ruleguard lint fixes
+
 ## v3.1.0 (2026-12-10)
 
 ### Feat
