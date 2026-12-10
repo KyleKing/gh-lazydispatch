@@ -1,16 +1,16 @@
 version: 2
 
 before:
+  # No test hook: bump_version.yml waits for CI to pass before it tags.
   hooks:
     - go mod tidy
-    - go test ./...
 
 builds:
   - main: ./cmd/gh-lazydispatch
     id: gh-lazydispatch
-    # A cgo-only dependency makes this matrix build cleanly and emit nothing
-    # usable, because cgo cannot cross-compile. See "Releasing a project that
-    # needs cgo" in the template README for the rework that path needs.
+    # The full matrix is wrong for a project that needs cgo or only runs on
+    # one OS. See "Releasing a project that needs cgo" and "Releasing a
+    # project for one OS" in the template README for the reworks.
     env:
       - CGO_ENABLED=0
     ldflags:
@@ -57,6 +57,7 @@ changelog:
 release:
   draft: false
   prerelease: auto
+  make_latest: '{{ envOrDefault "MAKE_LATEST" "false" }}'
 
 homebrew_casks:
   - name: gh-lazydispatch
@@ -70,6 +71,7 @@ homebrew_casks:
         private_key: '{{ envOrDefault "TAP_DEPLOY_KEY" "" }}'
     homepage: https://github.com/kyleking/gh-lazydispatch
     description: "Interactive GitHub Workflow Dispatcher (standalone or with the GH CLI)"
+    license: MIT
     # Without the TAP_DEPLOY_KEY secret the tap push is skipped with a warning
     # and the rest of the release still publishes, so a project that has not
     # been provisioned yet needs no config change here.

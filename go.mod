@@ -12,6 +12,7 @@ require (
 	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20260830003929-9f48cc723c1c
 	github.com/cli/go-gh/v2 v2.17.0
 	github.com/kyleking/aragonite v1.38.0
+	github.com/quasilyte/go-ruleguard/dsl v0.3.23
 	github.com/sahilm/fuzzy v0.1.3
 	golang.org/x/sync v0.25.0
 	gopkg.in/yaml.v3 v3.0.1
