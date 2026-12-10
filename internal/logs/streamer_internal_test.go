@@ -2,6 +2,7 @@ package logs
 
 import (
 	"errors"
+	"maps"
 	"testing"
 	"time"
 
@@ -98,9 +99,7 @@ func TestLogStreamer_detectNewLogs(t *testing.T) {
 
 			// Make a copy of initial state for verification later
 			initialStateCopy := make(map[int]int)
-			for k, v := range tt.initialState {
-				initialStateCopy[k] = v
-			}
+			maps.Copy(initialStateCopy, tt.initialState)
 
 			streamer := &LogStreamer{
 				state: &StreamState{

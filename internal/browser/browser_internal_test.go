@@ -102,13 +102,7 @@ func TestOpen_InvalidURL(t *testing.T) {
 	}
 
 	// Verify the URL was passed to the command (validation happens at browser level)
-	found := false
-	for _, arg := range capturedCmd.args {
-		if arg == url {
-			found = true
-			break
-		}
-	}
+	found := slices.Contains(capturedCmd.args, url)
 	if !found {
 		t.Errorf("expected URL '%s' in args %v", url, capturedCmd.args)
 	}
@@ -137,13 +131,7 @@ func TestOpen_EmptyURL(t *testing.T) {
 	}
 
 	// Verify empty URL is passed to command
-	found := false
-	for _, arg := range capturedCmd.args {
-		if arg == "" {
-			found = true
-			break
-		}
-	}
+	found := slices.Contains(capturedCmd.args, "")
 	if !found {
 		t.Errorf("expected empty URL in args %v", capturedCmd.args)
 	}

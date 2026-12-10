@@ -2,6 +2,7 @@
 package validation
 
 import (
+	"slices"
 	"sort"
 
 	"github.com/sahilm/fuzzy"
@@ -71,14 +72,7 @@ func ValidateHistoryConfig(entry *frecency.HistoryEntry, wf *workflow.File) []Co
 func validateInputValue(name, value string, input workflow.Input) *ConfigValidationError {
 	// For choice inputs, validate that the value is still in the options
 	if input.Type == inputTypeChoice && len(input.Options) > 0 {
-		validOption := false
-
-		for _, option := range input.Options {
-			if value == option {
-				validOption = true
-				break
-			}
-		}
+		validOption := slices.Contains(input.Options, value)
 
 		if !validOption {
 			return &ConfigValidationError{

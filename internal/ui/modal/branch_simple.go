@@ -107,14 +107,8 @@ const simpleBranchModalChrome = 6
 
 // SetSize updates the modal dimensions.
 func (m *SimpleBranchModal) SetSize(_, height int) {
-	maxHeight := int(float64(height) * branchModalHeightRatio)
-	if maxHeight > branchModalMaxHeight {
-		maxHeight = branchModalMaxHeight
-	}
-
-	if maxHeight < branchModalMinHeight {
-		maxHeight = branchModalMinHeight
-	}
+	maxHeight := min(int(float64(height)*branchModalHeightRatio), branchModalMaxHeight)
+	maxHeight = max(maxHeight, branchModalMinHeight)
 
 	m.maxHeight = maxHeight - simpleBranchModalChrome
 }
@@ -254,10 +248,7 @@ func (m *SimpleBranchModal) View() string {
 	// Branch list
 	visibleLines := m.maxHeight
 
-	endIdx := m.scrollOffset + visibleLines
-	if endIdx > len(m.filteredBranches) {
-		endIdx = len(m.filteredBranches)
-	}
+	endIdx := min(m.scrollOffset+visibleLines, len(m.filteredBranches))
 
 	m.renderBranchList(&s, endIdx, visibleLines)
 

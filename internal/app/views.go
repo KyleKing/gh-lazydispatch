@@ -185,10 +185,7 @@ func (m Model) viewTopStatusBar() string {
 	right := "lazydispatch"
 	left := ansi.Truncate(strings.Join(parts, "  "), max(m.width-len(right)-footerBarMargin-1, 0), "…")
 
-	padding := m.width - ansi.StringWidth(left) - len(right) - footerBarMargin
-	if padding < 1 {
-		padding = 1
-	}
+	padding := max(m.width-ansi.StringWidth(left)-len(right)-footerBarMargin, 1)
 
 	return ui.HelpStyle.Render(" " + left + strings.Repeat(" ", padding) + right + " ")
 }

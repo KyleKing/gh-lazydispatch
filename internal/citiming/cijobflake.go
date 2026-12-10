@@ -1,6 +1,7 @@
 package citiming
 
 import (
+	"slices"
 	"sort"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/github"
@@ -95,11 +96,5 @@ func shaOutcomes(
 }
 
 func containsFailure(seq []string) bool {
-	for _, conclusion := range seq {
-		if conclusion == github.ConclusionFailure {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(seq, github.ConclusionFailure)
 }

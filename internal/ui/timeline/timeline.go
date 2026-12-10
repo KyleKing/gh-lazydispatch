@@ -87,13 +87,10 @@ func layRow(s Span, start time.Time, span time.Duration, track int, end time.Tim
 	}
 
 	offset := cell(s.Start.Sub(start), span, track)
-	width := cell(finish.Sub(start), span, track) - offset
-
-	// Every span that happened occupies at least one cell, so a step too short
-	// to measure still shows that it ran.
-	if width < 1 {
-		width = 1
-	}
+	width := max(
+		// Every span that happened occupies at least one cell, so a step too short
+		// to measure still shows that it ran.
+		cell(finish.Sub(start), span, track)-offset, 1)
 
 	if offset+width > track {
 		offset = track - width

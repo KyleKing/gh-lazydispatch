@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -288,13 +289,7 @@ func topPaths(in []jobRec, graph needsGraph, ignore []string) []ciChain {
 }
 
 func containsName(names []string, name string) bool {
-	for _, n := range names {
-		if n == name {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(names, name)
 }
 
 func writeHandoffs(b *strings.Builder, handoffs []ciHandoff) {

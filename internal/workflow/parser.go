@@ -2,6 +2,7 @@ package workflow
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -69,11 +70,8 @@ func (t *rawOnTrigger) UnmarshalYAML(node *yaml.Node) error {
 	case yaml.SequenceNode:
 		var triggers []string
 		if err := node.Decode(&triggers); err == nil {
-			for _, trigger := range triggers {
-				if trigger == workflowDispatchTrigger {
-					t.Dispatch = &Dispatch{}
-					break
-				}
+			if slices.Contains(triggers, workflowDispatchTrigger) {
+				t.Dispatch = &Dispatch{}
 			}
 		}
 	case yaml.MappingNode:
@@ -217,7 +215,7 @@ func findInputsInOnNode(node *yaml.Node) *yaml.Node {
 func splitCommentLines(comment string) []string {
 	var lines []string
 
-	for _, line := range strings.Split(comment, "\n") {
+	for line := range strings.SplitSeq(comment, "\n") {
 		line = strings.TrimSpace(line)
 		if line != "" {
 			lines = append(lines, line)

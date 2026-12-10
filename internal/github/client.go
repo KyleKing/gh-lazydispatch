@@ -243,7 +243,7 @@ func (c *Client) ListEnvironments() ([]string, error) {
 
 	var names []string
 
-	for _, line := range strings.Split(stdout, "\n") {
+	for line := range strings.SplitSeq(stdout, "\n") {
 		if name := strings.TrimSpace(line); name != "" {
 			names = append(names, name)
 		}

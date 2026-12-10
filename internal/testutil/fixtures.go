@@ -126,7 +126,7 @@ func AsGHRunViewLog(job, step, raw string) string {
 
 	stamp := time.Date(2026, time.September, 1, 3, 17, 43, 0, time.UTC)
 
-	for _, line := range strings.Split(strings.TrimSuffix(raw, "\n"), "\n") {
+	for line := range strings.SplitSeq(strings.TrimSuffix(raw, "\n"), "\n") {
 		fmt.Fprintf(&sb, "%s\t%s\t%s %s\n", job, step, stamp.Format(time.RFC3339Nano), line)
 		stamp = stamp.Add(logLineInterval)
 	}

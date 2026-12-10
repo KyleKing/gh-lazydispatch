@@ -101,10 +101,7 @@ func (m *HelpModal) View() string {
 	footer := "[?] close"
 
 	if body < len(lines) {
-		end := m.offset + body
-		if end > len(lines) {
-			end = len(lines)
-		}
+		end := min(m.offset+body, len(lines))
 
 		lines = lines[m.offset:end]
 		footer = "[j/k] scroll  [?] close"

@@ -34,7 +34,7 @@ func ground(content string, bg color.Color) string {
 	}
 
 	for i, line := range lines {
-		padded := line + strings.Repeat(" ", widest-lipgloss.Width(line))
+		padded := line + strings.Repeat(" ", max(0, widest-lipgloss.Width(line)))
 		lines[i] = set + keep.Replace(padded) + ansi.ResetStyle
 	}
 

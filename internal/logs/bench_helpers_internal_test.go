@@ -26,11 +26,7 @@ func GenerateRunLogsWithEntries(totalEntries int) *RunLogs {
 	for i := range numSteps {
 		stepEntries := make([]LogEntry, 0, entriesPerStep)
 		remaining := totalEntries - (i * entriesPerStep)
-		thisStepEntries := entriesPerStep
-
-		if remaining < entriesPerStep {
-			thisStepEntries = remaining
-		}
+		thisStepEntries := min(remaining, entriesPerStep)
 
 		for j := range thisStepEntries {
 			level := LogLevelInfo

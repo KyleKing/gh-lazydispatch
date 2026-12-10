@@ -1,6 +1,7 @@
 package app
 
 import (
+	"maps"
 	"strconv"
 	"strings"
 
@@ -93,9 +94,7 @@ func (m Model) runConfigFor(file string) *runner.RunConfig {
 		inputs := make(map[string]string)
 
 		if i == m.selectedWorkflow {
-			for name, value := range m.inputs {
-				inputs[name] = value
-			}
+			maps.Copy(inputs, m.inputs)
 		} else {
 			for name, input := range wf.GetInputs() {
 				inputs[name] = input.Default

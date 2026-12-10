@@ -272,7 +272,7 @@ func usageError(err error) error {
 func splitCSV(list string) []string {
 	var out []string
 
-	for _, item := range strings.Split(list, ",") {
+	for item := range strings.SplitSeq(list, ",") {
 		if item = strings.TrimSpace(item); item != "" {
 			out = append(out, item)
 		}

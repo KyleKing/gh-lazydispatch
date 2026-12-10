@@ -54,7 +54,7 @@ func (m *ErrorModal) View() string {
 	s.WriteString(ui.ErrorTitleStyle.Render(m.title))
 	s.WriteString("\n\n")
 
-	for _, line := range strings.Split(m.message, "\n") {
+	for line := range strings.SplitSeq(m.message, "\n") {
 		s.WriteString(ui.ErrorStyle.Render(line))
 		s.WriteString("\n")
 	}

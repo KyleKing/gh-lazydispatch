@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
@@ -247,15 +248,16 @@ func pathFinding(e *reportEvent) []string {
 	var out []string
 
 	crit := e.stats.Critical
-	for i := len(crit) - 1; i >= 0; i-- {
-		if crit[i].Sampled < topFindings || len(crit[i].Jobs) == 0 {
+	for i := range slices.Backward(crit) {
+		c := &crit[i]
+		if c.Sampled < topFindings || len(c.Jobs) == 0 {
 			continue
 		}
 
-		j := &crit[i].Jobs[0]
+		j := &c.Jobs[0]
 		out = append(out, fmt.Sprintf("%s: from %s, %s (%s) ended %.0f%% of sampled pushes, with a median %s of "+
 			"headroom over the next job and a median run of %s. Speeding it up alone gains at most that headroom.",
-			e.label, crit[i].Start, j.Job, j.Workflow, j.LastShare*percentScale,
+			e.label, c.Start, j.Job, j.Workflow, j.LastShare*percentScale,
 			formatSeconds(j.P50Headroom), formatSeconds(j.P50Seconds)))
 
 		break
@@ -266,11 +268,11 @@ func pathFinding(e *reportEvent) []string {
 	}
 
 	h := e.stats.Insights.Handoffs
-	for i := len(h) - 1; i >= 0; i-- {
-		for _, c := range h[i].Chains {
+	for _, v := range slices.Backward(h) {
+		for _, c := range v.Chains {
 			if strings.Contains(c.Chain, chainArrow) && c.Share >= chainThreshold {
 				return append(out, fmt.Sprintf("%s: from %s, %.0f%% of pushes ended on the chain %s.",
-					e.label, h[i].Start, c.Share*percentScale, c.Chain))
+					e.label, v.Start, c.Share*percentScale, c.Chain))
 			}
 		}
 	}

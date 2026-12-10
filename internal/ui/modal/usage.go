@@ -106,7 +106,7 @@ func Bindings(table any) []keyusage.Binding {
 	var out []keyusage.Binding
 
 	for i := range v.NumField() {
-		b, ok := v.Field(i).Interface().(key.Binding)
+		b, ok := reflect.TypeAssert[key.Binding](v.Field(i))
 		if !ok {
 			continue
 		}

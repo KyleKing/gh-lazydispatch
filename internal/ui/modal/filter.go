@@ -113,10 +113,7 @@ func (m *FilterModal) View() string {
 
 	const previewLimit = 5
 
-	maxPreview := previewLimit
-	if len(m.matches) < maxPreview {
-		maxPreview = len(m.matches)
-	}
+	maxPreview := min(len(m.matches), previewLimit)
 
 	for i := range maxPreview {
 		s.WriteString(ui.NormalStyle.Render("  "+m.matches[i]) + "\n")

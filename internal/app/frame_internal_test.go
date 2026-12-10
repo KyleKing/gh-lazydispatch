@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 
@@ -29,13 +30,7 @@ const (
 )
 
 func isAny(r rune, want ...rune) bool {
-	for _, w := range want {
-		if r == w {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(want, r)
 }
 
 // frameRows is everything between the status bar and the footer, stripped of
@@ -48,7 +43,7 @@ func frameRows(t *testing.T, m Model) [][]rune {
 		t.Fatalf("the frame is %d lines, the terminal is %d", len(lines), m.height)
 	}
 
-	rows := make([][]rune, 0, len(lines)-2)
+	rows := make([][]rune, 0, max(0, len(lines)-2))
 
 	for i, line := range lines {
 		if w := ansi.StringWidth(line); w > m.width {

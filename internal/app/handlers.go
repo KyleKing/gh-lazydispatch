@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -511,9 +512,7 @@ func (m Model) enterHistoryEntry() (tea.Model, tea.Cmd) {
 	m.branch = entry.Branch
 	m.inputs = make(map[string]string, len(entry.Inputs))
 
-	for k, v := range entry.Inputs {
-		m.inputs[k] = v
-	}
+	maps.Copy(m.inputs, entry.Inputs)
 
 	m.viewMode = WorkflowListMode
 	m.previewingHistoryEntry = nil
@@ -942,9 +941,7 @@ func (m Model) handleRemapResult(msg modal.RemapResultMsg) (tea.Model, tea.Cmd) 
 
 	remappedInputs := make(map[string]string)
 
-	for k, v := range m.previewingHistoryEntry.Inputs {
-		remappedInputs[k] = v
-	}
+	maps.Copy(remappedInputs, m.previewingHistoryEntry.Inputs)
 
 	for _, decision := range msg.Decisions {
 		switch decision.Action {

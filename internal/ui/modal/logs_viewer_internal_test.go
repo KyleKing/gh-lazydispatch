@@ -287,7 +287,6 @@ func TestLogsViewerModal_Streaming(t *testing.T) {
 	}
 }
 
-//nolint:paralleltest // t.Chdir rules out t.Parallel
 func TestLogsViewerModal_ExportWritesMarkdownToTheWorkingDirectory(t *testing.T) {
 	t.Chdir(t.TempDir())
 

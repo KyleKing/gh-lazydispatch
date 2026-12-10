@@ -1,6 +1,7 @@
 package modal
 
 import (
+	"slices"
 	"strings"
 
 	"charm.land/bubbles/v2/key"
@@ -90,14 +91,7 @@ func (m *InputModal) validate() string {
 	value := m.input.Value()
 
 	if m.inputType == inputTypeChoice && len(m.options) > 0 && value != "" {
-		validOption := false
-
-		for _, opt := range m.options {
-			if opt == value {
-				validOption = true
-				break
-			}
-		}
+		validOption := slices.Contains(m.options, value)
 
 		if !validOption {
 			return "\"" + value + "\" is not a valid option"

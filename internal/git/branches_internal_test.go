@@ -10,7 +10,7 @@ import (
 // branch modal is how a dispatch picks its ref. The reads run against the
 // working directory, so this one cannot share a process with a parallel test.
 //
-//nolint:paralleltest // t.Chdir moves the whole process
+
 func TestFetchBranches_FallsBackWhereThereIsNoRemote(t *testing.T) {
 	t.Chdir(t.TempDir())
 

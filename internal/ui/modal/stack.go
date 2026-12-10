@@ -1,6 +1,8 @@
 package modal
 
 import (
+	"slices"
+
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"github.com/kyleking/aragonite/tui/overlay"
@@ -79,9 +81,9 @@ func (s *Stack) Pop() Context {
 // from the top down. A long-running operation uses it to reach the modal
 // reporting on it, which need not be the modal the user is looking at.
 func (s *Stack) Find(match func(Context) bool) Context {
-	for i := len(s.contexts) - 1; i >= 0; i-- {
-		if match(s.contexts[i]) {
-			return s.contexts[i]
+	for _, v := range slices.Backward(s.contexts) {
+		if match(v) {
+			return v
 		}
 	}
 

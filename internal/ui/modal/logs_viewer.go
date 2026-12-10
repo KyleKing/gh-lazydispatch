@@ -514,20 +514,14 @@ func (m *LogsViewerModal) scrollToMatch(matchIdx int) {
 	// Center the match in the viewport if possible
 	targetLine := match.LineNumber
 	visibleLines := m.viewport.Height()
-	centerOffset := targetLine - visibleLines/panesHeightDivisor
-
-	// Ensure we don't scroll past the beginning
-	if centerOffset < 0 {
-		centerOffset = 0
-	}
+	centerOffset := max(
+		// Ensure we don't scroll past the beginning
+		targetLine-visibleLines/panesHeightDivisor, 0)
 
 	// Ensure we don't scroll past the end
 	totalLines := m.viewport.TotalLineCount()
 	if centerOffset+visibleLines > totalLines {
-		centerOffset = totalLines - visibleLines
-		if centerOffset < 0 {
-			centerOffset = 0
-		}
+		centerOffset = max(totalLines-visibleLines, 0)
 	}
 
 	m.viewport.SetYOffset(centerOffset)

@@ -307,7 +307,7 @@ func (TimelineModel) renderAxis(layout timeline.Layout, track int) string {
 		return ""
 	}
 
-	rule := "└" + strings.Repeat("─", track-axisEnds) + "┘"
+	rule := "└" + strings.Repeat("─", max(0, track-axisEnds)) + "┘"
 	label := shortDuration(layout.Span)
 	scale := "0" + fmt.Sprintf("%*s", max(track-1, 0), label)
 
