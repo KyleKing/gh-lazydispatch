@@ -8,6 +8,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/kyleking/aragonite/keyusage"
+	"github.com/kyleking/aragonite/tui/resume"
 	"github.com/kyleking/aragonite/tui/theme"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/app"
@@ -119,7 +120,11 @@ func dispatch(rec *keyusage.Recorder, showVersion, showHelp *bool) int {
 }
 
 func runTUI(model app.Model) int {
-	if _, err := tea.NewProgram(model).Run(); err != nil {
+	p := tea.NewProgram(model)
+	stop := resume.Watch(p)
+	defer stop()
+
+	if _, err := p.Run(); err != nil {
 		fmt.Fprintf(os.Stderr, "Error running program: %v\n", err)
 
 		return 1

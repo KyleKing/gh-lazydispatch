@@ -7,6 +7,7 @@ import (
 	"os"
 
 	tea "charm.land/bubbletea/v2"
+	"github.com/kyleking/aragonite/tui/resume"
 
 	"github.com/kyleking/gh-lazydispatch/v2/internal/git"
 	"github.com/kyleking/gh-lazydispatch/v2/internal/ui/modal"
@@ -124,8 +125,12 @@ func (m model) View() tea.View {
 
 func main() {
 	p := tea.NewProgram(initialModel())
+	stop := resume.Watch(p)
 
-	if _, err := p.Run(); err != nil {
+	_, err := p.Run()
+	stop()
+
+	if err != nil {
 		fmt.Printf("Error: %v\n", err)
 		os.Exit(1)
 	}
