@@ -1,3 +1,9 @@
+## v3.1.0 (2026-12-10)
+
+### Feat
+
+- **tui**: redraw the terminal after an external stop and continue
+
 ## v3.0.2 (2026-12-02)
 
 ### Fix
