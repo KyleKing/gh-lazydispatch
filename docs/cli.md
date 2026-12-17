@@ -33,8 +33,12 @@ so what a filter saved is visible rather than assumed.
 ## diagnose
 
 ```sh
-gh-lazydispatch export diagnose <run-id> [--tail <n>]
+gh-lazydispatch export diagnose <run-id|run-url|job-url> [--tail <n>] [-R owner/name]
 ```
+
+Outside a checkout, name the repository with `-R owner/name` or pass a run or
+job URL, which carries it. A job that finished while its run is still going is
+read from its own log, so a failure shows before the run completes.
 
 Returns the run's conclusion and URL, every step that did not succeed, and the
 failure signatures it recognized.

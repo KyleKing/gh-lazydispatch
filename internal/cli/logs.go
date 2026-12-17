@@ -29,6 +29,7 @@ type logsExport struct {
 type logsFlagValues struct {
 	cfg        *logs.FilterConfig
 	errorsOnly *bool
+	repo       *string
 	format     *string
 	limit      *int
 }
@@ -41,6 +42,7 @@ func logsFlags(fs *flag.FlagSet) logsFlagValues {
 		errorsOnly: fs.Bool("errors-only", false, "keep only error lines"),
 		limit:      fs.Int("limit", 0, "cap lines per step"),
 		format:     fs.String("format", "json", "json or md"),
+		repo:       repoFlag(fs),
 	}
 
 	fs.StringVar(&cfg.SearchTerm, "grep", "", "keep lines matching a regular expression")
@@ -54,7 +56,7 @@ func exportLogs(args []string, stdout, stderr io.Writer) error {
 	f := logsFlags(fs)
 	cfg := f.cfg
 
-	runID, err := parseRunID(fs, args)
+	ref, err := parseRunID(fs, args)
 	if err != nil {
 		return err
 	}
@@ -65,10 +67,12 @@ func exportLogs(args []string, stdout, stderr io.Writer) error {
 
 	cfg.Regex = cfg.SearchTerm != ""
 
-	client, err := newClient()
+	client, err := runClient(ref, *f.repo)
 	if err != nil {
 		return err
 	}
+
+	runID := ref.ID
 
 	runLogs, err := fetchRunLogs(client, runID)
 	if err != nil {

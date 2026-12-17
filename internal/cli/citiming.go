@@ -88,7 +88,7 @@ func exportCITiming(args []string, stdout, stderr io.Writer) error {
 		return err
 	}
 
-	client, err := newClient()
+	client, err := newClient("")
 	if err != nil {
 		return err
 	}
@@ -166,7 +166,7 @@ func exportJobFailures(args []string, stdout, stderr io.Writer) error {
 		return fmt.Errorf("%w: %w", ErrUsage, err)
 	}
 
-	client, err := newClient()
+	client, err := newClient("")
 	if err != nil {
 		return err
 	}
@@ -252,7 +252,7 @@ func exportCIReport(args []string, stdout, stderr io.Writer) error {
 		opts.Deploy.PostDeploy = []string{opts.Deploy.Smoke}
 	}
 
-	client, err := newClient()
+	client, err := newClient("")
 	if err != nil {
 		return err
 	}

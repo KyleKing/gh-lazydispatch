@@ -74,24 +74,28 @@ type signature struct {
 	StepIndex int    `json:"step_index"`
 }
 
-func diagnoseFlags(fs *flag.FlagSet) *int {
-	return fs.Int("tail", defaultTailLines, "lines to keep from each failed step; 0 for signatures only")
+func diagnoseFlags(fs *flag.FlagSet) (*int, *string) {
+	tail := fs.Int("tail", defaultTailLines, "lines to keep from each failed step; 0 for signatures only")
+
+	return tail, repoFlag(fs)
 }
 
 func exportDiagnose(args []string, stdout, stderr io.Writer) error {
 	fs := newFlagSet("diagnose")
 
-	tailLines := diagnoseFlags(fs)
+	tailLines, repo := diagnoseFlags(fs)
 
-	runID, err := parseRunID(fs, args)
+	ref, err := parseRunID(fs, args)
 	if err != nil {
 		return err
 	}
 
-	client, err := newClient()
+	client, err := runClient(ref, *repo)
 	if err != nil {
 		return err
 	}
+
+	runID := ref.ID
 
 	run, err := client.GetWorkflowRun(runID)
 	if err != nil {

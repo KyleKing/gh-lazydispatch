@@ -28,6 +28,7 @@ const digestFilePerm = 0o600
 
 type watchFlagValues struct {
 	interval  *int
+	repo      *string
 	pr        *int
 	out       *string
 	fixCmd    *string
@@ -39,6 +40,7 @@ func watchFlags(fs *flag.FlagSet) watchFlagValues {
 	return watchFlagValues{
 		interval:  fs.Int("interval", int(defaultWatchInterval/time.Second), "seconds between polls"),
 		out:       fs.String("out", "", "where to write the digest (default: ./lazydispatch-run-<id>.md)"),
+		repo:      repoFlag(fs),
 		pr:        fs.Int("pr", 0, "watch a pull request's checks instead of one run"),
 		notifyCmd: fs.String("notify-cmd", "", "a command run with the outcome as its argument"),
 		fix: fs.Bool("fix", false,
@@ -52,15 +54,17 @@ func runWatch(args []string, stdout, stderr io.Writer) error {
 
 	f := watchFlags(fs)
 
-	runID, err := parseWatchTarget(fs, args, f.pr)
+	ref, err := parseWatchTarget(fs, args, f.pr)
 	if err != nil {
 		return err
 	}
 
-	client, err := newClient()
+	client, err := runClient(ref, *f.repo)
 	if err != nil {
 		return err
 	}
+
+	runID := ref.ID
 
 	cond := listener.RunDone(client, runID)
 	if *f.pr > 0 {
@@ -107,29 +111,29 @@ func runWatch(args []string, stdout, stderr io.Writer) error {
 
 // parseWatchTarget reads the run ID that watch waits on, or none when --pr
 // names a pull request instead.
-func parseWatchTarget(fs *flag.FlagSet, args []string, pr *int) (int64, error) {
-	runID, err := parseRunID(fs, args)
+func parseWatchTarget(fs *flag.FlagSet, args []string, pr *int) (runRef, error) {
+	ref, err := parseRunID(fs, args)
 	if err == nil {
 		if *pr > 0 {
-			return 0, fmt.Errorf("%w: give a run ID or --pr, not both", ErrUsage)
+			return runRef{}, fmt.Errorf("%w: give a run ID or --pr, not both", ErrUsage)
 		}
 
-		return runID, nil
+		return ref, nil
 	}
 
 	if !errors.Is(err, errNoRunID) {
-		return 0, err
+		return runRef{}, err
 	}
 
 	if parseErr := fs.Parse(args); parseErr != nil {
-		return 0, fmt.Errorf("%w: %w", ErrUsage, parseErr)
+		return runRef{}, fmt.Errorf("%w: %w", ErrUsage, parseErr)
 	}
 
 	if *pr <= 0 || fs.NArg() > 0 {
-		return 0, err
+		return runRef{}, err
 	}
 
-	return 0, nil
+	return runRef{}, nil
 }
 
 // digestRuns names the runs to write a digest for. A watched run always gets one,

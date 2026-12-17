@@ -1,11 +1,13 @@
 package cli
 
 import (
+	"cmp"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"os"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -235,7 +237,7 @@ func exportRuns(args []string, stdout, stderr io.Writer) error {
 		return fmt.Errorf("%w: --current needs --branch", ErrUsage)
 	}
 
-	client, err := newClient()
+	client, err := newClient("")
 	if err != nil {
 		return err
 	}
@@ -287,12 +289,20 @@ func listRuns(client *github.Client, query github.RunQuery, current bool) ([]git
 	return runs, nil
 }
 
-// newClient builds a GitHub client for the repository the working directory
-// belongs to.
-func newClient() (*github.Client, error) {
-	repo, err := runner.DetectRepo()
-	if err != nil {
-		return nil, fmt.Errorf("detecting the repository: %w", err)
+// newClient builds a GitHub client for repo ("owner/name"), or for the
+// repository the working directory belongs to when repo is empty. A named repo
+// is also exported as GH_REPO, because the fetchers shell out to gh commands
+// that otherwise resolve the repository from the working directory.
+func newClient(repo string) (*github.Client, error) {
+	if repo == "" {
+		detected, err := runner.DetectRepo()
+		if err != nil {
+			return nil, fmt.Errorf("detecting the repository (name one with -R owner/name): %w", err)
+		}
+
+		repo = detected
+	} else if err := os.Setenv("GH_REPO", repo); err != nil {
+		return nil, fmt.Errorf("pointing gh at %s: %w", repo, err)
 	}
 
 	client, err := github.NewClient(repo)
@@ -309,7 +319,9 @@ func newClient() (*github.Client, error) {
 // The error parseRunID wraps when no run ID is given.
 var errNoRunID = errors.New("expected a run ID")
 
-func parseRunID(fs *flag.FlagSet, args []string) (int64, error) {
+var errNotRunRef = errors.New("not a run ID or a run URL")
+
+func parseRunID(fs *flag.FlagSet, args []string) (runRef, error) {
 	rest := make([]string, 0, len(args))
 	found := ""
 
@@ -330,23 +342,71 @@ func parseRunID(fs *flag.FlagSet, args []string) (int64, error) {
 	}
 
 	if found == "" {
-		return 0, fmt.Errorf("%w: %w", ErrUsage, errNoRunID)
+		return runRef{}, fmt.Errorf("%w: %w", ErrUsage, errNoRunID)
 	}
 
 	if err := fs.Parse(rest); err != nil {
-		return 0, fmt.Errorf("%w: %w", ErrUsage, err)
+		return runRef{}, fmt.Errorf("%w: %w", ErrUsage, err)
 	}
 
 	if fs.NArg() > 0 {
-		return 0, fmt.Errorf("%w: unexpected argument %q", ErrUsage, fs.Arg(0))
+		return runRef{}, fmt.Errorf("%w: unexpected argument %q", ErrUsage, fs.Arg(0))
 	}
 
-	runID, err := strconv.ParseInt(found, 10, 64)
+	ref, err := parseRunRef(found)
 	if err != nil {
-		return 0, fmt.Errorf("%w: %q is not a run ID", ErrUsage, found)
+		return runRef{}, fmt.Errorf("%w: %w", ErrUsage, err)
 	}
 
-	return runID, nil
+	return ref, nil
+}
+
+// runRef names a run, and the repository it belongs to when the argument was a
+// URL.
+type runRef struct {
+	Repo string
+	ID   int64
+}
+
+// runURLPattern matches a run or job URL such as
+// https://github.com/owner/name/actions/runs/123/job/456.
+var runURLPattern = regexp.MustCompile(`^https?://[^/]+/([^/]+/[^/]+)/actions/runs/(\d+)(?:[/?#].*)?$`)
+
+func parseRunRef(arg string) (runRef, error) {
+	if match := runURLPattern.FindStringSubmatch(arg); match != nil {
+		id, err := strconv.ParseInt(match[2], 10, 64)
+		if err != nil {
+			return runRef{}, fmt.Errorf("%q has no usable run ID: %w", arg, err)
+		}
+
+		return runRef{Repo: match[1], ID: id}, nil
+	}
+
+	id, err := strconv.ParseInt(arg, 10, 64)
+	if err != nil {
+		return runRef{}, fmt.Errorf("%w: %q", errNotRunRef, arg)
+	}
+
+	return runRef{ID: id}, nil
+}
+
+// repoFlag declares -R/--repo, matching gh, which names the repository when the
+// working directory is not a checkout of it.
+func repoFlag(fs *flag.FlagSet) *string {
+	repo := fs.String("repo", "", "repository as owner/name (default: the current checkout)")
+	fs.StringVar(repo, "R", "", "repository (shorthand)")
+
+	return repo
+}
+
+// runClient builds the client for a run named by flag and by URL, and refuses
+// two repositories that disagree rather than guessing which one was meant.
+func runClient(ref runRef, flagRepo string) (*github.Client, error) {
+	if flagRepo != "" && ref.Repo != "" && !strings.EqualFold(flagRepo, ref.Repo) {
+		return nil, fmt.Errorf("%w: -R %s disagrees with the run URL's repository %s", ErrUsage, flagRepo, ref.Repo)
+	}
+
+	return newClient(cmp.Or(flagRepo, ref.Repo))
 }
 
 // takesValue reports whether name is a declared flag written as "--flag value"

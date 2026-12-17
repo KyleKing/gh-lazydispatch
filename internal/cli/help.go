@@ -37,10 +37,13 @@ const (
   --step <n>          One step, by index
   --grep <pattern>    Keep lines matching a regular expression
   --limit <n>         Cap lines per step
-  --format json|md    Default json`
+  --format json|md    Default json
+  -R, --repo <o/n>    Repository, outside a checkout. A run URL names it too`
 
 	flagsDiagnose = `Flags (diagnose):
   --tail <n>          Lines kept from each failed step. Default 20, 0 for signatures only
+  -R, --repo <o/n>    Repository, outside a checkout. A run or job URL in place of
+                      <run-id> names it too. Needed when the directory is not a checkout
 
 Each failed step carries one "summary" line: "step (duration): cause". The cause is
 the first error-level line of that step's log, with the echoed script skipped, cut to
@@ -126,6 +129,7 @@ runs are read too (cached).`
 
 	flagsWatch = `Flags (watch):
   --pr <n>            Watch a pull request's checks instead of one run
+  -R, --repo <o/n>    Repository, outside a checkout. A run URL names it too
   --notify-cmd <cmd>  Run cmd with the outcome as its argument, after the terminal bell
   --interval <secs>   Seconds between polls. Default 15
   --out <path>        Where to write the digest. Default ./lazydispatch-run-<id>.md
@@ -150,7 +154,7 @@ func helpTable() []commandHelp {
 		},
 		{
 			name:  "diagnose",
-			lines: []string{"export diagnose <run-id>   Why a run failed, without its logs"},
+			lines: []string{"export diagnose <run-id|url>   Why a run failed, without its logs"},
 			flags: flagsDiagnose,
 		},
 		{

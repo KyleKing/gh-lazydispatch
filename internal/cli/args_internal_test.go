@@ -38,13 +38,13 @@ func TestParseRunID_AcceptsFlagsOnEitherSideOfTheRunID(t *testing.T) {
 			fs.IntVar(&step, "step", -1, "")
 			fs.BoolVar(&errorsOnly, "errors-only", false, "")
 
-			runID, err := parseRunID(fs, tt.args)
+			ref, err := parseRunID(fs, tt.args)
 			if err != nil {
 				t.Fatalf("parseRunID(%v): %v", tt.args, err)
 			}
 
-			if runID != 99 {
-				t.Errorf("run ID is %d, want 99", runID)
+			if ref.ID != 99 {
+				t.Errorf("run ID is %d, want 99", ref.ID)
 			}
 
 			if step != tt.wantStep {
@@ -82,5 +82,39 @@ func TestParseRunID_RejectsBadArguments(t *testing.T) {
 				t.Errorf("parseRunID(%v) = %v, want a usage error", tt.args, err)
 			}
 		})
+	}
+}
+
+func TestParseRunID_ReadsTheRepositoryFromARunOrJobURL(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		arg  string
+		want runRef
+	}{
+		{"99", runRef{ID: 99}},
+		{"https://github.com/KyleKing/tool/actions/runs/99", runRef{Repo: "KyleKing/tool", ID: 99}},
+		{"https://github.com/KyleKing/tool/actions/runs/99/job/7?pr=3", runRef{Repo: "KyleKing/tool", ID: 99}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.arg, func(t *testing.T) {
+			t.Parallel()
+
+			got, err := parseRunID(newFlagSet("diagnose"), []string{tt.arg})
+			if err != nil || got != tt.want {
+				t.Errorf("parseRunID(%q) = %+v, %v; want %+v", tt.arg, got, err, tt.want)
+			}
+		})
+	}
+}
+
+func TestRunClient_RefusesAFlagThatDisagreesWithTheURL(t *testing.T) {
+	t.Parallel()
+
+	ref := runRef{Repo: "KyleKing/tool", ID: 99}
+
+	if _, err := runClient(ref, "other/repo"); !errors.Is(err, ErrUsage) {
+		t.Errorf("runClient with a conflicting -R = %v, want a usage error", err)
 	}
 }

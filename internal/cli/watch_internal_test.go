@@ -64,10 +64,10 @@ func TestParseWatchTarget_AcceptsARunIDOrAPullRequestNotBothOrNeither(t *testing
 			fs.IntVar(&pr, "pr", 0, "")
 			fs.IntVar(&interval, "interval", 0, "")
 
-			runID, err := parseWatchTarget(fs, tt.args, &pr)
-			if (err == nil) != tt.wantOK || runID != tt.runID || pr != tt.pr {
+			ref, err := parseWatchTarget(fs, tt.args, &pr)
+			if (err == nil) != tt.wantOK || ref.ID != tt.runID || pr != tt.pr {
 				t.Errorf("parseWatchTarget(%v) = %d, pr %d, err %v; want run %d, pr %d, ok %v",
-					tt.args, runID, pr, err, tt.runID, tt.pr, tt.wantOK)
+					tt.args, ref.ID, pr, err, tt.runID, tt.pr, tt.wantOK)
 			}
 		})
 	}
