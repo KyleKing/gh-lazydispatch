@@ -1,3 +1,9 @@
+## v3.2.0 (2026-12-17)
+
+### Feat
+
+- **cli**: name the repository with -R or a run URL outside a checkout
+
 ## v3.1.1 (2026-12-10)
 
 ### Fix
