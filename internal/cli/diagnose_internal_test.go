@@ -2,6 +2,7 @@ package cli
 
 import (
 	"errors"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -139,5 +140,46 @@ func TestTailOfSummarizesWithTheFirstErrorOutsideTheEchoedScript(t *testing.T) {
 
 	if got != want {
 		t.Errorf("summary = %q, want %q", got, want)
+	}
+}
+
+// A Pulumi deploy logs the whole job as one step, and every resource name
+// ("app-rollout-failed") reads as a failure to a bare word match. The real
+// error must outrank the refresh output printed after it.
+func TestTailOfKeepsAFailedUpdateAheadOfResourceNamesThatSayFailed(t *testing.T) {
+	t.Parallel()
+
+	raw, err := os.ReadFile("../../testdata/logs/pulumi_failed_update.txt")
+	if err != nil {
+		t.Fatalf("reading the fixture: %v", err)
+	}
+
+	lines := strings.Split(strings.TrimSuffix(string(raw), "\n"), "\n")
+	body := make([]string, 0, len(lines))
+
+	for _, line := range lines {
+		fields := strings.SplitN(line, "\t", 3)
+		body = append(body, fields[2])
+	}
+
+	step := &logs.StepLogs{
+		StepName: "pulumi",
+		Entries:  logs.ParseLogOutput(strings.Join(body, "\n"), "pulumi"),
+	}
+
+	got := tailOf(step, defaultTailLines)
+
+	if !strings.Contains(got.Summary, "app-bot-unhandled-traceback") {
+		t.Errorf("summary = %q, want the failing resource", got.Summary)
+	}
+
+	for _, line := range got.Errors {
+		if strings.Contains(line, "refreshing") {
+			t.Errorf("errors hold %q, a resource refresh rather than a failure", line)
+		}
+	}
+
+	if last := got.Tail[len(got.Tail)-1]; !strings.Contains(last, "InvalidParameterException") {
+		t.Errorf("tail ends on %q, want the AWS error", last)
 	}
 }

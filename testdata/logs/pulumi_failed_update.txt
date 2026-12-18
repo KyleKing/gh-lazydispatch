@@ -1,0 +1,33 @@
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:07.3386627Z     pulumi:pulumi:Stack app-prod running
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:07.3387314Z
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.2114510Z  ~  aws:cloudwatch:LogMetricFilter app-bot-unhandled-traceback updating (0s) [diff: ~pattern]
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.2119222Z
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.4946818Z  ~  aws:cloudwatch:LogMetricFilter app-bot-unhandled-traceback updating (0s) [diff: ~pattern]; error:   sdk-v2/provider2.go:571: sdk.helper_schema: putting CloudWatch Logs Metric Filter (app-bot-unhandled-traceback): operation error CloudWatch Logs: PutMetricFilter, https response error StatusCode: 400, RequestID: REDACTED, InvalidParameterException: Invalid character(s) in term '%^Traceback \(': provider=aws@7.51.1
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.4948898Z
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.4951827Z  ~  aws:cloudwatch:LogMetricFilter app-bot-unhandled-traceback updating (0s) [diff: ~pattern]; error: 1 error occurred:
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.4953240Z  ~  aws:cloudwatch:LogMetricFilter app-bot-unhandled-traceback **updating failed** [diff: ~pattern]; error: 1 error occurred:
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.4953905Z
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.8585508Z     pulumi:pulumi:Stack app-prod running error: update failed
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:20.8586244Z
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0111772Z     pulumi:pulumi:Stack app-prod **failed** 1 error
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0112399Z Diagnostics:
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0112937Z   pulumi:pulumi:Stack (app-prod):
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0113671Z     error: update failed
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0113907Z
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0114206Z   aws:cloudwatch:LogMetricFilter (app-bot-unhandled-traceback):
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0115906Z     error:   sdk-v2/provider2.go:571: sdk.helper_schema: putting CloudWatch Logs Metric Filter (app-bot-unhandled-traceback): operation error CloudWatch Logs: PutMetricFilter, https response error StatusCode: 400, RequestID: REDACTED, InvalidParameterException: Invalid character(s) in term '%^Traceback \(': provider=aws@7.51.1
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0117355Z     error: 1 error occurred:
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0118170Z     	* updating urn:pulumi:prod::app::aws:cloudwatch/logMetricFilter:LogMetricFilter::app-bot-unhandled-traceback: 1 error occurred:
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:21.0120215Z     	* putting CloudWatch Logs Metric Filter (app-bot-unhandled-traceback): operation error CloudWatch Logs: PutMetricFilter, https response error StatusCode: 400, RequestID: REDACTED, InvalidParameterException: Invalid character(s) in term '%^Traceback \('
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:24.5013061Z  ~  aws:cloudwatch:MetricAlarm app-integration-failed-low-urgency refreshing
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:24.5434981Z  ~  aws:cloudwatch:MetricAlarm app-web-unhandled-error refreshing
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:24.7468843Z     aws:cloudwatch:MetricAlarm app-integration-failed-low-urgency
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:24.7848259Z     aws:cloudwatch:MetricAlarm app-web-unhandled-error
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:24.8003947Z  ~  aws:cloudwatch:MetricAlarm app-crashed-build-failed-low-urgency refreshing
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:24.9609889Z     aws:cloudwatch:MetricAlarm app-crashed-build-failed-low-urgency
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:25.4449704Z  ~  aws:cloudwatch:MetricAlarm app-rollout-failed refreshing
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:25.6261122Z     aws:cloudwatch:MetricAlarm app-rollout-failed
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:26.1011291Z  ~  aws:cloudwatch:MetricAlarm app-web-error-logged-low-urgency refreshing
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:26.2292222Z     aws:cloudwatch:MetricAlarm app-web-error-logged-low-urgency
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:26.7557384Z  ~  aws:cloudwatch:EventRule app-rollout-failed refreshing
+deploy / pulumi	UNKNOWN STEP	2026-12-18T05:04:26.9380142Z     aws:cloudwatch:EventRule app-rollout-failed

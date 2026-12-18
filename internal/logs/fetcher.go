@@ -108,6 +108,12 @@ func (*Fetcher) generateSyntheticLogs(jobName string, step github.Step) []LogEnt
 	return entries
 }
 
+// standaloneWord matches word only when no identifier character or hyphen
+// touches it. `\b` alone reads the resource name "hq-rollout-failed" as a failure.
+func standaloneWord(word string) string {
+	return `(?:^|[^\w-])` + word + `(?:[^\w-]|$)`
+}
+
 // ParseLogOutput parses raw log text into LogEntry structs.
 // Detects log levels based on common patterns.
 func ParseLogOutput(rawLogs, stepName string) []LogEntry {
@@ -116,9 +122,9 @@ func ParseLogOutput(rawLogs, stepName string) []LogEntry {
 	scanner := bufio.NewScanner(strings.NewReader(rawLogs))
 
 	errorPatterns := []*regexp.Regexp{
-		regexp.MustCompile(`(?i)\berror\b`),
-		regexp.MustCompile(`(?i)\bfailed\b`),
-		regexp.MustCompile(`(?i)\bfailure\b`),
+		regexp.MustCompile(`(?i)` + standaloneWord(`error`)),
+		regexp.MustCompile(`(?i)` + standaloneWord(`failed`)),
+		regexp.MustCompile(`(?i)` + standaloneWord(`failure`)),
 		regexp.MustCompile(`(?i)✗`),
 	}
 
