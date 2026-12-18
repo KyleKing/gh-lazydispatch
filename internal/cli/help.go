@@ -47,7 +47,9 @@ const (
 
 Each failed step carries one "summary" line: "step (duration): cause". The cause is
 the first error-level line of that step's log, with the echoed script skipped, cut to
-160 characters. A step with no such line says so, or says why it has no log. The first
+160 characters. When that line is only the runner's "Process completed with exit code",
+the last output line before it follows, as "after: ...". A step with no error line
+says so, or says why it has no log. The first
 error can be a progress line that merely reads as an error (a test runner narrating
 passes), so "errors" and "tail" still hold the lines nearest the failure. Rejected:
 the last error line (it is what "tail" already anchors on), a cause classified by

@@ -217,6 +217,7 @@ func tailOf(step *logs.StepLogs, tailLines int) failedStep {
 	var (
 		echo       logs.CommandEcho
 		firstError string
+		lastOutput string
 	)
 
 	for i, entry := range step.Entries {
@@ -224,6 +225,10 @@ func tailOf(step *logs.StepLogs, tailLines int) failedStep {
 
 		echoed := echo.Echoed(entry.Content)
 		if entry.Level != logs.LogLevelError || echoed {
+			if text := strings.TrimSpace(entry.Content); text != "" && !strings.HasPrefix(text, "##[") {
+				lastOutput = text
+			}
+
 			continue
 		}
 
@@ -250,7 +255,7 @@ func tailOf(step *logs.StepLogs, tailLines int) failedStep {
 		StepIndex:  step.StepIndex,
 		StepName:   step.StepName,
 		Job:        step.JobName,
-		Summary:    summarizeStep(step, firstError),
+		Summary:    summarizeStep(step, firstError, lastOutput),
 		LogNote:    logNote(step),
 		Workflow:   step.Workflow,
 		Conclusion: step.Conclusion,
@@ -263,13 +268,21 @@ func tailOf(step *logs.StepLogs, tailLines int) failedStep {
 // maxSummaryRunes keeps a summary on one terminal line.
 const maxSummaryRunes = 160
 
-func summarizeStep(step *logs.StepLogs, firstError string) string {
+// exitOnly is the runner's own line when a command fails without logging an
+// error-level line of its own (a formatter's diff, a linter's count).
+const exitOnly = "Process completed with exit code"
+
+func summarizeStep(step *logs.StepLogs, firstError, lastOutput string) string {
 	label := step.StepName
 	if step.Duration > 0 {
 		label += " (" + step.Duration.Round(time.Second).String() + ")"
 	}
 
 	cause := strings.TrimSpace(firstError)
+	if strings.Contains(cause, exitOnly) && lastOutput != "" {
+		cause += " after: " + lastOutput
+	}
+
 	if cause == "" {
 		cause = cmp.Or(logNote(step), "no error-level line")
 	}

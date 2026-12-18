@@ -143,6 +143,26 @@ func TestTailOfSummarizesWithTheFirstErrorOutsideTheEchoedScript(t *testing.T) {
 	}
 }
 
+func TestTailOfNamesTheLastOutputWhenOnlyTheRunnerReportsTheFailure(t *testing.T) {
+	t.Parallel()
+
+	step := &logs.StepLogs{
+		StepName: "Ruff format check",
+		Entries: []logs.LogEntry{
+			{Content: "1 file would be reformatted, 2540 files already formatted", Level: logs.LogLevelInfo},
+			{Content: "##[error]Process completed with exit code 1.", Level: logs.LogLevelError},
+		},
+	}
+
+	got := tailOf(step, defaultTailLines).Summary
+	want := "Ruff format check: ##[error]Process completed with exit code 1. after: " +
+		"1 file would be reformatted, 2540 files already formatted"
+
+	if got != want {
+		t.Errorf("summary = %q, want %q", got, want)
+	}
+}
+
 // A Pulumi deploy logs the whole job as one step, and every resource name
 // ("app-rollout-failed") reads as a failure to a bare word match. The real
 // error must outrank the refresh output printed after it.
