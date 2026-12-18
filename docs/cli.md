@@ -62,6 +62,20 @@ step the patterns match ordinary output rather than a cause. Read the quoted
 line before acting on the label. `AGENTS.local.md` records how those two rules
 were measured and how to re-measure them.
 
+## step
+
+```sh
+gh-lazydispatch export step <run-id|run-url|job-url> --step <name|n> [--tail <n>] [--grep <re>] [-R owner/name]
+```
+
+Returns one step's output from a run that succeeded, failed, or is still going,
+which `diagnose` does not (it reports nothing for a run that passed). `--step`
+takes an index or a case-insensitive part of the name, and a name shared by
+several jobs returns each of them. Each entry carries the last `--tail` lines and,
+with `--grep`, the newest twenty matching lines (`matches_omitted` counts the
+rest). Use it to read a number a step printed, such as the totals line of a
+translation sweep.
+
 ## logs
 
 ```sh

@@ -1,0 +1,741 @@
+[[interaction]]
+stdout = '{"id":50117862559,"name":"Bump Version","node_id":"WFR_kwLOQ5bl-c8AAAALq0Hknw","head_branch":"main","head_sha":"926d6673bf238b5aa311f949e4b3ff959eaf70f2","path":".github/workflows/bump_version.yml","display_title":"feat(cli): name the repository with -R or a run URL outside a checkout","run_number":70,"event":"push","status":"completed","conclusion":"success","workflow_id":307082200,"check_suite_id":135457081136,"check_suite_node_id":"CS_kwDOQ5bl-c8AAAAfid8HMA","url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/runs/50117862559","html_url":"https://github.com/KyleKing/gh-lazydispatch/actions/runs/50117862559","pull_requests":[],"created_at":"2026-12-17T17:46:40Z","updated_at":"2026-12-17T17:50:48Z","actor":{"login":"KyleKing","id":3784339,"node_id":"MDQ6VXNlcjM3ODQzMzk=","avatar_url":"https://avatars.githubusercontent.com/u/3784339?v=4","gravatar_id":"","url":"https://api.github.com/users/KyleKing","html_url":"https://github.com/KyleKing","followers_url":"https://api.github.com/users/KyleKing/followers","following_url":"https://api.github.com/users/KyleKing/following{/other_user}","gists_url":"https://api.github.com/users/KyleKing/gists{/gist_id}","starred_url":"https://api.github.com/users/KyleKing/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/KyleKing/subscriptions","organizations_url":"https://api.github.com/users/KyleKing/orgs","repos_url":"https://api.github.com/users/KyleKing/repos","events_url":"https://api.github.com/users/KyleKing/events{/privacy}","received_events_url":"https://api.github.com/users/KyleKing/received_events","type":"User","user_view_type":"public","site_admin":false},"run_attempt":1,"referenced_workflows":[],"run_started_at":"2026-12-17T17:46:40Z","triggering_actor":{"login":"KyleKing","id":3784339,"node_id":"MDQ6VXNlcjM3ODQzMzk=","avatar_url":"https://avatars.githubusercontent.com/u/3784339?v=4","gravatar_id":"","url":"https://api.github.com/users/KyleKing","html_url":"https://github.com/KyleKing","followers_url":"https://api.github.com/users/KyleKing/followers","following_url":"https://api.github.com/users/KyleKing/following{/other_user}","gists_url":"https://api.github.com/users/KyleKing/gists{/gist_id}","starred_url":"https://api.github.com/users/KyleKing/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/KyleKing/subscriptions","organizations_url":"https://api.github.com/users/KyleKing/orgs","repos_url":"https://api.github.com/users/KyleKing/repos","events_url":"https://api.github.com/users/KyleKing/events{/privacy}","received_events_url":"https://api.github.com/users/KyleKing/received_events","type":"User","user_view_type":"public","site_admin":false},"jobs_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/runs/50117862559/jobs","logs_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/runs/50117862559/logs","check_suite_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/check-suites/135457081136","artifacts_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/runs/50117862559/artifacts","cancel_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/runs/50117862559/cancel","rerun_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/runs/50117862559/rerun","previous_attempt_url":null,"workflow_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/workflows/307082200","head_commit":{"id":"926d6673bf238b5aa311f949e4b3ff959eaf70f2","tree_id":"cd45cef79361f3e8fab2fe9d5ce0f6839494f055","message":"feat(cli): name the repository with -R or a run URL outside a checkout","timestamp":"2026-12-17T17:46:30Z","author":{"name":"Kyle King","email":"KyleKing@users.noreply.github.com"},"committer":{"name":"Kyle King","email":"KyleKing@users.noreply.github.com"}},"repository":{"id":1133962745,"node_id":"R_kgDOQ5bl-Q","name":"gh-lazydispatch","full_name":"KyleKing/gh-lazydispatch","private":false,"owner":{"login":"KyleKing","id":3784339,"node_id":"MDQ6VXNlcjM3ODQzMzk=","avatar_url":"https://avatars.githubusercontent.com/u/3784339?v=4","gravatar_id":"","url":"https://api.github.com/users/KyleKing","html_url":"https://github.com/KyleKing","followers_url":"https://api.github.com/users/KyleKing/followers","following_url":"https://api.github.com/users/KyleKing/following{/other_user}","gists_url":"https://api.github.com/users/KyleKing/gists{/gist_id}","starred_url":"https://api.github.com/users/KyleKing/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/KyleKing/subscriptions","organizations_url":"https://api.github.com/users/KyleKing/orgs","repos_url":"https://api.github.com/users/KyleKing/repos","events_url":"https://api.github.com/users/KyleKing/events{/privacy}","received_events_url":"https://api.github.com/users/KyleKing/received_events","type":"User","user_view_type":"public","site_admin":false},"html_url":"https://github.com/KyleKing/gh-lazydispatch","description":"Interactive GitHub Workflow Dispatcher (standalone or with the GH CLI)","fork":false,"url":"https://api.github.com/repos/KyleKing/gh-lazydispatch","forks_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/forks","keys_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/keys{/key_id}","collaborators_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/collaborators{/collaborator}","teams_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/teams","hooks_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/hooks","issue_events_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/issues/events{/number}","events_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/events","assignees_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/assignees{/user}","branches_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/branches{/branch}","tags_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/tags","blobs_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/blobs{/sha}","git_tags_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/tags{/sha}","git_refs_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/refs{/sha}","trees_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/trees{/sha}","statuses_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/statuses/{sha}","languages_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/languages","stargazers_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/stargazers","contributors_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/contributors","subscribers_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/subscribers","subscription_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/subscription","commits_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/commits{/sha}","git_commits_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/commits{/sha}","comments_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/comments{/number}","issue_comment_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/issues/comments{/number}","contents_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/contents/{+path}","compare_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/compare/{base}...{head}","merges_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/merges","archive_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/{archive_format}{/ref}","downloads_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/downloads","issues_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/issues{/number}","pulls_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/pulls{/number}","milestones_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/milestones{/number}","notifications_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/notifications{?since,all,participating}","labels_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/labels{/name}","releases_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/releases{/id}","deployments_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/deployments"},"head_repository":{"id":1133962745,"node_id":"R_kgDOQ5bl-Q","name":"gh-lazydispatch","full_name":"KyleKing/gh-lazydispatch","private":false,"owner":{"login":"KyleKing","id":3784339,"node_id":"MDQ6VXNlcjM3ODQzMzk=","avatar_url":"https://avatars.githubusercontent.com/u/3784339?v=4","gravatar_id":"","url":"https://api.github.com/users/KyleKing","html_url":"https://github.com/KyleKing","followers_url":"https://api.github.com/users/KyleKing/followers","following_url":"https://api.github.com/users/KyleKing/following{/other_user}","gists_url":"https://api.github.com/users/KyleKing/gists{/gist_id}","starred_url":"https://api.github.com/users/KyleKing/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/KyleKing/subscriptions","organizations_url":"https://api.github.com/users/KyleKing/orgs","repos_url":"https://api.github.com/users/KyleKing/repos","events_url":"https://api.github.com/users/KyleKing/events{/privacy}","received_events_url":"https://api.github.com/users/KyleKing/received_events","type":"User","user_view_type":"public","site_admin":false},"html_url":"https://github.com/KyleKing/gh-lazydispatch","description":"Interactive GitHub Workflow Dispatcher (standalone or with the GH CLI)","fork":false,"url":"https://api.github.com/repos/KyleKing/gh-lazydispatch","forks_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/forks","keys_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/keys{/key_id}","collaborators_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/collaborators{/collaborator}","teams_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/teams","hooks_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/hooks","issue_events_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/issues/events{/number}","events_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/events","assignees_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/assignees{/user}","branches_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/branches{/branch}","tags_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/tags","blobs_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/blobs{/sha}","git_tags_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/tags{/sha}","git_refs_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/refs{/sha}","trees_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/trees{/sha}","statuses_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/statuses/{sha}","languages_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/languages","stargazers_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/stargazers","contributors_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/contributors","subscribers_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/subscribers","subscription_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/subscription","commits_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/commits{/sha}","git_commits_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/git/commits{/sha}","comments_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/comments{/number}","issue_comment_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/issues/comments{/number}","contents_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/contents/{+path}","compare_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/compare/{base}...{head}","merges_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/merges","archive_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/{archive_format}{/ref}","downloads_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/downloads","issues_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/issues{/number}","pulls_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/pulls{/number}","milestones_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/milestones{/number}","notifications_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/notifications{?since,all,participating}","labels_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/labels{/name}","releases_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/releases{/id}","deployments_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/deployments"}}'
+args = ['api', 'repos/KyleKing/gh-lazydispatch/actions/runs/50117862559']
+exit = 0
+
+[[interaction]]
+stdout = '{"total_count":1,"jobs":[{"id":154531788587,"run_id":50117862559,"workflow_name":"Bump Version","head_branch":"main","run_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/runs/50117862559","run_attempt":1,"node_id":"CR_kwDOQ5bl-c8AAAAj-s_3Kw","head_sha":"926d6673bf238b5aa311f949e4b3ff959eaf70f2","url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/actions/jobs/154531788587","html_url":"https://github.com/KyleKing/gh-lazydispatch/actions/runs/50117862559/job/154531788587","status":"completed","conclusion":"success","created_at":"2026-12-17T17:46:40Z","started_at":"2026-12-17T17:46:43Z","completed_at":"2026-12-17T17:50:47Z","name":"Bump version and make release with commitizen","steps":[{"name":"Set up job","status":"completed","conclusion":"success","number":1,"started_at":"2026-12-17T17:46:44Z","completed_at":"2026-12-17T17:46:45Z"},{"name":"Build commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff","status":"completed","conclusion":"success","number":2,"started_at":"2026-12-17T17:46:45Z","completed_at":"2026-12-17T17:47:05Z"},{"name":"Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","status":"completed","conclusion":"success","number":3,"started_at":"2026-12-17T17:47:05Z","completed_at":"2026-12-17T17:47:07Z"},{"name":"Wait for CI to pass on this commit","status":"completed","conclusion":"success","number":4,"started_at":"2026-12-17T17:47:07Z","completed_at":"2026-12-17T17:48:56Z"},{"name":"Check whether the bump should be skipped","status":"completed","conclusion":"success","number":5,"started_at":"2026-12-17T17:48:56Z","completed_at":"2026-12-17T17:48:56Z"},{"name":"Bump version and generate changelog","status":"completed","conclusion":"success","number":6,"started_at":"2026-12-17T17:48:56Z","completed_at":"2026-12-17T17:49:04Z"},{"name":"Record whether a release was cut","status":"completed","conclusion":"success","number":7,"started_at":"2026-12-17T17:49:04Z","completed_at":"2026-12-17T17:49:04Z"},{"name":"Push the bump commit and tag together","status":"completed","conclusion":"success","number":8,"started_at":"2026-12-17T17:49:04Z","completed_at":"2026-12-17T17:49:05Z"},{"name":"Find the tag to release","status":"completed","conclusion":"success","number":9,"started_at":"2026-12-17T17:49:05Z","completed_at":"2026-12-17T17:49:05Z"},{"name":"Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5","status":"completed","conclusion":"success","number":10,"started_at":"2026-12-17T17:49:05Z","completed_at":"2026-12-17T17:49:13Z"},{"name":"Build release binaries and publish release","status":"completed","conclusion":"success","number":11,"started_at":"2026-12-17T17:49:13Z","completed_at":"2026-12-17T17:50:44Z"},{"name":"Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5","status":"completed","conclusion":"success","number":21,"started_at":"2026-12-17T17:50:44Z","completed_at":"2026-12-17T17:50:44Z"},{"name":"Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1","status":"completed","conclusion":"success","number":22,"started_at":"2026-12-17T17:50:44Z","completed_at":"2026-12-17T17:50:45Z"},{"name":"Complete job","status":"completed","conclusion":"success","number":23,"started_at":"2026-12-17T17:50:45Z","completed_at":"2026-12-17T17:50:45Z"}],"check_run_url":"https://api.github.com/repos/KyleKing/gh-lazydispatch/check-runs/154531788587","labels":["ubuntu-latest"],"runner_id":1000020514,"runner_name":"GitHub Actions 1000020514","runner_group_id":0,"runner_group_name":"GitHub Actions"}]}'
+args = ['api', 'repos/KyleKing/gh-lazydispatch/actions/runs/50117862559/jobs?per_page=100']
+exit = 0
+
+[[interaction]]
+stdout = """
+Bump version and make release with commitizen	UNKNOWN STEP	﻿2026-12-17T17:46:44.3698365Z Current runner version: '2.338.2'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3720323Z ##[group]Runner Image Provisioner
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3721124Z Hosted Compute Agent
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3721783Z Version: 20261111.635
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3722427Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3723085Z Build Date: 2026-11-11T01:49:01Z
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3723830Z Worker ID: {365472be-6ea3-41ad-85d3-87d29463ba55}
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3724529Z Region: eastus2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3725280Z Cloud: Azure
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3725920Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3727419Z ##[group]Operating System
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3728076Z Ubuntu
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3728647Z 26.04.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3729170Z LTS
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3729727Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3730280Z ##[group]Runner Image
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3730918Z Image: ubuntu-26.04
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3731512Z Version: 20261129.15.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3732658Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3734020Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3734971Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3736330Z ##[group]GITHUB_TOKEN Permissions
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3738055Z Actions: read
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3738688Z Contents: write
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3739247Z Metadata: read
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3739818Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3741872Z Secret source: Actions
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3742852Z Cache mode: write
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.3743515Z Prepare workflow directory
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.4092306Z Prepare all required actions
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.4176969Z Getting action download info
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.7457680Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.8227184Z Download action repository 'commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff' (SHA:338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:44.9565620Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:45.1729600Z Download action repository 'goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de' (SHA:a4f02ab5355a589de60d917a659ce617ed19b3de)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:45.4199351Z Complete job name: Bump version and make release with commitizen
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:45.4738518Z ##[group]Build container for action use: '/home/runner/work/_actions/commitizen-tools/commitizen-action/338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff/Dockerfile'.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:45.4941046Z ##[command]/usr/bin/docker build -t d9402c:fff449f63470462dabbcbb6649f584c8 -f "/home/runner/work/_actions/commitizen-tools/commitizen-action/338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff/Dockerfile" "/home/runner/work/_actions/commitizen-tools/commitizen-action/338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0592441Z #0 building with "default" instance using docker driver
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0593306Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0593782Z #1 [internal] load build definition from Dockerfile
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0594749Z #1 transferring dockerfile: 321B done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0595835Z #1 DONE 0.0s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0596247Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0596789Z #2 [auth] library/python:pull token for registry-1.docker.io
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0597948Z #2 DONE 0.0s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0598367Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.0599052Z #3 [internal] load metadata for docker.io/library/python:3.10-alpine
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.3968525Z #3 DONE 0.5s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5032838Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5033937Z #4 [internal] load .dockerignore
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5035715Z #4 transferring context: 2B done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5037205Z #4 DONE 0.0s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5037902Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5038476Z #5 [internal] load build context
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5040107Z #5 transferring context: 4.44kB done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5041796Z #5 DONE 0.0s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5042607Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5045444Z #6 [1/3] FROM docker.io/library/python:3.10-alpine@sha256:8ca9f9d0f4df2af674092e7e9d79ce7985e783cecfe070f8ea850801b6520bf7
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5050331Z #6 resolve docker.io/library/python:3.10-alpine@sha256:8ca9f9d0f4df2af674092e7e9d79ce7985e783cecfe070f8ea850801b6520bf7 0.0s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.5055011Z #6 sha256:a830925508620210045650b6ca2b9f7ec8f821035a6f7dcb883fac0643d29937 249B / 249B 0.0s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.6092096Z #6 sha256:d2d6feadfdd46cbe837c67160780ec2775660324353138c725dd19659ddc891f 416.28kB / 416.28kB 0.1s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.6095909Z #6 extracting sha256:d2d6feadfdd46cbe837c67160780ec2775660324353138c725dd19659ddc891f
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.6099402Z #6 sha256:accc0b865ae09ef0bfaa380023a2aefb88de3582fd6beb2ff7f5d8947dc0b863 18.15MB / 18.15MB 0.2s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.7103678Z #6 extracting sha256:d2d6feadfdd46cbe837c67160780ec2775660324353138c725dd19659ddc891f 0.2s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.7108006Z #6 sha256:accc0b865ae09ef0bfaa380023a2aefb88de3582fd6beb2ff7f5d8947dc0b863 18.15MB / 18.15MB 0.2s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:46.7111907Z #6 extracting sha256:accc0b865ae09ef0bfaa380023a2aefb88de3582fd6beb2ff7f5d8947dc0b863
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.1117459Z #6 extracting sha256:accc0b865ae09ef0bfaa380023a2aefb88de3582fd6beb2ff7f5d8947dc0b863 0.4s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.1118161Z #6 DONE 0.7s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.2846441Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.2847465Z #6 [1/3] FROM docker.io/library/python:3.10-alpine@sha256:8ca9f9d0f4df2af674092e7e9d79ce7985e783cecfe070f8ea850801b6520bf7
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.2848443Z #6 extracting sha256:a830925508620210045650b6ca2b9f7ec8f821035a6f7dcb883fac0643d29937 0.0s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.2849021Z #6 DONE 0.7s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.2849181Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.2849764Z #7 [2/3] RUN set -eux;     apk add --no-cache         git         git-lfs         gpg         gpg-agent         alpine-sdk         bash         libffi-dev     ;     git lfs install;
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.3609325Z #7 0.227 + apk add --no-cache git git-lfs gpg gpg-agent alpine-sdk bash libffi-dev
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.7598724Z #7 0.626 ( 1/69) Upgrading musl (1.2.6-r2 -> 1.2.6-r3)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8691125Z #7 0.638 ( 2/69) Upgrading libcrypto3 (3.5.9-r0 -> 3.5.10-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8691665Z #7 0.666 ( 3/69) Upgrading libffi (3.5.2-r1 -> 3.8.3-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8692127Z #7 0.672 ( 4/69) Upgrading libssl3 (3.5.9-r0 -> 3.5.10-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8692572Z #7 0.683 ( 5/69) Installing libcap2 (2.78-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8693435Z #7 0.690 ( 6/69) Installing libcap-getcap (2.78-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8693971Z #7 0.699 ( 7/69) Installing fakeroot (1.37.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8694394Z #7 0.710 ( 8/69) Installing libgcc (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8694810Z #7 0.718 ( 9/69) Installing libstdc++ (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:47.8695442Z #7 0.735 (10/69) Installing lzip (1.26-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0374307Z #7 0.743 (11/69) Installing openssl (3.5.10-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0374794Z #7 0.754 (12/69) Installing patch (2.8.1-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0375278Z #7 0.762 (13/69) Installing pkgconf (2.5.1-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0375681Z #7 0.770 (14/69) Installing acl-libs (2.3.2-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0376085Z #7 0.777 (15/69) Installing tar (1.35-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0376479Z #7 0.788 (16/69) Installing abuild (3.17.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0377041Z #7 0.798   Executing abuild-3.17.0-r0.pre-install
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0377334Z #7 0.804 (17/69) Installing abuild-sudo (3.17.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0377625Z #7 0.812 (18/69) Installing jansson (2.15.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0377885Z #7 0.821 (19/69) Installing zstd-libs (1.6.0-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0378176Z #7 0.831 (20/69) Installing binutils (2.45.1-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.0378461Z #7 0.903 (21/69) Installing libmagic (5.47-r2)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.1543976Z #7 0.931 (22/69) Installing file (5.47-r2)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.1544513Z #7 0.938 (23/69) Installing libgcc-static (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.1544942Z #7 1.020 (24/69) Installing libgomp (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.2582601Z #7 1.039 (25/69) Installing libatomic (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.2583389Z #7 1.048 (26/69) Installing gmp (6.3.0-r4)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.2583767Z #7 1.061 (27/69) Installing isl26 (0.26-r2)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.2584128Z #7 1.095 (28/69) Installing mpfr4 (4.2.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.2584394Z #7 1.117 (29/69) Installing mpc1 (1.3.1-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:48.2584651Z #7 1.124 (30/69) Installing gcc (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.0010024Z #7 1.867 (31/69) Installing libstdc++-dev (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.1270202Z #7 1.993 (32/69) Installing musl-dev (1.2.6-r3)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.3301186Z #7 2.046 (33/69) Installing g++ (15.2.0-r5)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.4162487Z #7 2.282 (34/69) Installing make (4.4.1-r4)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5246008Z #7 2.290 (35/69) Installing fortify-headers (3.0.1-r2)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5246497Z #7 2.300 (36/69) Installing build-base (0.5-r4)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5246990Z #7 2.300 (37/69) Installing brotli-libs (1.2.1-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5247414Z #7 2.313 (38/69) Installing c-ares (1.34.9-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5247872Z #7 2.321 (39/69) Installing libunistring (1.4.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5248332Z #7 2.336 (40/69) Installing libidn2 (2.3.8-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5248743Z #7 2.344 (41/69) Installing nghttp2-libs (1.70.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5249156Z #7 2.351 (42/69) Installing libpsl (0.21.5-r3)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5249556Z #7 2.360 (43/69) Installing libcurl (8.23.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5249970Z #7 2.372 (44/69) Installing libexpat (2.11.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5250421Z #7 2.380 (45/69) Installing pcre2 (10.49-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.5250801Z #7 2.391 (46/69) Installing git (2.54.1-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.6918707Z #7 2.446 (47/69) Installing git-init-template (2.54.1-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.6919350Z #7 2.454 (48/69) Installing alpine-sdk (1.1-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.6920143Z #7 2.454 (49/69) Installing bash (5.3.9-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.6920586Z #7 2.473   Executing bash-5.3.9-r1.post-install
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.6920987Z #7 2.476 (50/69) Installing git-lfs (3.7.1-r2)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.6921376Z #7 2.558   Executing git-lfs-3.7.1-r2.post-install
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8020547Z #7 2.575   * Git LFS initialized.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8021507Z #7 2.576 (51/69) Installing libgpg-error (1.61-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8022367Z #7 2.590 (52/69) Installing libassuan (3.0.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8022789Z #7 2.600 (53/69) Installing pinentry (1.3.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8023221Z #7 2.609   Executing pinentry-1.3.2-r0.post-install
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8023773Z #7 2.628 (54/69) Installing libgcrypt (1.12.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8024077Z #7 2.644 (55/69) Installing gnupg-gpgconf (2.4.9-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8024356Z #7 2.657 (56/69) Installing nettle (3.10.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.8024618Z #7 2.668 (57/69) Installing libtasn1 (4.21.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9160870Z #7 2.675 (58/69) Installing p11-kit (0.26.2-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9161357Z #7 2.688 (59/69) Installing gnutls (3.8.14-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9161705Z #7 2.706 (60/69) Installing libksba (1.7.0-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9161985Z #7 2.716 (61/69) Installing libsasl (2.1.28-r9)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9162283Z #7 2.725 (62/69) Installing libldap (2.6.15-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9162538Z #7 2.737 (63/69) Installing npth (1.8-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9162807Z #7 2.745 (64/69) Installing gnupg-dirmngr (2.4.9-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9163097Z #7 2.758 (65/69) Installing gnupg-keyboxd (2.4.9-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9230848Z #7 2.768 (66/69) Installing gpg (2.4.9-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:49.9231290Z #7 2.782 (67/69) Installing gpg-agent (2.4.9-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:50.0349305Z #7 2.794 (68/69) Installing linux-headers (7.0.0-r1)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:50.0349670Z #7 2.901 (69/69) Installing libffi-dev (3.8.3-r0)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:50.2781075Z #7 2.911 Executing busybox-1.37.0-r31.trigger
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:50.2781453Z #7 2.918 Executing ca-certificates-20260909-r0.trigger
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:50.2781794Z #7 2.943 OK: 326.3 MiB in 103 packages
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:50.2782032Z #7 2.973 + git lfs install
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:50.2782236Z #7 2.993 Git LFS initialized.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:53.5518623Z #7 DONE 6.4s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:53.7408828Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:53.7409504Z #8 [3/3] COPY entrypoint.sh /entrypoint.sh
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:53.7409821Z #8 DONE 0.0s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:53.7409942Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:53.7410028Z #9 exporting to image
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:46:53.7410246Z #9 exporting layers
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:04.4283008Z #9 exporting layers 10.8s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:04.6001588Z #9 exporting manifest sha256:f330a11d675045d82b8cde418970e842fdb6ed05481904285d1ef4dac3f99b7e done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:04.6006294Z #9 exporting config sha256:8cd10329a30e29c5fc9b4c09853544b5fd0c78b16833ca406cce8b221f307ecb done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:04.6007524Z #9 exporting attestation manifest sha256:7da695167133868ce670f6d3b4b0c5c7784cc492fc3235674c768e99c16ac982 done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:04.6008538Z #9 exporting manifest list sha256:4ce241cde35a286d55306f814fdcaf35f659b4c877c154bbed23bd5df7068a0d done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:04.6009409Z #9 naming to docker.io/library/d9402c:fff449f63470462dabbcbb6649f584c8 done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:04.6010041Z #9 unpacking to docker.io/library/d9402c:fff449f63470462dabbcbb6649f584c8
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.8783653Z #9 unpacking to docker.io/library/d9402c:fff449f63470462dabbcbb6649f584c8 1.4s done
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9263602Z #9 DONE 12.3s
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9325967Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9582308Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9582856Z with:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9583049Z   fetch-depth: 0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9583263Z   repository: KyleKing/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9585630Z   token: ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9585836Z   ssh-strict: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9586040Z   ssh-user: git
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9586239Z   persist-credentials: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9586451Z   clean: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9586653Z   sparse-checkout-cone-mode: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9586884Z   fetch-tags: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9587073Z   show-progress: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9587259Z   lfs: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9587449Z   submodules: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9587643Z   set-safe-directory: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9587885Z   allow-unsafe-pr-checkout: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:05.9588320Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6254139Z Syncing repository: KyleKing/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6255871Z ##[group]Getting Git version info
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6256428Z Working directory is '/home/runner/work/gh-lazydispatch/gh-lazydispatch'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6257219Z [command]/usr/bin/git version
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6257924Z git version 2.56.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6273493Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6281988Z Temporarily overriding HOME='/home/runner/work/_temp/9ee7333a-296b-4d58-881f-0503248a6522' before making global git config changes
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6283141Z Adding repository directory to the temporary git global config as a safe directory
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6285709Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-lazydispatch/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6356535Z Deleting the contents of '/home/runner/work/gh-lazydispatch/gh-lazydispatch'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6357683Z ##[group]Determining repository object format
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6358526Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6359248Z ##[group]Initializing the repository
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6359999Z [command]/usr/bin/git init /home/runner/work/gh-lazydispatch/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6430099Z hint: Using 'master' as the name for the initial branch. This default branch name
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6430898Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6431527Z hint: to use in all of your new repositories, which will suppress this warning,
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6431856Z hint: call:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6432043Z hint:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6432306Z hint: 	git config --global init.defaultBranch <name>
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6432589Z hint:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6432854Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6433358Z hint: 'development'. The just-created branch can be renamed via this command:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6433806Z hint:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6434252Z hint: 	git branch -m <name>
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6434457Z hint:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6434740Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6439373Z Initialized empty Git repository in /home/runner/work/gh-lazydispatch/gh-lazydispatch/.git/
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6450950Z [command]/usr/bin/git remote add origin https://github.com/KyleKing/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6499420Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6499823Z ##[group]Disabling automatic garbage collection
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6503407Z [command]/usr/bin/git config --local gc.auto 0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6535078Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6535980Z ##[group]Setting up auth
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6536496Z Removing SSH command configuration
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6541218Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.6571695Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7004814Z Removing HTTP extra header
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7010731Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7046416Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7287780Z Removing includeIf entries pointing to credentials config files
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7292299Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7322722Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7561933Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7596824Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git.path /home/runner/work/_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7624884Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7652508Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7679652Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7704974Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7705731Z ##[group]Fetching the repository
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:06.7710376Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2881620Z From https://github.com/KyleKing/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2882623Z  * [new branch]      dependabot/github_actions/all-dependencies-38c0dd67a2 -> origin/dependabot/github_actions/all-dependencies-38c0dd67a2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2890140Z  * [new branch]      doneram/updates -> origin/doneram/updates
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2890884Z  * [new branch]      main            -> origin/main
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2891383Z  * [new tag]         v1.0.0          -> v1.0.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2891805Z  * [new tag]         v1.0.1          -> v1.0.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2892191Z  * [new tag]         v1.0.2          -> v1.0.2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2892551Z  * [new tag]         v1.0.3          -> v1.0.3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2892918Z  * [new tag]         v1.0.4          -> v1.0.4
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2893693Z  * [new tag]         v1.0.5          -> v1.0.5
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2894046Z  * [new tag]         v1.1.0          -> v1.1.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2894399Z  * [new tag]         v1.1.1          -> v1.1.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2894793Z  * [new tag]         v1.10.0         -> v1.10.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2895351Z  * [new tag]         v1.11.0         -> v1.11.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2895747Z  * [new tag]         v1.11.1         -> v1.11.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2896123Z  * [new tag]         v1.12.0         -> v1.12.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2896494Z  * [new tag]         v1.13.0         -> v1.13.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2896857Z  * [new tag]         v1.13.1         -> v1.13.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2897217Z  * [new tag]         v1.14.0         -> v1.14.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2897601Z  * [new tag]         v1.15.0         -> v1.15.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2897981Z  * [new tag]         v1.16.0         -> v1.16.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2898361Z  * [new tag]         v1.16.1         -> v1.16.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2898711Z  * [new tag]         v1.17.0         -> v1.17.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2899091Z  * [new tag]         v1.18.0         -> v1.18.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2899598Z  * [new tag]         v1.2.0          -> v1.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2900328Z  * [new tag]         v1.2.1          -> v1.2.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2900612Z  * [new tag]         v1.2.2          -> v1.2.2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2900856Z  * [new tag]         v1.3.0          -> v1.3.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2901122Z  * [new tag]         v1.3.1          -> v1.3.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2901600Z  * [new tag]         v1.4.0          -> v1.4.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2901933Z  * [new tag]         v1.5.0          -> v1.5.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2902294Z  * [new tag]         v1.6.0          -> v1.6.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2902631Z  * [new tag]         v1.7.0          -> v1.7.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2902961Z  * [new tag]         v1.8.0          -> v1.8.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2903321Z  * [new tag]         v1.9.0          -> v1.9.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2903650Z  * [new tag]         v2.0.0          -> v2.0.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2904021Z  * [new tag]         v2.1.0          -> v2.1.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2904380Z  * [new tag]         v2.2.0          -> v2.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2904761Z  * [new tag]         v3.0.0          -> v3.0.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2905303Z  * [new tag]         v3.0.1          -> v3.0.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2905700Z  * [new tag]         v3.0.2          -> v3.0.2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2906072Z  * [new tag]         v3.1.0          -> v3.1.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2906454Z  * [new tag]         v3.1.1          -> v3.1.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2907486Z [command]/usr/bin/git branch --list --remote origin/main
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2918980Z   origin/main
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2926246Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2947880Z 926d6673bf238b5aa311f949e4b3ff959eaf70f2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2951569Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2952107Z ##[group]Determining the checkout info
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2952676Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.2956285Z [command]/usr/bin/git sparse-checkout disable
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.3380720Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.3411859Z ##[group]Checking out the ref
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.3415713Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.3745408Z Switched to a new branch 'main'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.3749412Z branch 'main' set up to track 'origin/main'.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.3758482Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4273319Z [command]/usr/bin/git log -1 --format=%H
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4300234Z 926d6673bf238b5aa311f949e4b3ff959eaf70f2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4482371Z ##[group]Run attempt=1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4482664Z ^[[36;1mattempt=1^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4482899Z ^[[36;1mwhile [ "$attempt" -le 180 ]; do^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4483308Z ^[[36;1m  result=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --branch main \\^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4483794Z ^[[36;1m    --limit 1 --json status,conclusion --jq '.[] | "\\(.status) \\(.conclusion)"')^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4484331Z ^[[36;1m  case "$result" in^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4484577Z ^[[36;1m    "completed success") exit 0 ;;^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4484823Z ^[[36;1m    completed*)^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4485290Z ^[[36;1m      echo "::error::CI did not pass on $GITHUB_SHA: $result"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4485721Z ^[[36;1m      exit 1^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4485923Z ^[[36;1m      ;;^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4486104Z ^[[36;1m  esac^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4486304Z ^[[36;1m  attempt=$((attempt + 1))^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4486538Z ^[[36;1m  sleep 15^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4486732Z ^[[36;1mdone^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4487203Z ^[[36;1mecho "::error::No finished CI run for $GITHUB_SHA after 45 minutes. If none exists, run 'gh workflow run ci.yml', then rerun this job."^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4487663Z ^[[36;1mexit 1^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4520893Z shell: /usr/bin/bash -e {0}
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4521127Z env:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4523072Z   GH_TOKEN: ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:47:07.4523275Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5662349Z ##[group]Run if [ -n "$TAG_INPUT" ] || [ -n "$(git tag --points-at HEAD)" ]; then
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5663292Z ^[[36;1mif [ -n "$TAG_INPUT" ] || [ -n "$(git tag --points-at HEAD)" ]; then^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5663876Z ^[[36;1m  echo "tagged=true" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5664129Z ^[[36;1mfi^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5706877Z shell: /usr/bin/bash -e {0}
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5707204Z env:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5707456Z   TAG_INPUT: 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5707730Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5943855Z ##[group]Run commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5944256Z with:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5944451Z   branch: main
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5944663Z   changelog_increment_filename: body.md
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5944914Z   push: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5947239Z   github_token: ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5947464Z   commit: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5947652Z   merge: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5947849Z   local_version: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5948061Z   changelog: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5948285Z   git_redirect_stderr: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5948514Z   git_name: github-actions[bot]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5948797Z   git_email: github-actions[bot]@users.noreply.github.com
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5949100Z   commitizen_version: latest
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5949318Z   no_raise: 21
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5949506Z   check_consistency: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5949719Z   gpg_sign: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5949907Z   debug: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.5950115Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.6045447Z ##[command]/usr/bin/docker run --name d9402cfff449f63470462dabbcbb6649f584c8_269b98 --label d9402c --workdir /github/workspace --rm -e "INPUT_BRANCH" -e "INPUT_CHANGELOG_INCREMENT_FILENAME" -e "INPUT_PRERELEASE" -e "INPUT_PUSH" -e "INPUT_GITHUB_TOKEN" -e "INPUT_WORKING_DIRECTORY" -e "INPUT_DRY_RUN" -e "INPUT_COMMIT" -e "INPUT_MERGE" -e "INPUT_DEVRELEASE" -e "INPUT_LOCAL_VERSION" -e "INPUT_BUILD_METADATA" -e "INPUT_CHANGELOG" -e "INPUT_REPOSITORY" -e "INPUT_EXTRA_REQUIREMENTS" -e "INPUT_GIT_REDIRECT_STDERR" -e "INPUT_GIT_NAME" -e "INPUT_GIT_EMAIL" -e "INPUT_COMMITIZEN_VERSION" -e "INPUT_NO_RAISE" -e "INPUT_INCREMENT" -e "INPUT_CHECK_CONSISTENCY" -e "INPUT_GPG_SIGN" -e "INPUT_DEBUG" -e "INPUT_ACTOR" -e "INPUT_MANUAL_VERSION" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/gh-lazydispatch/gh-lazydispatch":"/github/workspace" d9402c:fff449f63470462dabbcbb6649f584c8
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8138714Z gpg (GnuPG) 2.4.9
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8139384Z libgcrypt 1.12.2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8139845Z Copyright (C) 2025 g10 Code GmbH
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8140387Z License GNU GPL-3.0-or-later <https://gnu.org/licenses/gpl.html>
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8141033Z This is free software: you are free to change and redistribute it.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8141576Z There is NO WARRANTY, to the extent permitted by law.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8141875Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8142010Z Home: /github/home/.gnupg
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8142336Z Supported algorithms:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8142662Z Pubkey: RSA, ELG, DSA, ECDH, ECDSA, EDDSA
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8143314Z Cipher: IDEA, 3DES, CAST5, BLOWFISH, AES, AES192, AES256, TWOFISH,
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8143655Z         CAMELLIA128, CAMELLIA192, CAMELLIA256
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8143938Z Hash: SHA1, RIPEMD160, SHA256, SHA384, SHA512, SHA224
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8144225Z Compression: Uncompressed, ZIP, ZLIB, BZIP2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8146885Z git version 2.54.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.8148300Z Configuring Git username, email, and pull behavior...
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.9057999Z Git name: github-actions[bot]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.9074049Z Git email: github-actions[bot]@users.noreply.github.com
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:56.9074551Z pip install commitizen
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.3404764Z WARNING: The directory '/github/home/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.6424154Z Collecting commitizen
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.6806892Z   Downloading commitizen-4.20.1-py3-none-any.whl (92 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.6913648Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.5/92.5 kB 10.0 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.7164521Z Collecting termcolor<4.0.0,>=1.1.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.7246891Z   Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.7611885Z Collecting argcomplete<3.8,>=1.12.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.7702030Z   Downloading argcomplete-3.7.2-py3-none-any.whl (43 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.7727035Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 205.2 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8144204Z Collecting prompt-toolkit!=3.0.52
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8228610Z   Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8334188Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 392.3/392.3 kB 45.7 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8492563Z Collecting questionary<3.0,>=2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8570126Z   Downloading questionary-2.1.1-py3-none-any.whl (36 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8599398Z Requirement already satisfied: packaging>=26 in /usr/local/lib/python3.10/site-packages (from commitizen) (26.3)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8788287Z Collecting jinja2>=2.10.3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8873451Z   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.8897531Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 404.3 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.9428032Z Collecting pyyaml>=3.8
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.9545822Z   Downloading pyyaml-6.0.5-cp310-cp310-musllinux_1_2_x86_64.whl (807 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.9636594Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.3/807.3 kB 118.2 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.9774215Z Collecting decli<1.0,>=0.6.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:58.9855362Z   Downloading decli-0.6.3-py3-none-any.whl (8.0 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.0060950Z Collecting colorama<1.0,>=0.4.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.0268704Z   Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.0485620Z Collecting deprecated<4,>=1.2.13
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.0567294Z   Downloading deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.0878253Z Collecting tomlkit<1.0.0,>=0.8.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.0960828Z   Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.0983542Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.5/55.5 kB 291.8 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.1225407Z Collecting typing-extensions<5.0.0,>=4.0.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.1310690Z   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.1331753Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 302.5 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.3028534Z Collecting charset-normalizer<4,>=2.1.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.3119552Z   Downloading charset_normalizer-3.5.3-cp310-cp310-musllinux_1_2_x86_64.whl (265 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.3146225Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 265.8/265.8 kB 401.8 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.7867966Z Collecting wrapt<3,>=1.10
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.7987649Z   Downloading wrapt-2.5.2-cp310-cp310-musllinux_1_2_x86_64.whl (220 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.8014067Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 220.9/220.9 kB 383.7 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.8730174Z Collecting MarkupSafe>=2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.8906773Z   Downloading markupsafe-3.0.4-cp310-cp310-musllinux_1_2_x86_64.whl (20 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.9257038Z Collecting wcwidth>=0.1.4
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.9413588Z   Downloading wcwidth-0.9.6-cp310-abi3-musllinux_1_2_x86_64.whl (838 kB)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:48:59.9453262Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 838.9/838.9 kB 429.2 MB/s eta 0:00:00
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:00.0917773Z Installing collected packages: wrapt, wcwidth, typing-extensions, tomlkit, termcolor, pyyaml, MarkupSafe, decli, colorama, charset-normalizer, argcomplete, prompt-toolkit, jinja2, deprecated, questionary, commitizen
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:01.2502663Z Successfully installed MarkupSafe-3.0.4 argcomplete-3.7.2 charset-normalizer-3.5.3 colorama-0.4.6 commitizen-4.20.1 decli-0.6.3 deprecated-1.3.1 jinja2-3.1.6 prompt-toolkit-3.0.53 pyyaml-6.0.5 questionary-2.1.1 termcolor-3.3.0 tomlkit-0.15.3 typing-extensions-4.16.0 wcwidth-0.9.6 wrapt-2.5.2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:01.2504875Z WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:01.3355503Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:01.3356162Z [notice] A new release of pip is available: 23.0.1 -> 26.3.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:01.3356718Z [notice] To update, run: pip install --upgrade pip
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:01.8306570Z Commitizen version: 4.20.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:02.6269350Z cz --no-raise 21 bump --yes --changelog --changelog-to-stdout >body.md
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:02.8708892Z bump: version 3.1.1 → 3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:02.8709225Z tag to create: v3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:02.8709453Z increment detected: MINOR
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:02.8709599Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:02.9590772Z Done!
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:03.7950422Z Repository: KyleKing/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:03.7950871Z Actor: KyleKing
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:03.7951133Z Not pushing
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:03.7951413Z Done.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2353477Z ##[group]Run if [ "$REVISION" = "$PREVIOUS_REVISION" ]; then
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2353856Z ^[[36;1mif [ "$REVISION" = "$PREVIOUS_REVISION" ]; then^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2354164Z ^[[36;1m  echo "released=false" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2354420Z ^[[36;1melse^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2354636Z ^[[36;1m  echo "released=true" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2354889Z ^[[36;1mfi^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2355263Z ^[[36;1mecho "version=$REVISION" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2355858Z ^[[36;1m# commitizen reports a bare version and writes the tag through its own^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2356281Z ^[[36;1m# tag_format, so read the tag back rather than reconstructing the prefix.^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2356706Z ^[[36;1mecho "tag=$(git tag --points-at HEAD | head -n1)" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2385376Z shell: /usr/bin/bash -e {0}
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2385612Z env:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2385798Z   PREVIOUS_REVISION: 3.1.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2386065Z   PREVIOUS_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2386283Z   PREVIOUS_REVISION_MINOR: 1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2386500Z   REVISION: 3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2386699Z   NEXT_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2386909Z   NEXT_REVISION_MINOR: 2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2387102Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2526128Z ##[group]Run git push --atomic origin "HEAD:main" "refs/tags/v3.2.0"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2526550Z ^[[36;1mgit push --atomic origin "HEAD:main" "refs/tags/v3.2.0"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2552193Z shell: /usr/bin/bash -e {0}
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2552448Z env:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2552652Z   PREVIOUS_REVISION: 3.1.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2552884Z   PREVIOUS_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2553106Z   PREVIOUS_REVISION_MINOR: 1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2553318Z   REVISION: 3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2553514Z   NEXT_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2553723Z   NEXT_REVISION_MINOR: 2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:04.2553920Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6492801Z To https://github.com/KyleKing/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6493300Z    926d667..c617fce  HEAD -> main
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6495469Z  * [new tag]         v3.2.0 -> v3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6572034Z ##[group]Run tag="${TAG_INPUT:-$(git tag --merged HEAD --sort=-v:refname | head -n1)}"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6572653Z ^[[36;1mtag="${TAG_INPUT:-$(git tag --merged HEAD --sort=-v:refname | head -n1)}"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6573250Z ^[[36;1mif [ -n "$tag" ] && ! git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null; then^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6573824Z ^[[36;1m  echo "::error::No tag $tag"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6574207Z ^[[36;1m  exit 1^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6574598Z ^[[36;1mfi^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6574936Z ^[[36;1mecho "tag=$tag" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6575774Z ^[[36;1mhighest="$(git tag --sort=-v:refname | awk '!/-/ && !seen {print; seen=1}')"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6576397Z ^[[36;1mecho "MAKE_LATEST=$([ "$tag" = "$highest" ] && echo true || echo false)" >> "$GITHUB_ENV"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6576950Z ^[[36;1mif [ -z "$tag" ]; then^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6589889Z ^[[36;1m  echo "pending=false" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6590334Z ^[[36;1melif out="$(gh release view "$tag" --json tagName 2>&1)"; then^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6590686Z ^[[36;1m  echo "pending=false" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6591004Z ^[[36;1melif grep -q "release not found" <<<"$out"; then^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6591306Z ^[[36;1m  echo "pending=true" >> "$GITHUB_OUTPUT"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6591599Z ^[[36;1m  git checkout --quiet --detach "$tag"^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6591844Z ^[[36;1melse^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6592037Z ^[[36;1m  echo "$out" >&2^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6592240Z ^[[36;1m  exit 1^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6592423Z ^[[36;1mfi^[[0m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6620941Z shell: /usr/bin/bash -e {0}
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6621165Z env:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6621361Z   PREVIOUS_REVISION: 3.1.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6621592Z   PREVIOUS_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6621811Z   PREVIOUS_REVISION_MINOR: 1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6622015Z   REVISION: 3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6622218Z   NEXT_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6622429Z   NEXT_REVISION_MINOR: 2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6624412Z   GH_TOKEN: ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6624619Z   TAG_INPUT: 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.6624805Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9152620Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9152972Z with:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9153175Z   go-version-file: go.mod
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9153401Z   check-latest: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9155461Z   token: ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9155844Z   cache: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9156029Z env:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9156233Z   PREVIOUS_REVISION: 3.1.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9156466Z   PREVIOUS_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9156686Z   PREVIOUS_REVISION_MINOR: 1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9156897Z   REVISION: 3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9157099Z   NEXT_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9157311Z   NEXT_REVISION_MINOR: 2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9157510Z   MAKE_LATEST: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:05.9157707Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:06.0094090Z ##[group]Installed version
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:06.0094706Z Setup go version spec 1.26.7
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:06.0100634Z Attempting to download 1.26.7...
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:06.5563823Z matching 1.26.7...
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:06.5589027Z Acquiring 1.26.7 from https://github.com/actions/go-versions/releases/download/1.26.7-32325178046/go-1.26.7-linux-x64.tar.gz
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:07.0540420Z Extracting Go...
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:07.0655557Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/60e780ab-37b5-412b-afbf-fbad93e1002c -f /home/runner/work/_temp/d7947102-4df2-49d0-9e12-4534689731b4
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:07.9935090Z Successfully extracted go to /home/runner/work/_temp/60e780ab-37b5-412b-afbf-fbad93e1002c
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:07.9935758Z Adding to the cache ...
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.0631200Z Successfully cached go to /opt/hostedtoolcache/go/1.26.7/x64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.0632303Z Added go to the path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.0632653Z Successfully set up Go version 1.26.7
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.0633252Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.2404656Z [command]/opt/hostedtoolcache/go/1.26.7/x64/bin/go env GOMODCACHE
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.2441274Z [command]/opt/hostedtoolcache/go/1.26.7/x64/bin/go env GOCACHE
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.2475771Z /home/runner/go/pkg/mod
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.2493599Z /home/runner/.cache/go-build
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.3288254Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.26.7-d257b7a9865b2c7e64be9d3bf28df56a7896dca27d62c70e86e08bb6d0830f5a
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.6856908Z Received 52957571 of 52957571 (100.0%), 164.0 MBs/sec
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.6857473Z Cache Size: ~51 MB (52957571 B)
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:12.6959522Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6408eba9-8854-4241-beda-34aa202864ce/cache.tzst -P -C /home/runner/work/gh-lazydispatch/gh-lazydispatch --use-compress-program unzstd
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0081816Z Cache restored successfully
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0107954Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.26.7-d257b7a9865b2c7e64be9d3bf28df56a7896dca27d62c70e86e08bb6d0830f5a
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0126725Z go version go1.26.7 linux/amd64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0126908Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0127214Z ##[group]go env
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0214308Z AR='ar'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0214637Z CC='gcc'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0214931Z CGO_CFLAGS='-O2 -g'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0215380Z CGO_CPPFLAGS=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0215689Z CGO_CXXFLAGS='-O2 -g'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0215959Z CGO_ENABLED='1'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0216158Z CGO_FFLAGS='-O2 -g'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0216366Z CGO_LDFLAGS='-O2 -g'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0216582Z CXX='g++'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0216770Z GCCGO='gccgo'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0216963Z GO111MODULE=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0217155Z GOAMD64='v1'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0217339Z GOARCH='amd64'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0217536Z GOAUTH='netrc'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0217723Z GOBIN=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0217932Z GOCACHE='/home/runner/.cache/go-build'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0218201Z GOCACHEPROG=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0218453Z GODEBUG=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0218665Z GOENV='/home/runner/.config/go/env'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0218897Z GOEXE=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0219092Z GOEXPERIMENT=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0219288Z GOFIPS140='off'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0219475Z GOFLAGS=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0220350Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build4229267286=/tmp/go-build -gno-record-gcc-switches'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0221150Z GOHOSTARCH='amd64'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0221359Z GOHOSTOS='linux'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0221829Z GOINSECURE=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0222262Z GOMOD='/home/runner/work/gh-lazydispatch/gh-lazydispatch/go.mod'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0222611Z GOMODCACHE='/home/runner/go/pkg/mod'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0222863Z GONOPROXY=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0223050Z GONOSUMDB=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0223233Z GOOS='linux'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0223426Z GOPATH='/home/runner/go'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0223656Z GOPRIVATE=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0223897Z GOPROXY='https://proxy.golang.org,direct'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0224202Z GOROOT='/opt/hostedtoolcache/go/1.26.7/x64'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0224473Z GOSUMDB='sum.golang.org'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0224867Z GOTELEMETRY='local'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0225555Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0225838Z GOTMPDIR=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0226035Z GOTOOLCHAIN='local'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0226346Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.7/x64/pkg/tool/linux_amd64'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0226664Z GOVCS=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0226925Z GOVERSION='go1.26.7'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0227185Z GOWORK=''
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0227393Z PKG_CONFIG='pkg-config'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0227525Z 
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0227832Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0918879Z ##[group]Run goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0919264Z with:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0919460Z   distribution: goreleaser
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0919686Z   version: v2.20.3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0919928Z   args: release --clean --release-notes body.md
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0920198Z   workdir: .
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0920393Z   install-only: false
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0920597Z env:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0920784Z   PREVIOUS_REVISION: 3.1.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0921000Z   PREVIOUS_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0921229Z   PREVIOUS_REVISION_MINOR: 1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0921437Z   REVISION: 3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0921634Z   NEXT_REVISION_MAJOR: 3
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0921843Z   NEXT_REVISION_MINOR: 2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0922174Z   MAKE_LATEST: true
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0922373Z   GOTOOLCHAIN: local
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0924323Z   GITHUB_TOKEN: ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0925971Z   TAP_DEPLOY_KEY: ***
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.0926192Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.2018109Z Downloading https://github.com/goreleaser/goreleaser/releases/download/v2.20.3/goreleaser_Linux_x86_64.tar.gz
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.5141846Z Downloading https://github.com/goreleaser/goreleaser/releases/download/v2.20.3/checksums.txt
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.7032780Z Checksum verified for goreleaser_Linux_x86_64.tar.gz
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.7033353Z cosign not found in PATH, skipping signature verification
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.7033777Z Extracting GoReleaser
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:13.7140859Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/2299fe2b-47d3-4157-9f53-dac6d872f4a9 -f /home/runner/work/_temp/9df1bf19-f55f-4489-a4ae-e0cfb7672d02
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.3550595Z GoReleaser v2.20.3 installed successfully
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.3626070Z [command]/opt/hostedtoolcache/goreleaser-checksum/2.20.3/x64/goreleaser release --clean --release-notes body.md
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.3865981Z ^[[1;94m  •^[[m ^[[1mstarting release^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.3869887Z ^[[1;94m  •^[[m ^[[1mcleaning distribution directory^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.3870426Z ^[[1;94m  •^[[m ^[[1mloading environment variables^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.3871089Z ^[[1;94m    •^[[m using token from ^[[40m ^[[m^[[94;40m$GITHUB_TOKEN^[[m^[[40m ^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.3871647Z ^[[1;94m  •^[[m ^[[1mgetting and validating git state^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.4979294Z ^[[1;94m    •^[[m using tags                                     ^[[1;94mprevious^[[m=v3.1.1 ^[[1;94mcurrent^[[m=v3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.5031193Z ^[[1;94m  •^[[m ^[[1mparsing tag^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.5031656Z ^[[1;94m  •^[[m ^[[1msetting defaults^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:14.5059942Z ^[[1;94m  •^[[m ^[[1mrelease preflight checks^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.2423977Z ^[[1;94m  •^[[m ^[[1mrunning before hooks^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.2424695Z ^[[1;94m    •^[[m running                                        ^[[1;94mhook^[[m=go mod tidy
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5525751Z ^[[1;94m  •^[[m ^[[1mensuring distribution directory^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5526638Z ^[[1;94m  •^[[m ^[[1msetting up metadata^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5527181Z ^[[1;94m  •^[[m ^[[1mwriting release metadata^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5527524Z ^[[1;94m  •^[[m ^[[1mloading go mod information^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5561336Z ^[[1;94m  •^[[m ^[[1mbuild prerequisites^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5569433Z ^[[1;94m  •^[[m ^[[1mbuilding binaries^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5611638Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=linux_arm64_v8.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5636488Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=linux_amd64_v1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5741333Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=darwin_amd64_v1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:15.5777098Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=linux_386_sse2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:17.8077668Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=darwin_arm64_v8.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:51.2105565Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=windows_amd64_v1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:51.2302739Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=windows_386_sse2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:51.3584938Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=freebsd_amd64_v1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:49:51.4487688Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=freebsd_arm64_v8.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:26.7081857Z ^[[1;94m    •^[[m building                                       ^[[1;94mpaths^[[m=cmd/gh-lazydispatch ^[[1;94mbinaries^[[m=gh-lazydispatch ^[[1;94mtarget^[[m=freebsd_386_sse2
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3242520Z ^[[1;94m      •^[[m ^[[3;2mtook: 1m21s^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3243561Z ^[[1;94m  •^[[m ^[[1mgenerating changelog^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3244095Z ^[[1;94m  •^[[m ^[[1marchives^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3244976Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-linux-amd64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3246298Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-freebsd-386
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3248928Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-freebsd-amd64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3250174Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-darwin-amd64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3251346Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-linux-arm64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3252580Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch.exe ^[[1;94mname^[[m=gh-lazydispatch-windows-386.exe
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3254000Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-freebsd-arm64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3255487Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch.exe ^[[1;94mname^[[m=gh-lazydispatch-windows-amd64.exe
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3256849Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-linux-386
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3258471Z ^[[1;94m    •^[[m archiving                                      ^[[1;94mbinary^[[m=gh-lazydispatch ^[[1;94mname^[[m=gh-lazydispatch-darwin-arm64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3259415Z ^[[1;94m  •^[[m ^[[1mcalculating checksums^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3420853Z ^[[1;94m  •^[[m ^[[1mhomebrew cask^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3700326Z ^[[1;94m    •^[[m writing                                        ^[[1;94mcask^[[m=dist/homebrew/Casks/gh-lazydispatch.rb
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3701090Z ^[[1;94m  •^[[m ^[[1mpublishing^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3701445Z ^[[1;94m    •^[[m ^[[1mdocker digests^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3702008Z ^[[1;94m      •^[[m written digest file                          ^[[1;94mpath^[[m=dist/digests.txt
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3702512Z ^[[1;94m    •^[[m ^[[1mscm releases^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:36.3703138Z ^[[1;94m      •^[[m releasing                                    ^[[1;94mtag^[[m=v3.2.0 ^[[1;94mrepo^[[m=KyleKing/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:37.5778747Z ^[[1;94m      •^[[m created                                      ^[[1;94murl^[[m=https://github.com/KyleKing/gh-lazydispatch/releases/tag/untagged-1e0a0150920e24e34bf9
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:37.5780278Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-darwin-amd64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:37.5781001Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-freebsd-386
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:37.5781589Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-linux-amd64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:37.5782206Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-freebsd-amd64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:39.1309704Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-linux-arm64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:39.2135275Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-windows-386.exe
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:39.2597126Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-freebsd-arm64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:39.3444815Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-windows-amd64.exe
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:40.4569878Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-linux-386
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:40.7723475Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=gh-lazydispatch-darwin-arm64
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:40.9166044Z ^[[1;94m      •^[[m uploading to release                         ^[[1;94mname^[[m=checksums.txt
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:42.7584310Z ^[[1;94m      •^[[m release published                            ^[[1;94murl^[[m=https://github.com/KyleKing/gh-lazydispatch/releases/tag/v3.2.0
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:42.7585758Z ^[[1;94m    •^[[m ^[[1mhomebrew cask^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:42.7588227Z ^[[1;94m      •^[[m cloning                                      ^[[1;94murl^[[m=git@github.com:kyleking/homebrew-tap.git ^[[1;94mdir^[[m=dist/git/homebrew-tap--b009fe5d7487e2cb
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:43.6126975Z ^[[1;94m      •^[[m writing                                      ^[[1;94mpath^[[m=dist/git/homebrew-tap--b009fe5d7487e2cb/Casks/gh-lazydispatch.rb
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:43.6128317Z ^[[1;94m      •^[[m pushing                                      ^[[1;94mrepository^[[m=git@github.com:kyleking/homebrew-tap.git ^[[1;94mname^[[m=homebrew-tap ^[[1;94mfile^[[m=Casks/gh-lazydispatch.rb
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8004453Z ^[[1;94m  •^[[m ^[[1mwriting artifacts metadata^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8007588Z ^[[1;94m  •^[[m ^[[1mannouncing^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8010657Z ^[[1;94m  •^[[m ^[[1mrelease succeeded after 1m30s^[[m
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8011185Z ^[[1;94m  •^[[m thanks for using GoReleaser!
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8080988Z ##[group]Artifacts output
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8105625Z [{"name":"metadata.json","path":"dist/metadata.json","internal_type":36,"type":"Metadata"},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_linux_amd64_v1/gh-lazydispatch","goos":"linux","goarch":"amd64","goamd64":"v1","target":"linux_amd64_v1","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_linux_386_sse2/gh-lazydispatch","goos":"linux","goarch":"386","go386":"sse2","target":"linux_386_sse2","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_darwin_amd64_v1/gh-lazydispatch","goos":"darwin","goarch":"amd64","goamd64":"v1","target":"darwin_amd64_v1","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_darwin_arm64_v8.0/gh-lazydispatch","goos":"darwin","goarch":"arm64","goarm64":"v8.0","target":"darwin_arm64_v8.0","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_linux_arm64_v8.0/gh-lazydispatch","goos":"linux","goarch":"arm64","goarm64":"v8.0","target":"linux_arm64_v8.0","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_freebsd_amd64_v1/gh-lazydispatch","goos":"freebsd","goarch":"amd64","goamd64":"v1","target":"freebsd_amd64_v1","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_freebsd_arm64_v8.0/gh-lazydispatch","goos":"freebsd","goarch":"arm64","goarm64":"v8.0","target":"freebsd_arm64_v8.0","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch.exe","path":"dist/gh-lazydispatch_windows_386_sse2/gh-lazydispatch.exe","goos":"windows","goarch":"386","go386":"sse2","target":"windows_386_sse2","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":".exe","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch.exe","path":"dist/gh-lazydispatch_windows_amd64_v1/gh-lazydispatch.exe","goos":"windows","goarch":"amd64","goamd64":"v1","target":"windows_amd64_v1","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":".exe","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch","path":"dist/gh-lazydispatch_freebsd_386_sse2/gh-lazydispatch","goos":"freebsd","goarch":"386","go386":"sse2","target":"freebsd_386_sse2","internal_type":4,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Builder":"go","Ext":"","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-linux-amd64","path":"dist/gh-lazydispatch_linux_amd64_v1/gh-lazydispatch","goos":"linux","goarch":"amd64","goamd64":"v1","target":"linux_amd64_v1","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:9d7c31153852b435cb99b53e54480a0c26c79926a6e159990b82fa49daf43650","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-freebsd-386","path":"dist/gh-lazydispatch_freebsd_386_sse2/gh-lazydispatch","goos":"freebsd","goarch":"386","go386":"sse2","target":"freebsd_386_sse2","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:cc6728bf9bc06979aae32d91ccc6b955bb5bde4b86a7ddb99f086fbf5be95693","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-freebsd-amd64","path":"dist/gh-lazydispatch_freebsd_amd64_v1/gh-lazydispatch","goos":"freebsd","goarch":"amd64","goamd64":"v1","target":"freebsd_amd64_v1","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:e8b943d92c6ee9d7994a175019b939ff08eb9a1c667e528eab4f78c7b45c5b3e","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-darwin-amd64","path":"dist/gh-lazydispatch_darwin_amd64_v1/gh-lazydispatch","goos":"darwin","goarch":"amd64","goamd64":"v1","target":"darwin_amd64_v1","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:2ebb091d9842a08b00d7ddc834a7e126d1db84f8d01b161c0f4543000d12e237","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-linux-arm64","path":"dist/gh-lazydispatch_linux_arm64_v8.0/gh-lazydispatch","goos":"linux","goarch":"arm64","goarm64":"v8.0","target":"linux_arm64_v8.0","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:c3515e59fd86e45bfd198227fc96c3fe78cf727999df11c7f92fab031856451e","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-windows-386.exe","path":"dist/gh-lazydispatch_windows_386_sse2/gh-lazydispatch.exe","goos":"windows","goarch":"386","go386":"sse2","target":"windows_386_sse2","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch.exe","Checksum":"sha256:51983a4e68b30c19ff30d047e0684ad3055442c5ca0e69628d43633fe4e4eb04","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-freebsd-arm64","path":"dist/gh-lazydispatch_freebsd_arm64_v8.0/gh-lazydispatch","goos":"freebsd","goarch":"arm64","goarm64":"v8.0","target":"freebsd_arm64_v8.0","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:40bef77928cc757013ce3acd6ccdc12e945adae5547b91eb91b53e13174c4ad7","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-windows-amd64.exe","path":"dist/gh-lazydispatch_windows_amd64_v1/gh-lazydispatch.exe","goos":"windows","goarch":"amd64","goamd64":"v1","target":"windows_amd64_v1","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch.exe","Checksum":"sha256:0d899278bec6d00428186d558ee4ec3b62dc20ca7c07b735f637af93205be8b3","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-linux-386","path":"dist/gh-lazydispatch_linux_386_sse2/gh-lazydispatch","goos":"linux","goarch":"386","go386":"sse2","target":"linux_386_sse2","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:2d5b5a82d19708baabdc373d0a99b1515f96c311f6672795a2cbe846bb700118","Format":"binary","ID":"gh-lazydispatch"}},{"name":"gh-lazydispatch-darwin-arm64","path":"dist/gh-lazydispatch_darwin_arm64_v8.0/gh-lazydispatch","goos":"darwin","goarch":"arm64","goarm64":"v8.0","target":"darwin_arm64_v8.0","internal_type":2,"type":"Binary","extra":{"Binary":"gh-lazydispatch","Checksum":"sha256:7cd24ac075bff05fb03cb5cd5b66faf2ffbb8143077c38e8b377efacc429ee4f","Format":"binary","ID":"gh-lazydispatch"}},{"name":"checksums.txt","path":"dist/checksums.txt","internal_type":12,"type":"Checksum","extra":{}},{"name":"gh-lazydispatch.rb","path":"dist/homebrew/Casks/gh-lazydispatch.rb","internal_type":17,"type":"Homebrew Cask","extra":{"BrewCaskConfig":{"name":"gh-lazydispatch","repository":{"owner":"kyleking","name":"homebrew-tap","git":{"url":"git@github.com:kyleking/homebrew-tap.git","private_key":"{{ envOrDefault \\"TAP_DEPLOY_KEY\\" \\"\\" }}"},"pull_request":{"base":{}}},"commit_author":{"name":"goreleaserbot","email":"bot@goreleaser.com","signing":{}},"commit_msg_template":"Brew cask update for {{ .ProjectName }} version {{ .Tag }}","directory":"Casks","description":"Interactive GitHub Workflow Dispatcher (standalone or with the GH CLI)","homepage":"https://github.com/kyleking/gh-lazydispatch","skip_upload":"auto","binaries":["gh-lazydispatch"],"url":{},"completions":{},"hooks":{"pre":{},"post":{"install_steps":"on_macos do\\n  run \\"/usr/bin/xattr\\", args: [\\"-dr\\", \\"com.apple.quarantine\\", \\"{{ .StagedPath }}\\"], must_succeed: false\\nend\\n"}},"uninstall":{},"zap":{},"generate_completions_from_executable":{},"license":"MIT"}}}]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8124649Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8124989Z ##[group]Metadata output
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8125843Z {"project_name":"gh-lazydispatch","tag":"v3.2.0","previous_tag":"v3.1.1","version":"3.2.0","commit":"c617fce3b666929add9cb55179adb2e3fdbaabbc","date":"2026-12-17T17:49:14.386834654Z","runtime":{"goos":"linux","goarch":"amd64"}}
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8126649Z ##[endgroup]
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.8337895Z Post job cleanup.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.9308250Z [command]/opt/hostedtoolcache/go/1.26.7/x64/bin/go env GOMODCACHE
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.9368837Z [command]/opt/hostedtoolcache/go/1.26.7/x64/bin/go env GOCACHE
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.9391344Z /home/runner/go/pkg/mod
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.9410570Z /home/runner/.cache/go-build
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.9416117Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.26.7-d257b7a9865b2c7e64be9d3bf28df56a7896dca27d62c70e86e08bb6d0830f5a, not saving cache.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:44.9584078Z Post job cleanup.
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0324338Z [command]/usr/bin/git version
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0364448Z git version 2.56.1
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0397573Z Temporarily overriding HOME='/home/runner/work/_temp/5fc06369-eacc-490a-9c2c-b80eee960dff' before making global git config changes
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0398826Z Adding repository directory to the temporary git global config as a safe directory
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0400488Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-lazydispatch/gh-lazydispatch
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0432444Z Removing SSH command configuration
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0438376Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0472812Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0768639Z Removing HTTP extra header
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0769616Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.0802630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1071392Z Removing includeIf entries pointing to credentials config files
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1078639Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1103999Z includeif.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1104967Z includeif.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git/worktrees/*.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1106071Z includeif.gitdir:/github/workspace/.git.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1106641Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1111484Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1133099Z /home/runner/work/_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1141281Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git.path \\/home\\/runner\\/work\\/_temp\\/git\\-credentials\\-8a02315b\\-2cfd\\-4889\\-b6ec\\-d246e91490ef\\.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1180848Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git/worktrees/*.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1201373Z /home/runner/work/_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1208243Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-lazydispatch/gh-lazydispatch/.git/worktrees/*.path \\/home\\/runner\\/work\\/_temp\\/git\\-credentials\\-8a02315b\\-2cfd\\-4889\\-b6ec\\-d246e91490ef\\.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1237453Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1257652Z /github/runner_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1264244Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \\/github\\/runner_temp\\/git\\-credentials\\-8a02315b\\-2cfd\\-4889\\-b6ec\\-d246e91490ef\\.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1294423Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1315950Z /github/runner_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1323765Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \\/github\\/runner_temp\\/git\\-credentials\\-8a02315b\\-2cfd\\-4889\\-b6ec\\-d246e91490ef\\.config
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1355236Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1602214Z Removing credentials config '/home/runner/work/_temp/git-credentials-8a02315b-2cfd-4889-b6ec-d246e91490ef.config'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1747926Z Evaluate and set job outputs
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1753381Z Set output 'released'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1754709Z Set output 'version'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1755510Z Set output 'tag'
+Bump version and make release with commitizen	UNKNOWN STEP	2026-12-17T17:50:45.1756286Z Cleaning up orphan processes
+"""
+args = ['run', 'view', '50117862559', '--log', '--job', '154531788587']
+exit = 0

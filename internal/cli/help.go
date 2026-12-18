@@ -55,6 +55,17 @@ passes), so "errors" and "tail" still hold the lines nearest the failure. Reject
 the last error line (it is what "tail" already anchors on), a cause classified by
 pattern ("signatures" already does that and needs maintaining), and a model summary.`
 
+	flagsStep = `Flags (step):
+  --step <name|n>     Required. Step name (case-insensitive substring) or index. A name
+                      shared by several jobs returns each one
+  --tail <n>          Lines kept from the end of each step. Default 20
+  --grep <pattern>    Also keep lines matching a regular expression (newest 20)
+  -R, --repo <o/n>    Repository, outside a checkout. A run or job URL in place of
+                      <run-id> names it too
+
+Reads a step of a run that succeeded, failed, or is still running. Use diagnose for why
+a run failed.`
+
 	flagsJobFailures = `Flags (job-failures):
   --workflow <file>   Filename, e.g. post-deploy-smoke.yml. Required
   --runs <n>          Newest finished runs to read, every one, no sampling. Default 100
@@ -158,6 +169,11 @@ func helpTable() []commandHelp {
 			name:  "diagnose",
 			lines: []string{"export diagnose <run-id|url>   Why a run failed, without its logs"},
 			flags: flagsDiagnose,
+		},
+		{
+			name:  "step",
+			lines: []string{"export step <run-id|url> --step <name>   One step's output from any run"},
+			flags: flagsStep,
 		},
 		{
 			name:  "job-failures",

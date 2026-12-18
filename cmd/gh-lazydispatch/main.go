@@ -151,6 +151,7 @@ Export commands (JSON on stdout, counts on stderr, nothing dispatches):
   export runs                Recent workflow runs, newest first
   export logs <run-id>       One run's logs, parsed into steps
   export diagnose <run-id>   Why a run failed, without its logs
+  export step <run-id>       One step's output from any run (--step <name>)
 
   Run: gh-lazydispatch export   for the flags each one takes.
 

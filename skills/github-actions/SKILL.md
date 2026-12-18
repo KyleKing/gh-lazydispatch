@@ -31,6 +31,8 @@ first and only widen if it does not explain the failure.
 Widen in this order, because each step costs more than the last:
 
 1. `export diagnose <run-id>` — the failure, a few kilobytes
+   (`export step <run-id> --step <name> [--grep <re>]` reads one named step of a run that
+   passed)
 2. `export logs <run-id> --errors-only` — every error line in the run
 3. `export logs <run-id> --step <n>` — one step in full
 4. `export logs <run-id> --grep '<pattern>'` — a hypothesis you already have

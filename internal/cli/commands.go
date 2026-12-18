@@ -55,6 +55,10 @@ func exportCommands() []command {
 			name: "runs", what: "recent workflow runs", run: exportRuns,
 			flags: func(fs *flag.FlagSet) { runsFlags(fs) },
 		},
+		{
+			name: "step", what: "one step's output from any run", run: exportStep,
+			flags: func(fs *flag.FlagSet) { stepFlags(fs) },
+		},
 		{name: "workflows", what: "dispatchable workflows and their inputs", run: exportWorkflows},
 	}
 }

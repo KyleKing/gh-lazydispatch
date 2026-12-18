@@ -36,6 +36,11 @@ const (
 	// "UNKNOWN STEP", which is what gh writes when it cannot map a line to a
 	// declared step. Parsing it strictly yields nothing at all.
 	recordedUnknownStepRun = "33423560774"
+
+	// RecordedSuccessRun is a Bump Version run that passed, which diagnose has
+	// nothing to say about. Its lines map to no step, so the job is one step
+	// named for it.
+	recordedSuccessRun = "50117862559"
 )
 
 // runRecorded replays the named cassette through the real "export" command
@@ -265,5 +270,48 @@ func TestRecorded_LogsErrorsOnlySkipsTheEchoedScript(t *testing.T) {
 
 	if !strings.Contains(stderr, "emitted "+strconv.Itoa(kept)) {
 		t.Errorf("stderr reports %q, which does not match the %d lines emitted", strings.TrimSpace(stderr), kept)
+	}
+}
+
+// TestRecorded_StepReadsAStepOfARunThatSucceeded is the gap diagnose leaves: a
+// passed run has no failure to report, yet a caller still needs what one step
+// printed.
+//
+//nolint:paralleltest // runRecorded calls t.Setenv, which rules out t.Parallel
+func TestRecorded_StepReadsAStepOfARunThatSucceeded(t *testing.T) {
+	stdout, stderr, code := runRecorded(t, "success-step", "step", recordedSuccessRun,
+		"--step", "bump version", "--tail", "3", "--grep", "version")
+	if code != 0 {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+
+	var result stepRead
+	if err := json.Unmarshal([]byte(stdout), &result); err != nil {
+		t.Fatalf("output is not JSON: %v\n%s", err, stdout)
+	}
+
+	if result.Conclusion != "success" || len(result.Steps) != 1 {
+		t.Fatalf("conclusion %q with %d steps, want one step of a passed run", result.Conclusion, len(result.Steps))
+	}
+
+	step := result.Steps[0]
+	if !strings.Contains(strings.ToLower(step.StepName), "bump version") {
+		t.Errorf("read step %q, want the one named", step.StepName)
+	}
+
+	if len(step.Tail) == 0 || len(step.Tail) > 3 {
+		t.Errorf("tail has %d lines, want 1 to 3", len(step.Tail))
+	}
+
+	if len(step.Matches) == 0 {
+		t.Error("--grep matched nothing in a step that printed it")
+	}
+}
+
+//nolint:paralleltest // runRecorded calls t.Setenv, which rules out t.Parallel
+func TestRecorded_StepRejectsAStepNoJobHas(t *testing.T) {
+	_, stderr, code := runRecorded(t, "success-step", "step", recordedSuccessRun, "--step", "no such step")
+	if code != 2 || !strings.Contains(stderr, "no such step") || !strings.Contains(stderr, "0:Bump version") {
+		t.Fatalf("exit %d with %q, want a usage error naming the step and the steps that exist", code, stderr)
 	}
 }
