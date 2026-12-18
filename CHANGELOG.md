@@ -1,3 +1,14 @@
+## v3.3.0 (2026-12-18)
+
+### Feat
+
+- **cli**: add export step to read one step of any run
+
+### Fix
+
+- **diagnose**: Name the last output when only the runner reports the failure
+- **logs**: stop reading hyphenated resource names as failures
+
 ## v3.2.0 (2026-12-17)
 
 ### Feat
