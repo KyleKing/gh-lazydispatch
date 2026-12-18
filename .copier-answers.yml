@@ -1,11 +1,13 @@
 # Changes here will be overwritten by Copier
-_commit: v0.28.1
+_commit: v0.29.3
 _src_path: gh:KyleKing/my_go_template
 author_email: dev.act.kyle@gmail.com
 author_name: Kyle King
 author_username: kyleking
+binary_name: gh-lazydispatch
 copyright_date: '2026'
 development_branch: main
+git_object_format: sha1
 module_path: github.com/kyleking/gh-lazydispatch/v2
 project_description: Interactive GitHub Workflow Dispatcher (standalone or with the
     GH CLI)
