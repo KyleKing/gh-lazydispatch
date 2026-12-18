@@ -238,8 +238,8 @@ fi
 log "Waiting for GitHub to register the workflow"
 registered=0
 for _ in $(seq 1 30); do
-    if gh workflow list --repo "$SCRATCH_REPO" --json path --jq '.[].path' 2>/dev/null |
-        grep -q "$WORKFLOW_FILE"; then
+    paths=$(gh workflow list --repo "$SCRATCH_REPO" --json path --jq '.[].path' 2>/dev/null || true)
+    if grep -q "$WORKFLOW_FILE" <<<"$paths"; then
         registered=1
         break
     fi
@@ -274,8 +274,8 @@ log "Confirming the run via gh run list"
 gh run list --repo "$SCRATCH_REPO" --workflow "$WORKFLOW_FILE" \
     --json databaseId,event,headBranch,status,conclusion,url
 
-gh run list --repo "$SCRATCH_REPO" --workflow "$WORKFLOW_FILE" --json databaseId --jq '.[].databaseId' |
-    grep -qx "$run_id" || die "run $run_id is not in gh run list output"
+run_ids=$(gh run list --repo "$SCRATCH_REPO" --workflow "$WORKFLOW_FILE" --json databaseId --jq '.[].databaseId')
+grep -qx "$run_id" <<<"$run_ids" || die "run $run_id is not in gh run list output"
 
 # --- verify the workflow received what the TUI sent --------------------------
 

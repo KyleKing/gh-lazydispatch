@@ -86,7 +86,7 @@ func Report(client *github.Client, opts ReportOptions, stdout, stderr io.Writer)
 		return nil
 	}
 
-	err = os.WriteFile(opts.Out, []byte(report), reportFilePerm)
+	err = os.WriteFile(opts.Out, []byte(report), reportFilePerm) //nolint:gosec // the report is public CI output
 	if err != nil {
 		return fmt.Errorf("writing %s: %w", opts.Out, err)
 	}
